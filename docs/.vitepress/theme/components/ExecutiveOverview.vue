@@ -169,7 +169,7 @@ const playbookOneBox = [
         <div class="eo-hero-actions no-print">
           <button type="button" class="ms-btn ms-btn-primary eo-print-btn" @click="watchIntroVideo">
             <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M4.5 2.75a.75.75 0 0 1 1.14-.64l8 5a.75.75 0 0 1 0 1.28l-8 5A.75.75 0 0 1 4.5 12.75v-10Z"/></svg>
-            <span>Watch 2.4-Min Forum Intro</span>
+            <span>Watch 2:56 Studio Intro</span>
           </button>
           <a class="ms-btn ms-btn-secondary" :href="withBase('/playbooks/prompt-caching/start/01-executive-thesis')">
             <span>Playbook 01 &middot; Prompt Caching</span>

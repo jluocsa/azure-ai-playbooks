@@ -24,8 +24,8 @@ function onVideoError() {
   if (!triedFallback.value) {
     triedFallback.value = true
     const fallbackUrl = el.currentSrc.includes('.webm')
-      ? withBase('/video/azure-ai-playbooks-csa-forum-intro.mp4?v=3')
-      : withBase('/video/azure-ai-playbooks-csa-forum-intro.webm?v=3')
+      ? withBase('/video/azure-ai-playbooks-csa-forum-intro.mp4?v=4')
+      : withBase('/video/azure-ai-playbooks-csa-forum-intro.webm?v=4')
     const resumeTime = el.currentTime || 0
     const shouldResume = hasStarted.value
     el.src = fallbackUrl
@@ -86,19 +86,20 @@ defineExpose({ playFromStart })
           <div>
             <span class="ivs-kicker">
               <span class="ivs-rec-dot" aria-hidden="true"></span>
-              <span>STUDIO BRIEFING &middot; CSA FORUM EDITION (2:24 &middot; 1080p HD &middot; STUDIO VOICEOVER + SCORE)</span>
+              <span>STUDIO BRIEFING &middot; EXECUTIVE &amp; FIELD EDITION (2:56 &middot; 1080p HD &middot; STUDIO VOICEOVER + SCORE)</span>
             </span>
-            <h2 class="ivs-title">Executive &amp; CSA Forum Introduction Film</h2>
+            <h2 class="ivs-title">Executive &amp; Field Architecture Introduction Film</h2>
             <p class="ivs-sub">
-              Walk through the 1:N Solution Industrialization Factory, Playbook 01&rsquo;s GPT-5.6+ prompt-caching &amp;
-              two-regime PTU math, runnable CI/KQL kits, and repeatable 3-week delivery scope in two and a half minutes.
+              Walk through the 1:N Solution Industrialization Factory, how this hub complements Microsoft Learn &amp;
+              Azure Architecture Center (Stage 4B), Playbook 01&rsquo;s GPT-5.6+ prompt-caching &amp; two-regime PTU math,
+              runnable CI/KQL kits, and repeatable 3-week delivery scope in under three minutes.
             </p>
           </div>
 
           <div class="ivs-actions">
             <a
               class="ms-btn ms-btn-secondary ivs-dl-btn"
-              :href="withBase('/video/azure-ai-playbooks-csa-forum-intro.mp4?v=3')"
+              :href="withBase('/video/azure-ai-playbooks-csa-forum-intro.mp4?v=4')"
               download="azure-ai-playbooks-csa-forum-intro.mp4"
             >
               <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
@@ -119,7 +120,7 @@ defineExpose({ playFromStart })
             controls
             playsinline
             preload="metadata"
-            :poster="withBase('/video/azure-ai-playbooks-csa-forum-intro-poster.png?v=3')"
+            :poster="withBase('/video/azure-ai-playbooks-csa-forum-intro-poster.png?v=4')"
             @timeupdate="onTimeUpdate"
             @play="isPlaying = true; hasStarted = true"
             @pause="isPlaying = false"
@@ -127,18 +128,18 @@ defineExpose({ playFromStart })
             @error="onVideoError"
           >
             <source
-              :src="withBase('/video/azure-ai-playbooks-csa-forum-intro.mp4?v=3')"
+              :src="withBase('/video/azure-ai-playbooks-csa-forum-intro.mp4?v=4')"
               type='video/mp4; codecs="avc1.64002a, mp4a.40.2"'
             />
             <source
-              :src="withBase('/video/azure-ai-playbooks-csa-forum-intro.webm?v=3')"
+              :src="withBase('/video/azure-ai-playbooks-csa-forum-intro.webm?v=4')"
               type='video/webm; codecs="vp9, opus"'
             />
             <track
               kind="captions"
               label="English (Synchronized Captions)"
               srclang="en"
-              :src="withBase('/video/azure-ai-playbooks-csa-forum-intro.vtt?v=3')"
+              :src="withBase('/video/azure-ai-playbooks-csa-forum-intro.vtt?v=4')"
               default
             />
             Your browser does not support HTML5 video.
@@ -148,7 +149,7 @@ defineExpose({ playFromStart })
             v-if="!isPlaying && !hasStarted"
             type="button"
             class="ivs-play-overlay"
-            aria-label="Play 2:24 CSA Forum Studio Introduction Film with sound"
+            aria-label="Play 2:56 Executive and Field Studio Introduction Film with sound"
             @click="playWithSound"
           >
             <span class="ivs-play-pill">
@@ -158,8 +159,8 @@ defineExpose({ playFromStart })
                 </svg>
               </span>
               <span class="ivs-play-copy">
-                <strong>Play Studio Intro Film (2:24)</strong>
-                <span>1080p HD &middot; Baritone Voiceover + Score &middot; Sound On</span>
+                <strong>Play Studio Intro Film (2:56)</strong>
+                <span>1080p HD &middot; Baritone Voiceover + Score &middot; 8 Chapters &middot; Sound On</span>
               </span>
             </span>
           </button>
