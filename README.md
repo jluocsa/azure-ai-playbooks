@@ -6,17 +6,17 @@ A governed, multi-author field playbook hub that converts **Customer-Zero** Azur
 
 Built with [VitePress](https://vitepress.dev/), enforced by an automated pre-publication sanitization gate (`scripts/check-sanitized.mjs`), zero-dependency `PCR001–006` CLI linting (`docs/public/kits/pcr_lint.py`), and print-ready Markdown white-paper subpages (`@media print`).
 
-## CSA Forum Introduction Film (2:24 · 1080p HD with Studio Voiceover)
+## Executive & Field Architecture Introduction Film (2:56 · 1080p HD with Studio Voiceover)
 
 <video controls playsinline preload="metadata" poster="./docs/public/video/azure-ai-playbooks-csa-forum-intro-poster.png" width="100%">
   <source src="./docs/public/video/azure-ai-playbooks-csa-forum-intro.mp4" type='video/mp4; codecs="avc1.64002a, mp4a.40.2"' />
   <source src="./docs/public/video/azure-ai-playbooks-csa-forum-intro.webm" type='video/webm; codecs="vp9, opus"' />
-  <a href="https://jluocsa.github.io/azure-ai-playbooks/#csa-forum-video" title="Watch the 2:24 CSA Forum Studio Introduction Film with Voiceover, Chapters & Captions">
-    <img src="./docs/public/video/readme-video-card.png" alt="Watch the 2:24 CSA Forum Studio Introduction Film (1080p HD with Voiceover, Score & Synchronized Captions)" width="100%" />
+  <a href="https://jluocsa.github.io/azure-ai-playbooks/#csa-forum-video" title="Watch the 2:56 Executive & Field Studio Introduction Film with Voiceover, 8 Chapters & Captions">
+    <img src="./docs/public/video/readme-video-card.png" alt="Watch the 2:56 Executive & Field Studio Introduction Film (1080p HD with Voiceover, Score & Synchronized Captions)" width="100%" />
   </a>
 </video>
 
-> **▶ Watch Online with Sound:** [**Open Interactive Hub Cinema Player (7 Chapters + Captions)**](https://jluocsa.github.io/azure-ai-playbooks/#csa-forum-video) &middot; [**Stream / Download 1080p MP4 (PowerPoint & Teams)**](https://jluocsa.github.io/azure-ai-playbooks/video/azure-ai-playbooks-csa-forum-intro.mp4) &middot; [**Stream 1080p WebM (VS Code & Browsers)**](https://jluocsa.github.io/azure-ai-playbooks/video/azure-ai-playbooks-csa-forum-intro.webm)
+> **▶ Watch Online with Sound:** [**Open Interactive Hub Cinema Player (8 Chapters + Captions)**](https://jluocsa.github.io/azure-ai-playbooks/#csa-forum-video) &middot; [**Stream / Download 1080p MP4 (PowerPoint & Teams)**](https://jluocsa.github.io/azure-ai-playbooks/video/azure-ai-playbooks-csa-forum-intro.mp4) &middot; [**Stream 1080p WebM (VS Code & Browsers)**](https://jluocsa.github.io/azure-ai-playbooks/video/azure-ai-playbooks-csa-forum-intro.webm)
 
 ## How This Hub Complements Microsoft Learn & Azure Architecture Center
 

@@ -198,7 +198,7 @@
 
   .seg-bar {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(8, 1fr);
     gap: 8px;
     height: 5px;
   }
@@ -544,6 +544,150 @@
     font-size: 14px;
     line-height: 1.44;
     color: #94a3b8;
+  }
+
+  /* ==================== SCENE 04 (ECOSYSTEM FIT) ==================== */
+  .seco-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 28px;
+  }
+
+  .seco-card {
+    padding: 26px 28px 24px;
+    border-top: 4px solid #38bdf8;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 430px;
+  }
+
+  .seco-card.aac {
+    border-top-color: #8b5cf6;
+  }
+
+  .seco-card.hub {
+    border-top-color: #14b8a6;
+    background: linear-gradient(180deg, rgba(13, 66, 64, 0.45) 0%, rgba(13, 25, 43, 0.9) 55%);
+    border-color: rgba(45, 212, 191, 0.42);
+  }
+
+  .seco-kicker {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7dd3fc;
+    margin-bottom: 10px;
+  }
+
+  .seco-card.aac .seco-kicker { color: #c4b5fd; }
+  .seco-card.hub .seco-kicker { color: #5eead4; }
+
+  .seco-title {
+    font-size: 27px;
+    font-weight: 760;
+    line-height: 1.18;
+    color: #ffffff;
+    margin-bottom: 16px;
+  }
+
+  .seco-block {
+    padding: 13px 16px;
+    border-radius: 10px;
+    background: rgba(6, 13, 25, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    margin-bottom: 12px;
+  }
+
+  .seco-block-lbl {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #38bdf8;
+    margin-bottom: 5px;
+  }
+
+  .seco-card.aac .seco-block-lbl { color: #a78bfa; }
+  .seco-card.hub .seco-block-lbl { color: #2dd4bf; }
+
+  .seco-block p {
+    font-size: 15.5px;
+    line-height: 1.44;
+    color: #e2e8f0;
+  }
+
+  .seco-pill {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    margin-top: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    background: rgba(0, 120, 212, 0.18);
+    border: 1px solid rgba(56, 189, 248, 0.36);
+    color: #bae6fd;
+  }
+
+  .seco-card.aac .seco-pill {
+    background: rgba(139, 92, 246, 0.18);
+    border-color: rgba(167, 139, 250, 0.4);
+    color: #ddd6fe;
+  }
+
+  .seco-card.hub .seco-pill {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: rgba(45, 212, 191, 0.45);
+    color: #6ee7b7;
+  }
+
+  .seco-loop-banner {
+    margin-top: 24px;
+    padding: 18px 28px;
+    border-radius: 14px;
+    background: linear-gradient(90deg, rgba(13, 66, 64, 0.5) 0%, rgba(15, 45, 82, 0.85) 100%);
+    border: 1px solid rgba(45, 212, 191, 0.42);
+    border-left: 5px solid #14b8a6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .seco-loop-steps {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 16.5px;
+    font-weight: 600;
+    color: #ccfbf1;
+  }
+
+  .seco-loop-pill {
+    padding: 8px 15px;
+    border-radius: 8px;
+    background: rgba(6, 15, 30, 0.78);
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    color: #f8fafc;
+  }
+
+  .seco-loop-badge {
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: rgba(16, 185, 129, 0.22);
+    border: 1px solid rgba(45, 212, 191, 0.5);
+    color: #6ee7b7;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
   }
 
   /* ==================== SCENE 04 ==================== */
@@ -1082,10 +1226,10 @@
       <div class="brand-text">MICROSOFT FOUNDRY &amp; AZURE AI &middot; <span>SOLUTION INDUSTRIALIZATION HUB</span></div>
     </div>
     <div class="top-right-pills">
-      <div id="chapter-indicator" class="chapter-pill">01 / 07 &middot; THE PRODUCTION CLIFF</div>
+      <div id="chapter-indicator" class="chapter-pill">01 / 08 &middot; THE PRODUCTION CLIFF</div>
       <div class="forum-badge">
         <span class="live-dot"></span>
-        <span>CSA FORUM PRESENTATION</span>
+        <span>EXECUTIVE &amp; FIELD BRIEFING</span>
       </div>
     </div>
   </header>
@@ -1153,7 +1297,7 @@
         <div style="font-size:12.5px;font-weight:700;color:#5eead4;letter-spacing:0.06em;">ACTIVE v1.0 &middot; MIT &amp; CC BY 4.0</div>
       </div>
       <div class="s2-body">
-        <div class="eyebrow" style="margin-bottom:14px;">BUILT BY CLOUD SOLUTION ARCHITECTS, FOR CLOUD SOLUTION ARCHITECTS</div>
+        <div class="eyebrow" style="margin-bottom:14px;">BUILT FROM CUSTOMER-ZERO PRODUCTION &middot; COMPLEMENTING LEARN &amp; AAC</div>
         <h1 class="h-hero" style="font-size:56px;">
           Enterprise Azure AI <span class="grad-text">Solution Industrialization Hub</span>
         </h1>
@@ -1162,9 +1306,9 @@
         </p>
         <div id="s2-chips" class="s2-trust-row">
           <span class="s2-chip">&#10003; 100% Automated Sanitization Gate</span>
-          <span class="s2-chip blue">[M] Grounded in Published Microsoft Learn</span>
-          <span class="s2-chip blue">Interactive Sizing &amp; Triage Calculators</span>
-          <span class="s2-chip">Open Co-Author Track Ownership</span>
+          <span class="s2-chip blue">[M] Grounded in Microsoft Learn</span>
+          <span class="s2-chip blue">Complements Azure Architecture Center</span>
+          <span class="s2-chip">Interactive Sizing &amp; CI/KQL Kits</span>
         </div>
       </div>
     </div>
@@ -1195,7 +1339,7 @@
 
   <!-- ==================== SCENE 03: FIVE-STAGE FACTORY ==================== -->
   <section id="scene-2" class="scene">
-    <div class="eyebrow">02 &middot; GOVERNED OPERATING MODEL</div>
+    <div class="eyebrow">03 &middot; GOVERNED OPERATING MODEL</div>
     <h2 class="h-section">The Five-Stage <span class="grad-text">Solution Industrialization Factory</span></h2>
     <p class="sub-lead" style="font-size:20px;">
       Fast field sharing without risking customer confidentiality, unverified product claims, or premature patent disclosure.
@@ -1261,8 +1405,8 @@
           <text x="1054" y="66" font-size="14.5" fill="#fde68a">Confidential IP prior-art screen</text>
 
           <rect x="1034" y="108" width="302" height="74" rx="11" fill="rgba(15,45,82,0.75)" stroke="#38bdf8" stroke-width="2.2" />
-          <text x="1054" y="138" font-size="16.5" font-weight="800" fill="#7dd3fc">4B. Product Group &amp; Learn PR</text>
-          <text x="1054" y="162" font-size="14.5" fill="#bae6fd">Upstream engineering &amp; docs</text>
+          <text x="1054" y="138" font-size="16.5" font-weight="800" fill="#7dd3fc">4B. Learn &amp; Arch Center PR</text>
+          <text x="1054" y="162" font-size="14.5" fill="#bae6fd">Upstream AAC, Learn &amp; PG</text>
 
           <rect x="1034" y="204" width="302" height="74" rx="11" fill="rgba(13,66,64,0.75)" stroke="#14b8a6" stroke-width="2.5" />
           <text x="1054" y="234" font-size="16.5" font-weight="800" fill="#5eead4">4C. Field Playbook &amp; Kits</text>
@@ -1315,9 +1459,81 @@
     </div>
   </section>
 
-  <!-- ==================== SCENE 04: PLAYBOOK 01 PROOF ==================== -->
+  <!-- ==================== SCENE 04: ECOSYSTEM FIT (LEARN vs. AAC vs. PLAYBOOKS) ==================== -->
   <section id="scene-3" class="scene">
-    <div class="eyebrow">03 &middot; LIVE PLAYBOOK 01 &middot; GPT-5.6, GPT-6 &amp; GPT-6.1</div>
+    <div id="seco-eyebrow" class="eyebrow">04 &middot; ECOSYSTEM FIT &middot; COMPLEMENT, NOT DUPLICATE</div>
+    <h2 id="seco-h2" class="h-section">
+      Built on <span class="grad-text">Microsoft Learn</span> &amp; Complementing <span class="grad-text">Azure Architecture Center</span>
+    </h2>
+    <p id="seco-lead" class="sub-lead" style="font-size:20px;">
+      Each surface owns one distinct layer—never forking official docs, while shipping the last-mile cutover kits enterprises need.
+    </p>
+
+    <div class="seco-grid">
+      <div id="seco-c0" class="glass-card seco-card">
+        <div>
+          <span class="seco-kicker">LAYER 1 &middot; SYSTEM OF RECORD [M]</span>
+          <div class="seco-title">Microsoft Learn<br />(Product Docs)</div>
+          <div class="seco-block">
+            <span class="seco-block-lbl">Owns</span>
+            <p>Authoritative single-service API syntax, token thresholds, limits &amp; pricing tables (e.g., Foundry Prompt Caching docs).</p>
+          </div>
+          <div class="seco-block">
+            <span class="seco-block-lbl">Boundary</span>
+            <p>Does not design multi-service agent middleware, regulated ethical walls, CI linters, or delivery plans.</p>
+          </div>
+        </div>
+        <span class="seco-pill">NEVER FORKED &middot; CITED AS [M]</span>
+      </div>
+
+      <div id="seco-c1" class="glass-card seco-card aac">
+        <div>
+          <span class="seco-kicker">LAYER 2 &middot; UPSTREAM TARGET (STAGE 4B)</span>
+          <div class="seco-title">Azure Architecture Center (AAC)</div>
+          <div class="seco-block">
+            <span class="seco-block-lbl">Owns</span>
+            <p>Evergreen reference architectures, Well-Architected &amp; Cloud Adoption guidance, and service-choice decision trees.</p>
+          </div>
+          <div class="seco-block">
+            <span class="seco-block-lbl">Boundary</span>
+            <p>Broad &amp; conceptual on a multi-month editorial cycle; intentionally leaves out model-wave cutover kits &amp; PR gates.</p>
+          </div>
+        </div>
+        <span class="seco-pill">MATURE PATTERNS GRADUATE VIA 4B</span>
+      </div>
+
+      <div id="seco-c2" class="glass-card seco-card hub">
+        <div>
+          <span class="seco-kicker">LAYER 3 &middot; LAST-MILE EXECUTION &amp; INCUBATOR</span>
+          <div class="seco-title">This Hub<br />(Field Playbooks)</div>
+          <div class="seco-block">
+            <span class="seco-block-lbl">Adds Beyond Learn &amp; AAC</span>
+            <p>Pos 1&ndash;6 agent middleware, APIM SKU spillover, live PTU/TCO calculators, Posture A/B ethical walls, MIT CI/KQL gates &amp; 3-wk scopes.</p>
+          </div>
+          <div class="seco-block">
+            <span class="seco-block-lbl">Stage 4B Graduation Rule</span>
+            <p>Once matured patterns merge into Learn or AAC, playbooks link straight back and retain only operational kits.</p>
+          </div>
+        </div>
+        <span class="seco-pill">FIELD INCUBATOR + DELIVERY KITS</span>
+      </div>
+    </div>
+
+    <div id="seco-loop" class="seco-loop-banner">
+      <div class="seco-loop-steps">
+        <span class="seco-loop-pill">1. Customer-Zero Proof</span>
+        <span>&rarr;</span>
+        <span class="seco-loop-pill">2. Field Playbook &amp; CI/KQL Kits</span>
+        <span>&rarr;</span>
+        <span class="seco-loop-pill">3. Stage 4B Upstream PR to AAC &amp; Learn</span>
+      </div>
+      <span class="seco-loop-badge">COMPLEMENT, NEVER DUPLICATE</span>
+    </div>
+  </section>
+
+  <!-- ==================== SCENE 05: PLAYBOOK 01 PROOF ==================== -->
+  <section id="scene-4" class="scene">
+    <div class="eyebrow">05 &middot; LIVE PLAYBOOK 01 &middot; BEYOND LEARN API DOCS FOR GPT-5.6 / 6 / 6.1</div>
     <h2 class="h-section">Prompt Caching, Prefix Architecture &amp; <span class="grad-text">Two-Regime PTU Math</span></h2>
 
     <div class="s4-cols">
@@ -1410,9 +1626,9 @@
     </div>
   </section>
 
-  <!-- ==================== SCENE 05: EXECUTABLE KITS ==================== -->
-  <section id="scene-4" class="scene">
-    <div class="eyebrow">04 &middot; DROP-IN ENGINEERING ACCELERATORS</div>
+  <!-- ==================== SCENE 06: EXECUTABLE KITS ==================== -->
+  <section id="scene-5" class="scene">
+    <div class="eyebrow">06 &middot; DROP-IN ENGINEERING ACCELERATORS</div>
     <h2 class="h-section">Runnable Guardrails &amp; ARB Kits &mdash; <span class="grad-text">Not Static Slideware</span></h2>
 
     <div class="s5-bento">
@@ -1491,9 +1707,9 @@
     </div>
   </section>
 
-  <!-- ==================== SCENE 06: 3-WEEK DELIVERY & SERIES ==================== -->
-  <section id="scene-5" class="scene">
-    <div class="eyebrow">05 &middot; REPEATABLE PROACTIVE DELIVERY &amp; SERIES ROADMAP</div>
+  <!-- ==================== SCENE 07: 3-WEEK DELIVERY & SERIES ==================== -->
+  <section id="scene-6" class="scene">
+    <div class="eyebrow">07 &middot; REPEATABLE PROACTIVE DELIVERY &amp; SERIES ROADMAP</div>
     <h2 class="h-section">30-Minute Triage, <span class="grad-text">3-Week Engagement</span> &amp; Connected Series</h2>
 
     <div class="s6-weeks">
@@ -1560,9 +1776,9 @@
     </div>
   </section>
 
-  <!-- ==================== SCENE 07: CALL TO ACTION ==================== -->
-  <section id="scene-6" class="scene s7-center">
-    <div class="eyebrow" style="align-self:center;">06 &middot; CSA FORUM CALL TO ACTION</div>
+  <!-- ==================== SCENE 08: CALL TO ACTION ==================== -->
+  <section id="scene-7" class="scene s7-center">
+    <div class="eyebrow" style="align-self:center;">08 &middot; EXECUTIVE &amp; FIELD CALL TO ACTION</div>
     <h1 class="h-hero" style="font-size:54px;max-width:1420px;">
       Bring Industrialized Engineering Leverage to <span class="grad-text">Every Enterprise Account</span>
     </h1>
@@ -1611,6 +1827,7 @@
       <div class="seg-track"><div id="seg-4" class="seg-fill"></div></div>
       <div class="seg-track"><div id="seg-5" class="seg-fill"></div></div>
       <div class="seg-track"><div id="seg-6" class="seg-fill"></div></div>
+      <div class="seg-track"><div id="seg-7" class="seg-fill"></div></div>
     </div>
   </footer>
 </div>
@@ -1618,15 +1835,16 @@
 <script>
   // Default timeline fallback (overridden via window.initTimeline(timelineJson) during build)
   window.TIMELINE = {
-    totalDuration: 144.00,
+    totalDuration: 164.00,
     scenes: [
-      { index: 0, start: 0.00, end: 26.87, chapter: "01 / 07 · THE PRODUCTION CLIFF" },
-      { index: 1, start: 26.87, end: 44.57, chapter: "02 / 07 · SOLUTION INDUSTRIALIZATION HUB" },
-      { index: 2, start: 44.57, end: 64.26, chapter: "03 / 07 · 5-STAGE FACTORY" },
-      { index: 3, start: 64.26, end: 94.34, chapter: "04 / 07 · PLAYBOOK 01: CACHING & PTU" },
-      { index: 4, start: 94.34, end: 111.78, chapter: "05 / 07 · RUNNABLE ENGINEERING KITS" },
-      { index: 5, start: 111.78, end: 127.34, chapter: "06 / 07 · 3-WEEK SCOPE & SERIES" },
-      { index: 6, start: 127.34, end: 144.00, chapter: "07 / 07 · CSA FORUM CALL TO ACTION" }
+      { index: 0, start: 0.00, end: 26.87, chapter: "01 / 08 · THE PRODUCTION CLIFF" },
+      { index: 1, start: 26.87, end: 43.00, chapter: "02 / 08 · SOLUTION INDUSTRIALIZATION HUB" },
+      { index: 2, start: 43.00, end: 62.60, chapter: "03 / 08 · 5-STAGE FACTORY" },
+      { index: 3, start: 62.60, end: 86.00, chapter: "04 / 08 · LEARN VS. AAC VS. PLAYBOOKS" },
+      { index: 4, start: 86.00, end: 117.00, chapter: "05 / 08 · PLAYBOOK 01: CACHING & PTU" },
+      { index: 5, start: 117.00, end: 134.50, chapter: "06 / 08 · RUNNABLE ENGINEERING KITS" },
+      { index: 6, start: 134.50, end: 150.00, chapter: "07 / 08 · 3-WEEK SCOPE & SERIES" },
+      { index: 7, start: 150.00, end: 164.00, chapter: "08 / 08 · EXECUTIVE & FIELD CALL TO ACTION" }
     ]
   };
 
@@ -1637,13 +1855,14 @@
   };
 
   const CHAPTER_LABELS = [
-    "01 / 07 · THE PRODUCTION CLIFF",
-    "02 / 07 · SOLUTION INDUSTRIALIZATION HUB",
-    "03 / 07 · 5-STAGE INDUSTRIALIZATION FACTORY",
-    "04 / 07 · PLAYBOOK 01: CACHING & PTU MATH",
-    "05 / 07 · RUNNABLE CI, KQL & ARB KITS",
-    "06 / 07 · 3-WEEK DELIVERY & SERIES ROADMAP",
-    "07 / 07 · CSA FORUM CALL TO ACTION"
+    "01 / 08 · THE PRODUCTION CLIFF",
+    "02 / 08 · SOLUTION INDUSTRIALIZATION HUB",
+    "03 / 08 · 5-STAGE INDUSTRIALIZATION FACTORY",
+    "04 / 08 · ECOSYSTEM FIT: LEARN VS. AAC VS. HUB",
+    "05 / 08 · PLAYBOOK 01: CACHING & PTU MATH",
+    "06 / 08 · RUNNABLE CI, KQL & ARB KITS",
+    "07 / 08 · 3-WEEK DELIVERY & SERIES ROADMAP",
+    "08 / 08 · EXECUTIVE & FIELD CALL TO ACTION"
   ];
 
   // Deterministic math helpers
@@ -1704,6 +1923,7 @@
       ["rgba(239, 68, 68, 0.13)", "rgba(0, 120, 212, 0.18)"],
       ["rgba(0, 120, 212, 0.24)", "rgba(0, 183, 195, 0.18)"],
       ["rgba(20, 184, 166, 0.20)", "rgba(0, 120, 212, 0.20)"],
+      ["rgba(0, 120, 212, 0.22)", "rgba(139, 92, 246, 0.20)"],
       ["rgba(0, 120, 212, 0.22)", "rgba(16, 185, 129, 0.18)"],
       ["rgba(56, 189, 248, 0.19)", "rgba(139, 92, 246, 0.18)"],
       ["rgba(20, 184, 166, 0.19)", "rgba(139, 92, 246, 0.19)"],
@@ -1771,11 +1991,12 @@
 
     drawBackground(t, activeIdx);
 
-    // Update top chapter indicator & bottom 7-segment bar
+    // Update top chapter indicator & bottom 8-segment bar
     const chapEl = document.getElementById("chapter-indicator");
     if (chapEl) chapEl.textContent = CHAPTER_LABELS[activeIdx] || CHAPTER_LABELS[0];
 
-    for (let i = 0; i < 7; i++) {
+    const sceneCount = scenes.length;
+    for (let i = 0; i < sceneCount; i++) {
       const seg = document.getElementById(`seg-${i}`);
       if (!seg || !scenes[i]) continue;
       const sc = scenes[i];
@@ -1784,7 +2005,7 @@
     }
 
     // Scene cross-dissolve envelopes
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < sceneCount; i++) {
       const el = document.getElementById(`scene-${i}`);
       const sc = scenes[i];
       if (!el || !sc) continue;
@@ -1792,7 +2013,7 @@
       let op = 0;
       if (t >= sc.start - fadeDur && t <= sc.end + fadeDur) {
         const fadeIn = i === 0 ? easeOutCubic(t / 0.55) : easeOutCubic((t - (sc.start - fadeDur * 0.5)) / fadeDur);
-        const fadeOut = i === scenes.length - 1 ? 1 : 1 - easeOutCubic((t - (sc.end - fadeDur * 0.5)) / fadeDur);
+        const fadeOut = i === sceneCount - 1 ? 1 : 1 - easeOutCubic((t - (sc.end - fadeDur * 0.5)) / fadeDur);
         op = clamp(Math.min(fadeIn, fadeOut), 0, 1);
       }
       el.style.opacity = op.toFixed(4);
@@ -1800,7 +2021,7 @@
       el.style.transform = `scale(${subtleZoom.toFixed(4)})`;
     }
 
-    // ---- Scene 01 Choreography (0.00 -> 26.87s) ----
+    // ---- Scene 01 Choreography ----
     if (t <= scenes[0].end + 0.6) {
       applyReveal(document.getElementById("s1-eyebrow"), enterProgress(t, 0.15, 0.55), 18);
       applyReveal(document.getElementById("s1-h1a"), enterProgress(t, 0.65, 0.65), 26);
@@ -1818,23 +2039,23 @@
       applyReveal(document.getElementById("s1-silo"), enterProgress(t, 19.5, 0.75), 26);
     }
 
-    // ---- Scene 02 Choreography (26.87 -> 44.57s) ----
+    // ---- Scene 02 Choreography (Hub Reveal) ----
     if (t >= scenes[1].start - 0.6 && t <= scenes[1].end + 0.6) {
       const lt = t - scenes[1].start;
       applyReveal(document.getElementById("s2-browser"), enterProgress(lt, 0.1, 0.8), 30, 0.965);
-      applyReveal(document.getElementById("s2-chips"), enterProgress(lt, 5.2, 0.7), 16);
+      applyReveal(document.getElementById("s2-chips"), enterProgress(lt, 4.4, 0.7), 16);
 
-      const kpiStarts = [9.2, 10.6, 12.0, 13.4];
+      const kpiStarts = [7.4, 8.6, 9.8, 11.0];
       for (let k = 0; k < 4; k++) {
         applyReveal(document.getElementById(`s2-k${k}`), easeOutBack((lt - kpiStarts[k]) / 0.65), 28);
       }
-      const p1 = easeOutExpo((lt - 10.6) / 1.35);
-      const p2 = easeOutExpo((lt - 12.0) / 1.35);
+      const p1 = easeOutExpo((lt - 8.6) / 1.35);
+      const p2 = easeOutExpo((lt - 9.8) / 1.35);
       document.getElementById("s2-v1").innerHTML = `${(1.0 + 1.56 * p1).toFixed(2)}&times;`;
       document.getElementById("s2-v2").textContent = `${Math.round(71 * p2)}%`;
     }
 
-    // ---- Scene 03 Choreography (44.57 -> 64.26s) ----
+    // ---- Scene 03 Choreography (5-Stage Factory) ----
     if (t >= scenes[2].start - 0.6 && t <= scenes[2].end + 0.6) {
       const lt = t - scenes[2].start;
       const nodeTimes = [4.0, 7.5, 12.2, 15.1, 17.5];
@@ -1848,29 +2069,77 @@
       }
     }
 
-    // ---- Scene 04 Choreography (64.26 -> 94.34s) ----
-    if (t >= scenes[3].start - 0.6 && t <= scenes[3].end + 0.6) {
+    // ---- Scene 04 Choreography (Ecosystem Fit: Learn vs. AAC vs. Hub) ----
+    if (scenes[3] && t >= scenes[3].start - 0.6 && t <= scenes[3].end + 0.6) {
       const lt = t - scenes[3].start;
+      const ecoWords = scenes[3].words || [];
+      const findEcoWord = (target, nth, fallbackRel) => {
+        let hits = 0;
+        for (let i = 0; i < ecoWords.length; i++) {
+          if (String(ecoWords[i].text || "").toLowerCase().replace(/[^a-z]/g, "") === target) {
+            hits++;
+            if (hits === nth) return ecoWords[i].start - 0.08;
+          }
+        }
+        return scenes[3].start + fallbackRel;
+      };
+
+      const tLearnCard = findEcoWord("microsoft", 2, 5.2);
+      const tAacCard = findEcoWord("matured", 1, 10.6);
+      const tHubCard = findEcoWord("supplies", 1, 17.2);
+      const tLoopBanner = findEcoWord("interactive", 1, 22.1);
+
+      applyReveal(document.getElementById("seco-eyebrow"), enterProgress(lt, 0.15, 0.5), 16);
+      applyReveal(document.getElementById("seco-h2"), enterProgress(lt, 0.35, 0.6), 22);
+      applyReveal(document.getElementById("seco-lead"), enterProgress(lt, 0.75, 0.6), 18);
+
+      applyReveal(document.getElementById("seco-c0"), easeOutBack((t - tLearnCard) / 0.65), 28, 0.96);
+      applyReveal(document.getElementById("seco-c1"), easeOutBack((t - tAacCard) / 0.65), 28, 0.96);
+      applyReveal(document.getElementById("seco-c2"), easeOutBack((t - tHubCard) / 0.65), 28, 0.96);
+      applyReveal(document.getElementById("seco-loop"), enterProgress(t, tLoopBanner, 0.7), 22);
+
+      highlightCard(document.getElementById("seco-c0"), t >= tLearnCard && t < tAacCard ? 1 : 0.18, "56, 189, 248");
+      highlightCard(document.getElementById("seco-c1"), t >= tAacCard && t < tHubCard ? 1 : 0.18, "139, 92, 246");
+      highlightCard(document.getElementById("seco-c2"), t >= tHubCard ? 1 : 0.2, "20, 184, 166");
+    }
+
+    // ---- Scene 05 Choreography (Playbook 01) ----
+    if (scenes[4] && t >= scenes[4].start - 0.6 && t <= scenes[4].end + 0.6) {
+      const lt = t - scenes[4].start;
+      const s5Words = scenes[4].words || [];
+      const findS5Word = (target, fallbackRel) => {
+        for (let i = 0; i < s5Words.length; i++) {
+          if (String(s5Words[i].text || "").toLowerCase().replace(/[^a-z]/g, "") === target) {
+            return s5Words[i].start - scenes[4].start - 0.08;
+          }
+        }
+        return fallbackRel;
+      };
+      const tStack = findS5Word("enforce", 8.9);
+      const tCtrls = findS5Word("shard", 14.9);
+      const tBars = findS5Word("result", 22.1);
+      const tReg = findS5Word("ethical", 28.4);
+
       applyReveal(document.getElementById("s4-left"), enterProgress(lt, 0.3, 0.7), 24);
       for (let l = 0; l < 6; l++) {
-        applyReveal(document.getElementById(`s4-l${l}`), enterProgress(lt, 5.5 + l * 0.75, 0.52), 16);
+        applyReveal(document.getElementById(`s4-l${l}`), enterProgress(lt, tStack + l * 0.72, 0.52), 16);
       }
-      applyReveal(document.getElementById("s4-right"), enterProgress(lt, 11.0, 0.75), 24);
-      applyReveal(document.getElementById("s4-ctrls"), enterProgress(lt, 11.4, 0.65), 18);
-      applyReveal(document.getElementById("s4-bars"), enterProgress(lt, 17.8, 0.65), 18);
+      applyReveal(document.getElementById("s4-right"), enterProgress(lt, tCtrls - 0.4, 0.75), 24);
+      applyReveal(document.getElementById("s4-ctrls"), enterProgress(lt, tCtrls, 0.65), 18);
+      applyReveal(document.getElementById("s4-bars"), enterProgress(lt, tBars, 0.65), 18);
 
       const badBar = document.getElementById("s4-bar-bad");
       const goodBar = document.getElementById("s4-bar-good");
-      const bp = easeOutExpo((lt - 18.2) / 1.4);
+      const bp = easeOutExpo((lt - (tBars + 0.35)) / 1.4);
       if (badBar) badBar.style.width = `${(100 * bp).toFixed(1)}%`;
-      if (goodBar) goodBar.style.width = `${(39 * easeOutExpo((lt - 19.4) / 1.4)).toFixed(1)}%`;
+      if (goodBar) goodBar.style.width = `${(39 * easeOutExpo((lt - (tBars + 1.55)) / 1.4)).toFixed(1)}%`;
 
-      applyReveal(document.getElementById("s4-reg"), enterProgress(lt, 24.2, 0.7), 20);
+      applyReveal(document.getElementById("s4-reg"), enterProgress(lt, tReg - 0.5, 0.7), 20);
     }
 
-    // ---- Scene 05 Choreography (94.34 -> 111.78s) ----
-    if (t >= scenes[4].start - 0.6 && t <= scenes[4].end + 0.6) {
-      const lt = t - scenes[4].start;
+    // ---- Scene 06 Choreography (Executable Kits) ----
+    if (scenes[5] && t >= scenes[5].start - 0.6 && t <= scenes[5].end + 0.6) {
+      const lt = t - scenes[5].start;
       const tileTimes = [3.2, 7.2, 10.2, 13.0];
       for (let k = 0; k < 4; k++) {
         const el = document.getElementById(`s5-t${k}`);
@@ -1880,9 +2149,9 @@
       }
     }
 
-    // ---- Scene 06 Choreography (111.78 -> 127.34s) ----
-    if (t >= scenes[5].start - 0.6 && t <= scenes[5].end + 0.6) {
-      const lt = t - scenes[5].start;
+    // ---- Scene 07 Choreography (3-Week Delivery & Series) ----
+    if (scenes[6] && t >= scenes[6].start - 0.6 && t <= scenes[6].end + 0.6) {
+      const lt = t - scenes[6].start;
       const wkTimes = [0.4, 1.8, 3.2, 4.6];
       for (let w = 0; w < 4; w++) {
         applyReveal(document.getElementById(`s6-w${w}`), easeOutBack((lt - wkTimes[w]) / 0.58), 24);
@@ -1890,15 +2159,15 @@
       applyReveal(document.getElementById("s6-series"), enterProgress(lt, 6.6, 0.8), 28);
     }
 
-    // ---- Scene 07 Choreography (127.34 -> 144.00s) ----
-    if (t >= scenes[6].start - 0.6) {
-      const lt = t - scenes[6].start;
+    // ---- Scene 08 Choreography (Call to Action) ----
+    if (scenes[7] && t >= scenes[7].start - 0.6) {
+      const lt = t - scenes[7].start;
       applyReveal(document.getElementById("s7-c0"), easeOutBack((lt - 0.4) / 0.65), 28);
       applyReveal(document.getElementById("s7-c1"), easeOutBack((lt - 2.6) / 0.65), 28);
       applyReveal(document.getElementById("s7-c2"), easeOutBack((lt - 5.4) / 0.65), 28);
 
       // Dynamic word-locked sync for closing triad ("Solve once." / "Govern cleanly." / "Scale everywhere.")
-      const s7Words = scenes[6].words || [];
+      const s7Words = scenes[7].words || [];
       const findWordStart = (target, fallback) => {
         for (let i = s7Words.length - 1; i >= Math.max(0, s7Words.length - 10); i--) {
           if (String(s7Words[i].text || "").toLowerCase().replace(/[^a-z]/g, "") === target) {
@@ -1907,9 +2176,9 @@
         }
         return fallback;
       };
-      const tSolve = findWordStart("solve", 136.88);
-      const tGovern = findWordStart("govern", 137.90);
-      const tScale = findWordStart("scale", 139.62);
+      const tSolve = findWordStart("solve", scenes[7].start + 9.5);
+      const tGovern = findWordStart("govern", scenes[7].start + 10.6);
+      const tScale = findWordStart("scale", scenes[7].start + 12.2);
       applyReveal(document.getElementById("s7-m0"), easeOutBack((t - tSolve) / 0.48), 22, 0.92);
       applyReveal(document.getElementById("s7-m1"), easeOutBack((t - tGovern) / 0.48), 22, 0.92);
       applyReveal(document.getElementById("s7-m2"), easeOutBack((t - tScale) / 0.52), 22, 0.92);

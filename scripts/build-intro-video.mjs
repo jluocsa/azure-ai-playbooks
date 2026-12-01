@@ -37,7 +37,7 @@ const OUT_POSTER = path.join(PUBLIC_VIDEO_DIR, 'azure-ai-playbooks-csa-forum-int
 
 const FPS = Number(process.env.VIDEO_FPS || 30)
 const DSF = Number(process.env.VIDEO_DSF || 1)
-const WORKERS = Math.min(5, Math.max(2, Math.floor((os.cpus()?.length || 4) * 0.65)))
+const WORKERS = Number(process.env.VIDEO_WORKERS || Math.min(4, Math.max(2, Math.floor((os.cpus()?.length || 4) * 0.5))))
 
 const args = new Set(process.argv.slice(2))
 const keyframesOnly = args.has('--keyframes-only')
@@ -237,7 +237,7 @@ async function prepareStagePage(cdp, timeline, dsf) {
 }
 
 async function captureKeyframesAndPoster(browserBin, timeline) {
-  console.log('🖼️  Rendering 7 storyboard keyframes + high-res poster PNG...')
+  console.log(`🖼️  Rendering ${timeline.scenes.length} storyboard keyframes + high-res poster PNG...`)
   const profileDir = path.join(BUILD_DIR, 'profile-keyframes')
   const cdp = await connectCdp(browserBin, 9340, profileDir)
   try {
@@ -273,9 +273,12 @@ async function captureKeyframesAndPoster(browserBin, timeline) {
 }
 
 async function renderSegment(workerIdx, startFrame, endFrame, browserBin, ffmpegBin, timeline, onProgress) {
-  await new Promise((r) => setTimeout(r, workerIdx * 350))
+  await new Promise((r) => setTimeout(r, workerIdx * 750))
   const segPath = path.join(BUILD_DIR, `segment_${workerIdx}.mp4`)
   const profileDir = path.join(BUILD_DIR, `profile-w${workerIdx}`)
+  try {
+    fs.rmSync(profileDir, { recursive: true, force: true })
+  } catch {}
   const port = 9350 + workerIdx
 
   const ffArgs = [

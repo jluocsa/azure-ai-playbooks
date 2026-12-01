@@ -37,117 +37,141 @@ Not anymore.
 Welcome to the Enterprise Azure AI Solution Industrialization Hub.
 
 10
-00:00:32.079 --> 00:00:37.437
-Built by Cloud Solution Architects, for Cloud Solution Architects—turning one battle-tested
+00:00:32.079 --> 00:00:37.496
+Built from battle-tested Customer-Zero production wins—turning one flagship engagement
 
 11
-00:00:37.437 --> 00:00:44.219
-Customer-Zero win into repeatable 1:N playbooks, 3-week delivery scopes, and automated guardrails.
+00:00:37.496 --> 00:00:42.743
+into repeatable 1:N playbooks, 3-week delivery scopes, and automated guardrails.
 
 12
-00:00:44.852 --> 00:00:48.539
+00:00:43.370 --> 00:00:47.057
 Every asset clears a five-stage industrialization factory.
 
 13
-00:00:48.840 --> 00:00:52.232
+00:00:47.358 --> 00:00:50.750
 Real Customer-Zero production telemetry first.
 
 14
-00:00:52.232 --> 00:00:56.658
+00:00:50.750 --> 00:00:55.176
 An automated CI sanitization gate that strips every customer identifier.
 
 15
-00:00:56.959 --> 00:00:59.586
+00:00:55.477 --> 00:00:58.104
 Peer verification against Microsoft Learn.
 
 16
-00:00:59.875 --> 00:01:02.411
+00:00:58.393 --> 00:01:00.929
 Pre-publication IP protection.
 
 17
-00:01:02.411 --> 00:01:03.920
+00:01:00.929 --> 00:01:02.438
 And turnkey field packaging.
 
 18
-00:01:04.543 --> 00:01:09.805
-Playbook 01 is live right now for GPT-5.6, GPT-6, and GPT-6.1.
+00:01:03.061 --> 00:01:07.308
+This hub never duplicates Microsoft Learn or competes with the Azure Architecture Center.
 
 19
-00:01:10.082 --> 00:01:15.403
-Enforce the 6-position Scope-by-Volatility prefix stack.
+00:01:07.308 --> 00:01:12.511
+Microsoft Learn remains the system of record for single-service API specs and pricing.
 
 20
-00:01:15.403 --> 00:01:17.999
-Shard hot cache keys above 15 RPM.
+00:01:12.511 --> 00:01:18.368
+Matured, evergreen patterns graduate upstream into the Azure Architecture Center through Stage 4B.
 
 21
-00:01:17.999 --> 00:01:22.356
-Wire SKU-aware APIM spillover cleanly to PAYG.
+00:01:18.368 --> 00:01:24.130
+And this hub supplies the missing last-mile cutover layer: cross-service middleware patterns,
 
 22
-00:01:22.356 --> 00:01:28.796
-The result: a 2.56× capacity spike eliminated, and 71%
+00:01:24.130 --> 00:01:32.781
+interactive sizing calculators, ethical-wall profiles, CI linters, KQL gates, and 3-week delivery scopes.
 
 23
-00:01:28.796 --> 00:01:33.995
-saved on peak-season TCO—even across strict client ethical walls.
+00:01:33.440 --> 00:01:36.178
+Playbook 01 puts this model into action beyond the
 
 24
-00:01:34.616 --> 00:01:35.769
-Zero slideware.
+00:01:36.178 --> 00:01:41.865
+Learn API reference—live right now for GPT-5.6, GPT-6, and GPT-6.1.
 
 25
-00:01:36.070 --> 00:01:40.047
-You ship runnable engineering kits: an interactive two-regime PTU
+00:01:42.130 --> 00:01:47.912
+Enforce the 6-position Scope-by-Volatility prefix stack.
 
 26
-00:01:40.047 --> 00:01:44.666
-and shard calculator, a zero-dependency Python AST linter for CI,
+00:01:48.213 --> 00:01:50.404
+Shard hot cache keys above 15 RPM.
 
 27
-00:01:44.666 --> 00:01:47.523
-a live Application Insights KQL release gate, a
+00:01:50.404 --> 00:01:55.174
+Wire SKU-aware APIM spillover cleanly to PAYG.
 
 28
-00:01:47.523 --> 00:01:51.424
-15-point cutover checklist, and a print-ready ARB white paper.
+00:01:55.475 --> 00:02:00.725
+The result: a 2.56× capacity spike eliminated, and 71%
 
 29
-00:01:52.060 --> 00:01:54.914
-Qualify any customer in 30 minutes, and execute
+00:02:00.725 --> 00:02:05.924
+saved on peak-season TCO—even across strict client ethical walls.
 
 30
-00:01:54.914 --> 00:01:58.307
-a bounded 3-week readiness sprint with concrete exit artifacts.
+00:02:06.551 --> 00:02:07.704
+Zero slideware.
 
 31
-00:01:58.307 --> 00:02:02.760
-Paired with chartered tracks for Multi-Backend APIM Gateways and
+00:02:08.004 --> 00:02:11.981
+You ship runnable engineering kits: an interactive two-regime PTU
 
 32
-00:02:02.760 --> 00:02:06.994
-Multi-Region Foundry BCP, you get one unified production standard.
+00:02:11.981 --> 00:02:16.600
+and shard calculator, a zero-dependency Python AST linter for CI,
 
 33
-00:02:07.617 --> 00:02:09.976
-Put Playbook 01 to work on your next cutover.
+00:02:16.600 --> 00:02:19.457
+a live Application Insights KQL release gate, a
 
 34
-00:02:09.976 --> 00:02:12.787
-Step up as a named Track Lead on Playbooks 02 & 03.
+00:02:19.457 --> 00:02:23.358
+15-point cutover checklist, and a print-ready ARB white paper.
 
 35
-00:02:12.787 --> 00:02:16.916
-Or bring your own Customer-Zero breakthrough into the factory.
+00:02:23.994 --> 00:02:26.848
+Qualify any customer in 30 minutes, and execute
 
 36
-00:02:16.916 --> 00:02:17.675
-Solve once.
+00:02:26.848 --> 00:02:30.241
+a bounded 3-week readiness sprint with concrete exit artifacts.
 
 37
-00:02:17.941 --> 00:02:19.168
-Govern cleanly.
+00:02:30.241 --> 00:02:34.694
+Paired with chartered tracks for Multi-Backend APIM Gateways and
 
 38
-00:02:19.168 --> 00:02:20.783
+00:02:34.694 --> 00:02:38.928
+Multi-Region Foundry BCP, you get one unified production standard.
+
+39
+00:02:39.551 --> 00:02:41.910
+Put Playbook 01 to work on your next cutover.
+
+40
+00:02:41.910 --> 00:02:44.721
+Step up as a named Track Lead on Playbooks 02 & 03.
+
+41
+00:02:44.721 --> 00:02:48.851
+Or bring your own Customer-Zero breakthrough into the factory.
+
+42
+00:02:48.851 --> 00:02:49.609
+Solve once.
+
+43
+00:02:49.876 --> 00:02:51.102
+Govern cleanly.
+
+44
+00:02:51.102 --> 00:02:52.717
 Scale everywhere.

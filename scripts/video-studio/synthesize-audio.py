@@ -51,7 +51,7 @@ SCENES = [
         "id": "01-production-cliff",
         "chapter": "01 · The Production Cliff",
         "shortLabel": "01 · Production Cliff",
-        "kicker": "CSA FORUM BRIEFING · THE PRODUCTION BOTTLENECK",
+        "kicker": "EXECUTIVE & FIELD BRIEFING · THE PRODUCTION BOTTLENECK",
         "title": "Demos Are Easy. Production Cutover Is Where AI Stalls.",
         "narration": (
             "In enterprise AI, anyone can ship a demo. "
@@ -72,8 +72,8 @@ SCENES = [
         "narration": (
             "Not anymore. "
             "Welcome to the Enterprise Azure AI Solution Industrialization Hub. "
-            "Built by Cloud Solution Architects, for Cloud Solution Architects—turning "
-            "one battle-tested Customer-Zero win into repeatable one-to-many playbooks, "
+            "Built from battle-tested Customer-Zero production wins—turning "
+            "one flagship engagement into repeatable one-to-many playbooks, "
             "three-week delivery scopes, and automated guardrails."
         ),
     },
@@ -93,13 +93,28 @@ SCENES = [
         ),
     },
     {
-        "id": "04-playbook-01",
-        "chapter": "04 · Playbook 01: Prompt Caching & PTU",
-        "shortLabel": "04 · Playbook 01 Math",
-        "kicker": "LIVE v1.0 · GPT-5.6, GPT-6 & GPT-6.1 READINESS",
+        "id": "04-ecosystem-fit",
+        "chapter": "04 · Learn vs. AAC vs. Playbooks",
+        "shortLabel": "04 · Ecosystem Fit",
+        "kicker": "ECOSYSTEM FIT · COMPLEMENT, NOT DUPLICATE",
+        "title": "How This Hub Complements Microsoft Learn & Azure Architecture Center",
+        "narration": (
+            "This hub never duplicates Microsoft Learn or competes with the Azure Architecture Center. "
+            "Microsoft Learn remains the system of record for single-service API specs and pricing. "
+            "Matured, evergreen patterns graduate upstream into the Azure Architecture Center through Stage Four-B. "
+            "And this hub supplies the missing last-mile cutover layer: "
+            "cross-service middleware patterns, interactive sizing calculators, ethical-wall profiles, "
+            "CI linters, KQL gates, and three-week delivery scopes."
+        ),
+    },
+    {
+        "id": "05-playbook-01",
+        "chapter": "05 · Playbook 01: Prompt Caching & PTU",
+        "shortLabel": "05 · Playbook 01 Math",
+        "kicker": "LIVE v1.0 · BEYOND LEARN API DOCS FOR GPT-5.6 / 6 / 6.1",
         "title": "2.56× PTU Spike Prevented & 71% Seasonal TCO Saved",
         "narration": (
-            "Playbook Zero-One is live right now for GPT-5.6, GPT-6, and GPT-6.1. "
+            "Playbook Zero-One puts this model into action beyond the Learn API reference—live right now for GPT-5.6, GPT-6, and GPT-6.1. "
             "Enforce the six-position Scope-by-Volatility prefix stack. "
             "Shard hot cache keys above fifteen RPM. "
             "Wire SKU-aware APIM spillover cleanly to pay-as-you-go. "
@@ -108,9 +123,9 @@ SCENES = [
         ),
     },
     {
-        "id": "05-executable-kits",
-        "chapter": "05 · Runnable CI, KQL & White Paper Kits",
-        "shortLabel": "05 · Runnable Kits",
+        "id": "06-executable-kits",
+        "chapter": "06 · Runnable CI, KQL & White Paper Kits",
+        "shortLabel": "06 · Runnable Kits",
         "kicker": "DROP-IN AUTOMATION · MIT CODE & ARB HANDOUTS",
         "title": "Executable Engineering Guardrails, Not Static Slideware",
         "narration": (
@@ -122,9 +137,9 @@ SCENES = [
         ),
     },
     {
-        "id": "06-delivery-and-series",
-        "chapter": "06 · 3-Week Scope & 3-Playbook Roadmap",
-        "shortLabel": "06 · 3-Week Scope",
+        "id": "07-delivery-and-series",
+        "chapter": "07 · 3-Week Scope & 3-Playbook Roadmap",
+        "shortLabel": "07 · 3-Week Scope",
         "kicker": "PROACTIVE DELIVERY & MULTI-AUTHOR SERIES",
         "title": "30-Minute Triage, 3-Week Delivery & Connected Series",
         "narration": (
@@ -135,9 +150,9 @@ SCENES = [
         ),
     },
     {
-        "id": "07-csa-call-to-action",
-        "chapter": "07 · CSA Forum Call to Action",
-        "shortLabel": "07 · Call to Action",
+        "id": "08-call-to-action",
+        "chapter": "08 · Call to Action",
+        "shortLabel": "08 · Call to Action",
         "kicker": "JOIN THE FIELD ARCHITECTURE SERIES",
         "title": "Solve Once. Govern Cleanly. Scale Everywhere.",
         "narration": (
@@ -151,6 +166,7 @@ SCENES = [
 
 CAPTION_REPLACEMENTS = [
     (r"Solve once,\s*govern cleanly,\s*scale everywhere\.", "Solve once. Govern cleanly. Scale everywhere."),
+    (r"\bStage Four-B\b", "Stage 4B"),
     (r"\btwo-point-five-six-times\b", "2.56×"),
     (r"\bPlaybook Zero-One\b", "Playbook 01"),
     (r"\bPlaybooks Two and Three\b", "Playbooks 02 & 03"),
@@ -454,7 +470,7 @@ def synthesize_studio_score(
 
     for idx, sc in enumerate(scene_records):
         b_time = sc["start"]
-        if idx in (0, 1, 6):
+        if idx in (0, 1, 3, len(scene_records) - 1):
             dp = int(max(0.0, b_time + 0.02) * SAMPLE_RATE)
             dlen = min(int(1.25 * SAMPLE_RATE), total_samples - dp)
             if dlen > 0:
@@ -505,7 +521,7 @@ async def main() -> None:
     voice_segments: list[tuple[int, np.ndarray]] = []
     all_cues: list[dict] = []
 
-    print(f"🎙️  Synthesizing & studio-mastering 7 voiceover stems ({VOICE_NAME}, pitch={VOICE_PITCH}, rate={VOICE_RATE})...")
+    print(f"🎙️  Synthesizing & studio-mastering {len(SCENES)} voiceover stems ({VOICE_NAME}, pitch={VOICE_PITCH}, rate={VOICE_RATE})...")
     for idx, scene in enumerate(SCENES):
         mp3_path = BUILD_DIR / f"{scene['id']}.mp3"
         wav_path = BUILD_DIR / f"{scene['id']}_studio.wav"
