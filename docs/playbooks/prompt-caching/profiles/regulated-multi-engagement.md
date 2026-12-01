@@ -224,3 +224,7 @@ In regulated assurance, tax, legal, and compliance workflows, LLM outputs suppor
    Augment the Layer 2 golden suite ([Chapter 11](/playbooks/prompt-caching/validate/11-seven-layer-gates)) with `50–200` human-adjudicated workpaper items requiring **`>=95%` pass/fail verdict concordance** and **`100%` verifiable source-span anchors** (`document_id`, `page_or_section`, `excerpt_sha256`) <span class="ev-badge ev-agree">[Agree]</span>, checked at runtime by an isolated Groundedness Verifier node ([Archetype 6](/playbooks/prompt-caching/qualify/05-node-archetypes)) using its own dedicated `prompt_cache_key`.
 4. **`C-WP4` — Metadata-Only Workpaper Lineage Envelope:**
    Persist `{model_snapshot, deployment_sku, prompt_template_ver, response_schema_sha256, evidence_bundle_sha256, reasoning_effort, reasoning_context, cached_tokens}` alongside every saved workpaper record. Reviewers gain deterministic audit-trail provenance while Application Insights stays 100% free of raw client documents ([Chapter 13](/playbooks/prompt-caching/govern/13-otel-kql-gate)).
+
+::: tip Documenting This Profile in a Customer Repository (`ADR-001` Pilot Example)
+See the sanitized **[`ADR-001` Reference Example &amp; Copy-Ready ADR Template](/papers/architecture-decision-records#adr-001-sanitized-example)** for a complete worked record capturing `Posture A`/`Posture B`, out-of-band FinOps chargeback, `110 PTUs` + Standard PAYG spillover, and open `[Validate]` blockers—ready to copy into a customer's own `docs/decisions/` folder.
+:::
