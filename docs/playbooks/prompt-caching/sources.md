@@ -30,7 +30,7 @@ description: Specification verification register separating Microsoft Learn veri
 ## 2. Authoritative Microsoft & OpenAI Reference Register
 
 - **R1 · Prompt caching in Azure OpenAI (`[M]`):** <https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching>  
-  Specification for `prompt_cache_key` (`~15 RPM` sharding), `prompt_cache_options` (`implicit`/`explicit`, `ttl: 30m|12h`), `prompt_cache_breakpoint` (4 writes / 50 reads), HTTP `400` on pre-5.6, and PTU-M rules.
+  Specification for `prompt_cache_key` (`~15 RPM` threshold on pre-GPT-5.6 models), `prompt_cache_options` (`implicit`/`explicit`, `ttl: 30m|12h`), `prompt_cache_breakpoint` across Responses, Chat Completions, and Decisions APIs (4 writes / 50 reads), HTTP `400` on pre-5.6, and PTU-M rules.
 - **R2 · Azure OpenAI Service pricing (`[M]`):** <https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/>  
   Standard discounted cached-input rates, short (`<=272K`) vs. long (`>272K`) context tiers, Provisioned minimum PTU table, and TTL cache-write charges (`12h` write billing effective Nov 1, 2026).
 - **R3 · Determine PTU sizing for a workload (`[M]`):** <https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/provisioned-throughput-sizing>  

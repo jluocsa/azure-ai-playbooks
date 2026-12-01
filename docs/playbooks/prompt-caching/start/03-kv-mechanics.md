@@ -10,8 +10,12 @@ description: Exact wire elements in the cached prefix, 1,024-token threshold, re
   readTime="4 min read"
   problem="Assuming GPT-5.6+ caches prompts identically to GPT-4o overlooks write billing, reasoning token replay, and PTU breakpoint rules."
   takeaway="First 1,024 wire tokens must match character-for-character (starting with response_format), reasoning.context defaults to all_turns on 5.6/6, and cache writes can be billed."
-  csaUse="Use the generation matrix below during migration reviews to flag HTTP 400 risks, PTU-M differences, and reasoning.context token growth."
+  csaUse="Use this chapter as a quick migration-delta cheat sheet pointing back to Microsoft Learn (R1–R5), then apply the architecture and CI rules in Chapters 04–14."
 />
+
+::: info Built on Microsoft Learn — Not a Replacement
+For complete API syntax, request/response schemas, and current pricing tables, always refer directly to the authoritative Microsoft Learn specifications: [Prompt caching in Azure OpenAI (R1)](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching), [PTU Sizing (R3)](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/provisioned-throughput-sizing), and [Reasoning Models (R5)](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning#preserve-reasoning-across-calls). This chapter distills only the **cross-generation deltas** that drive the architectural rules, PTU math, and `PCR001–006` CI checks in Chapters 04–14.
+:::
 
 Prompt caching retains precomputed key-value (KV) attention tensors for identical leading input tokens. It never alters model output determinism or quality—only time-to-first-token (TTFT), input billing, and PTU capacity utilization <span class="ev-badge ev-m">[M]</span>.
 
@@ -76,8 +80,8 @@ Key platform rules verified in Microsoft Learn <span class="ev-badge ev-m">[M]</
 | Capability | Before GPT-5.6 (`gpt-4.1`–`5.5`, `o3-mini`) | GPT-5.6 Family (`gpt-5.6-sol/terra/luna`) | GPT-6 & Newer (`gpt-6-astra/sol/luna`, `6.1-sol/terra`) |
 | :--- | :--- | :--- | :--- |
 | **Automatic prefix caching** | Enabled by default on supported operations. | Enabled by default (`implicit` mode); pair with `prompt_cache_key` for reliable routing. | Enabled by default (`implicit` mode); full explicit control available. |
-| **`prompt_cache_key`** | Supported for routing related requests (`<=~15 RPM/key`). | **Supported & strongly recommended** (no API-version lock; v1 API recommended). | **Supported & strongly recommended** (shard keys above `~15 RPM`). |
-| **Explicit breakpoints** (`prompt_cache_breakpoint`) | **Not supported** (returns HTTP `400` if sent). | **Standard:** Supported (up to 4 writes).<br>**PTU-M:** **Not supported**. | **Standard & PTU-M:** **Supported** (up to 4 new writes, 50 read candidates). |
+| **`prompt_cache_key`** | Supported for routing related requests (`<=~15 RPM/key` <span class="ev-badge ev-m">[M]</span>). | Supported &amp; recommended; preserve defensive `>15 RPM` sharding <span class="ev-badge ev-arch">[Arch]</span> <span class="ev-badge ev-val">[Validate]</span>. | Supported &amp; recommended; preserve defensive `>15 RPM` sharding <span class="ev-badge ev-arch">[Arch]</span> <span class="ev-badge ev-val">[Validate]</span>. |
+| **Explicit breakpoints** (`prompt_cache_breakpoint`) | **Not supported** (returns HTTP `400` if sent). | **Standard:** Supported on Responses, Chat Completions &amp; Decisions API (up to 4 writes).<br>**PTU-M:** **Not supported**. | **Standard &amp; PTU-M:** **Supported** on Responses, Chat Completions &amp; Decisions API (up to 4 new writes, 50 read candidates). |
 | **Cache mode control** (`prompt_cache_options.mode`) | Not available (returns HTTP `400`). | Standard: `implicit` (default) or `explicit` (disables caching if no breakpoints set). | Standard & PTU-M: `implicit` or `explicit` mode supported. |
 | **Retention control** | `prompt_cache_retention`: `in_memory` (default `<=5.4`) or `24h` (default `5.5`). | `prompt_cache_options.ttl` sets minimum lifetime: `30m` (default) or `12h` (Responses API). Legacy field deprecated. | `prompt_cache_options.ttl`: `30m` (default) or `12h` on supported Responses API deployments. |
 | **Write billing & `reasoning.context`** | No extra charge to write to cache; `reasoning.context` defaults to `current_turn`. | **Cache writes can incur charges** (`12h` billed from **Nov 1, 2026**); `reasoning.context` defaults to `all_turns`. | **Cache writes incur charges** by TTL and count at `1.25x`/`2.5x` in PTU normalized weights; `reasoning.context` defaults to `all_turns`. |

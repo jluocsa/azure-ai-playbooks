@@ -2004,6 +2004,67 @@
   color: var(--vp-c-brand-1);
 }
 
+.eo-eco-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+@media (max-width: 900px) {
+  .eo-eco-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.eo-eco-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 22px;
+  border-radius: 8px;
+  border: 1px solid var(--ms-border-subtle);
+  border-top: 3px solid var(--vp-c-brand-2);
+  background: var(--ms-surface-card);
+  box-shadow: var(--ms-shadow-sm);
+}
+
+.eo-eco-card.tone-hub {
+  border-top-color: #0f766e;
+  background: linear-gradient(180deg, rgba(15, 118, 110, 0.04) 0%, var(--ms-surface-card) 42%);
+}
+
+.dark .eo-eco-card.tone-hub {
+  border-top-color: #2dd4bf;
+  background: linear-gradient(180deg, rgba(45, 212, 191, 0.06) 0%, var(--ms-surface-card) 42%);
+}
+
+.eo-eco-role,
+.eo-eco-gap {
+  margin: 0 0 10px;
+  font-size: 0.84rem;
+  line-height: 1.54;
+  color: var(--vp-c-text-2);
+}
+
+.eo-eco-role strong,
+.eo-eco-gap strong {
+  color: var(--vp-c-text-1);
+  font-weight: 600;
+}
+
+.eo-eco-gap {
+  flex: 1;
+  margin-bottom: 14px;
+}
+
+.eo-eco-card .eo-box-cta {
+  text-decoration: none;
+}
+
+.eo-eco-card .eo-box-cta:hover {
+  text-decoration: underline;
+}
+
 .eo-door-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2107,7 +2168,8 @@
   .pb-brief,
   .eo-kpi-card,
   .eo-stage-item,
-  .eo-box-card {
+  .eo-box-card,
+  .eo-eco-card {
     break-inside: avoid;
   }
   .eo-hero,
@@ -2125,7 +2187,8 @@
   .eo-stage-strip {
     grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
   }
-  .eo-box-grid {
+  .eo-box-grid,
+  .eo-eco-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   }
   h2,

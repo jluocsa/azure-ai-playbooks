@@ -6,7 +6,7 @@ description: Architectural thesis and verified engineering answers for migrating
 # 01 · Executive Thesis & Core Migration Questions
 
 <PlaybookMeta
-  track="01 · Prompt Caching & PTU Readiness (GPT-5.6+)"
+  track="01 · Production Cutover Kit: Stateless Agent Caching, PTU Economics & CI/KQL Gates (GPT-5.6+)"
   provenance="Customer-Zero Validated (Regulated Multi-Node Agent Platform)"
   governance="Sanitized · Peer Reviewed · IP Screened"
   owners="John Luo (@jluocsa) · Co-Authors Welcome"
@@ -18,11 +18,25 @@ description: Architectural thesis and verified engineering answers for migrating
 
 <PageBrief
   stage="start"
-  readTime="3 min read"
-  problem="Upgrading apps from GPT-4 / o3-mini to GPT-5.6, GPT-6, and GPT-6.1 without prompt discipline causes a 2.56× jump in PTU capacity and slower responses."
-  takeaway="Keep static instructions and sorted tools first, shard cache keys above 15 RPM, match controls to SKU, and enforce automated CI + KQL gates."
-  csaUse="Start migration planning here—walk through the 5-box diagram below, then select the matching intake, design, or CI kit workflow."
+  readTime="4 min read"
+  problem="Microsoft Learn documents the raw prompt-caching API parameters, yet stateless enterprise upgrades to GPT-5.6/6/6.1 still hit 2.56× PTU spikes, APIM mismatches, and ethical-wall blockers."
+  takeaway="This playbook does not duplicate Learn or Azure Architecture Center—it adds the cross-service Pos 1–6 middleware pattern, APIM SKU spillover seam, regulated TCO math, and runnable CI/KQL gates."
+  csaUse="Use Microsoft Learn for API syntax, Azure Architecture Center for evergreen foundations, and this playbook to qualify, size, refactor, and sign off a production cutover in 3 weeks."
 />
+
+## How Playbook 01 Differs From (and Complements) Microsoft Learn & Azure Architecture Center
+
+This playbook **never replaces or forks official Microsoft documentation**. Every product specification is cited back to [Microsoft Learn](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching) as <span class="ev-badge ev-m">[M]</span> truth, and matured cross-service patterns graduate upstream into the [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/) via [Stage 4B of the Industrialization Factory](/operating-model/industrialization-pipeline#where-this-hub-fits). What follows is the **operational cutover layer** that sits on top of both:
+
+| Production Problem | What [Microsoft Learn](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching) & [AAC](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-multi-backend) Cover | What Playbook 01 Adds (Customer-Zero Delivery Kit) |
+| :--- | :--- | :--- |
+| **1. Stateless Agent Middleware** | Learn documents the `1,024`-token floor, `prompt_cache_key`, `prompt_cache_breakpoint`, and 10-line single-call JSON snippets. | **Scope &times; Volatility `Pos 1–6` prefix architecture** (`T0 → L2 → L1 → Volatile Tail`), canonical `tools[]` sorting, and the **6 middleware anti-patterns** that silently zero out hits in stateless web/container agents ([Ch 02](./02-stateless-agents), [Ch 07](../design/07-prefix-taxonomy), [Ch 08](../design/08-anti-patterns)). |
+| **2. Cross-Service Gateway & Chargeback Seams** | AAC outlines conceptual multi-backend APIM gateway trade-offs; Learn documents PTU-M breakpoint limits on a separate service page. | **Exact APIM + Foundry + OTel seam:** stripping unsupported `prompt_cache_breakpoint` fields on GPT-5.6 PTU-M while preserving them on `429 Retry-After` Standard PAYG spillover, and moving `x-cost-center` chargeback out-of-band so billing 5,000 engagements never shatters cache keys ([Ch 10](../design/10-apim-spillover), [Regulated Profile](../profiles/regulated-multi-engagement)). |
+| **3. Two-Regime PTU & Seasonal FinOps Math** | Learn publishes per-model normalized token weights and pricing tables separately. | **Interactive PTU & shard calculator** (`N = ⌈RPM ÷ 12⌉`), `10:1` read/write break-even math, `2.56×` un-tuned spike proof, and a worked 12-month **filing-cliff hybrid TCO model** saving `71%` vs. peak-sized PTUs ([Ch 04](../qualify/04-ptu-sizing-math), [Ch 06](../qualify/06-breakeven-economics)). |
+| **4. Regulated Ethical Walls & Auditability** | Learn states that prompt caches are not shared across Azure subscriptions and respect Data Zone / Regional boundaries. | **Posture A (Zero-Client-Cache Mode)** vs. **Posture B** security-verified patterns for audit, tax, legal, and financial platforms, plus **`C-WP1–C-WP4` workpaper reproducibility controls** ([Regulated Profile](../profiles/regulated-multi-engagement)). |
+| **5. Automated Release Gates & 3-Week Execution** | Learn and AAC do not ship CI AST linters, eval contracts, KQL sign-off queries, or engagement delivery blueprints. | **Drop-in MIT kits & delivery scope:** zero-dependency `pcr_lint.py` (`PCR001–006`), 2-pass DeepEval cache assertions, two-regime App Insights KQL gate, `C1–C15` PR checklist, 30-min intake scorecard, and 3-week delivery plan ([Ch 11–14](../validate/11-seven-layer-gates), [Kits](/papers/engineering-kits), [Scoping](/operating-model/delivery-scoping)). |
+
+---
 
 ## At a Glance: Problem Solved & Practical Workflow
 
