@@ -13,6 +13,7 @@ export default defineConfig({
   base,
   cleanUrls: true,
   lastUpdated: true,
+  srcExclude: ['public/**'],
 
   transformPageData(pageData) {
     pageData.lastUpdated = buildTimestamp
@@ -171,6 +172,10 @@ export default defineConfig({
               {
                 text: 'Template · C1–C15 PR Readiness Checklist',
                 link: '/papers/migration-readiness-checklist',
+              },
+              {
+                text: 'Pilot · ADR Template & Sanitized Example',
+                link: '/papers/architecture-decision-records',
               },
             ],
           },

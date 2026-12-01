@@ -100,9 +100,10 @@ python docs/public/kits/pcr_lint.py ./src --json
 - **[Two-Regime PTU &amp; Shard Calculator](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/qualify/04-ptu-sizing-math):** Compare pre-GPT-6 (`0%` cached PTU draw, `6×` output) vs. GPT-6 / GPT-6.1 normalized weights (`0.1×`/`0.05×` cached read, `1.25×` write, `5.0×` output), calculate `N = ⌈Peak RPM ÷ 12⌉` cache shards, and copy a Markdown estimate.
 - **[30-Minute Customer Intake Scorecard](https://jluocsa.github.io/azure-ai-playbooks/operating-model/delivery-scoping):** Score 6 architectural boundaries live in discovery and generate a copy-ready ADS or 3-week engagement scope.
 
-### 3. Deploy the Live Telemetry Gate & PR Checklist
+### 3. Deploy the Live Telemetry Gate, ADR Pilot & PR Checklist
 
 - **Azure Monitor / App Insights KQL:** Copy [`docs/public/kits/ptu-cache-release-gate.kql`](./docs/public/kits/ptu-cache-release-gate.kql) to monitor deployment-wide `DeployPeakNormTPM`, per-shard `HitRatePct` (`≥80%`), `CachedSharePct` (`≥60%`), and `ReadWriteRatio` (`≥10:1`).
+- **Pilot · Architecture Decision Record (ADR) Template &amp; Sanitized `ADR-001`:** Copy [`docs/public/kits/adr-template.md`](./docs/public/kits/adr-template.md) into each customer's own repository (`docs/decisions/`) to record what was decided, why, and which `[Validate]` blockers remain open—see the [ADR Pilot &amp; Sanitized `ADR-001` Example](https://jluocsa.github.io/azure-ai-playbooks/papers/architecture-decision-records).
 - **PR / Release Sign-Off:** Paste [`C1–C15` Migration Readiness Checklist](https://jluocsa.github.io/azure-ai-playbooks/papers/migration-readiness-checklist) directly into `.github/pull_request_template.md` or Azure DevOps release gates.
 
 ---
@@ -163,9 +164,9 @@ azure-ai-playbooks/
 │  ├─ playbooks/
 │  │  ├─ prompt-caching/             # Playbook 01 (Live): 15 chapters + Regulated Profile + Sources
 │  │  └─ series-charters/            # Playbooks 02 & 03: Scoped charters open for co-author leads
-│  ├─ papers/                        # Printable single-page white paper, inline kits & C1–C15 checklist
+│  ├─ papers/                        # Printable white paper, inline kits, C1–C15 checklist & ADR pilot
 │  └─ public/
-│     ├─ kits/                       # Runnable MIT pcr_lint.py CLI & ptu-cache-release-gate.kql
+│     ├─ kits/                       # MIT pcr_lint.py, KQL gate, adr-template.md & sanitized ADR-001
 │     └─ video/                      # 1080p 8-chapter intro MP4, WebM, poster PNG, card & WebVTT
 ├─ scripts/
 │  ├─ build-intro-video.mjs          # Deterministic 1080p studio film, neural VO, score & VTT builder
