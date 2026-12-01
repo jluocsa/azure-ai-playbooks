@@ -2282,6 +2282,298 @@
   text-decoration: underline;
 }
 
+/* 3-Week CSA Delivery Kit Quick-Launch Bar (Hero) */
+.eo-kit-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--ms-border-subtle);
+  background: var(--ms-surface-card);
+  box-shadow: var(--ms-shadow-sm);
+}
+
+.eo-kit-strip-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--ms-accent-teal);
+  margin-right: 2px;
+}
+
+.eo-kit-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 5px;
+  border: 1px solid var(--ms-border-subtle);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1) !important;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.eo-kit-pill:hover {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1) !important;
+}
+
+.eo-kit-pill-upstream {
+  border-color: rgba(0, 120, 212, 0.30);
+  background: rgba(0, 120, 212, 0.08);
+  color: var(--vp-c-brand-1) !important;
+}
+
+.dark .eo-kit-pill-upstream {
+  border-color: rgba(76, 194, 255, 0.34);
+  background: rgba(76, 194, 255, 0.12);
+}
+
+.eo-kit-arrow,
+.eo-kit-sep {
+  font-size: 0.78rem;
+  color: var(--vp-c-text-3);
+}
+
+/* 4-Step Clickable 3-Week CSA Delivery Kit Grid (Step 6) */
+.eo-kit-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+@media (max-width: 1040px) {
+  .eo-kit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .eo-kit-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.eo-kit-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--ms-border-subtle);
+  border-top: 3px solid var(--ms-accent-teal);
+  background: var(--ms-surface-card);
+  box-shadow: var(--ms-shadow-sm);
+  transition: transform 0.14s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.eo-kit-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ms-shadow-md);
+  border-color: var(--ms-border-strong);
+}
+
+.eo-kit-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.eo-kit-card-top .eo-box-tag {
+  margin-bottom: 0;
+}
+
+.eo-kit-badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--ms-border-subtle);
+  color: var(--vp-c-text-2);
+  white-space: nowrap;
+}
+
+.eo-kit-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.eo-kit-links .eo-box-cta {
+  text-decoration: none;
+}
+
+.eo-kit-links .eo-box-cta:hover {
+  text-decoration: underline;
+}
+
+.eo-kit-sublink {
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--ms-accent-teal);
+  text-decoration: none;
+}
+
+.eo-kit-sublink:hover {
+  text-decoration: underline;
+}
+
+/* Stage 4B Upstream Graduation Ledger Preview (Step 2) */
+.eo-upstream-box {
+  margin-top: 22px;
+  padding: 20px 22px;
+  border-radius: 8px;
+  border: 1px solid var(--ms-border-subtle);
+  border-left: 4px solid #0078d4;
+  background: var(--ms-surface-card);
+  box-shadow: var(--ms-shadow-sm);
+}
+
+.eo-upstream-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 820px) {
+  .eo-upstream-head {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+.eo-upstream-title {
+  margin: 2px 0 6px;
+  font-size: 1.02rem;
+  font-weight: 650;
+  color: var(--vp-c-text-1);
+}
+
+.eo-upstream-sub {
+  margin: 0;
+  max-width: 720px;
+  font-size: 0.84rem;
+  line-height: 1.54;
+  color: var(--vp-c-text-2);
+}
+
+.eo-upstream-link {
+  flex-shrink: 0;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.eo-upstream-link:hover {
+  text-decoration: underline;
+}
+
+.eo-upstream-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.eo-upstream-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  font-size: 0.83rem;
+}
+
+.eo-upstream-table th {
+  background: var(--vp-c-bg-alt);
+  color: var(--vp-c-text-1);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.eo-upstream-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  color: var(--vp-c-text-2);
+  vertical-align: middle;
+}
+
+.eo-upstream-table td:first-child {
+  white-space: nowrap;
+}
+
+.eo-upstream-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.eo-upstream-table td a {
+  color: var(--vp-c-brand-1);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.eo-upstream-table td a:hover {
+  text-decoration: underline;
+}
+
+.eo-status-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.eo-status-pill.status-ready {
+  background: rgba(15, 118, 110, 0.10);
+  border-color: rgba(15, 118, 110, 0.28);
+  color: #0f766e;
+}
+
+.dark .eo-status-pill.status-ready {
+  background: rgba(45, 212, 191, 0.14);
+  border-color: rgba(45, 212, 191, 0.30);
+  color: #5eead4;
+}
+
+.eo-status-pill.status-scoped {
+  background: rgba(0, 120, 212, 0.10);
+  border-color: rgba(0, 120, 212, 0.26);
+  color: #005a9e;
+}
+
+.dark .eo-status-pill.status-scoped {
+  background: rgba(76, 194, 255, 0.14);
+  border-color: rgba(76, 194, 255, 0.30);
+  color: #7dd3fc;
+}
+
+.eo-status-pill.status-incubating {
+  background: rgba(180, 83, 9, 0.10);
+  border-color: rgba(180, 83, 9, 0.26);
+  color: #9a3412;
+}
+
+.dark .eo-status-pill.status-incubating {
+  background: rgba(251, 191, 36, 0.14);
+  border-color: rgba(251, 191, 36, 0.30);
+  color: #fcd34d;
+}
+
 /* Clean executive Print / Save-as-PDF layout for Markdown white papers & checklists */
 @media print {
   .VPNav,
@@ -2329,7 +2621,9 @@
   .eo-kpi-card,
   .eo-stage-item,
   .eo-box-card,
-  .eo-eco-card {
+  .eo-eco-card,
+  .eo-kit-card,
+  .eo-upstream-box {
     break-inside: avoid;
   }
   .eo-hero,
@@ -2341,7 +2635,8 @@
   .eo-hero-bg {
     display: none !important;
   }
-  .eo-kpi-strip {
+  .eo-kpi-strip,
+  .eo-kit-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   }
   .eo-stage-strip {

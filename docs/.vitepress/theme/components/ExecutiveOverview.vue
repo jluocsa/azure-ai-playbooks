@@ -116,6 +116,78 @@ const factoryStages = [
   },
 ]
 
+const deliveryKitSteps = [
+  {
+    step: '01 · QUALIFY (30 MIN)',
+    badge: 'Live Scorecard',
+    title: 'Intake Qualification & 3-Week Scope',
+    body: 'Score 6 architectural boundaries live during discovery to recommend a 1-session ADS, 2-week sprint, or full 3-week cutover plan.',
+    href: '/operating-model/delivery-scoping',
+    cta: 'Open Intake Scorecard',
+  },
+  {
+    step: '02 · SIZE (WEEK 1)',
+    badge: 'Live Calculator',
+    title: 'Two-Regime PTU & Shard Calculator',
+    body: 'Model GPT-5.6 vs. GPT-6/6.1 normalized PTUs, calculate N = ceil(RPM/12) cache shards, and test 71% seasonal filing-cliff spillover.',
+    href: '/playbooks/prompt-caching/qualify/04-ptu-sizing-math',
+    cta: 'Launch PTU Calculator',
+  },
+  {
+    step: '03 · BUILD (WEEK 2)',
+    badge: 'MIT Code Kits',
+    title: 'CI AST Linter & App Insights KQL Gate',
+    body: 'Drop zero-dependency pcr_lint.py (PCR001–006) into PR CI and deploy ptu-cache-release-gate.kql + APIM 429 spillover rules.',
+    href: '/papers/engineering-kits',
+    cta: 'Copy Linter & KQL Kits',
+  },
+  {
+    step: '04 · SIGN OFF (WEEK 3)',
+    badge: 'PR Gate + ADR Pilot',
+    title: 'C1–C15 Cutover Gate & Customer-Repo ADR',
+    body: 'Sign off the C1–C15 PR readiness checklist and record accepted decisions plus open [Validate] blockers inside the customer repo.',
+    href: '/papers/architecture-decision-records',
+    cta: 'Open ADR Pilot & C1–C15',
+    secondaryHref: '/papers/migration-readiness-checklist',
+    secondaryLabel: 'C1–C15 PR Template',
+  },
+]
+
+const upstreamCandidates = [
+  {
+    id: 'UPL-01',
+    pattern: 'GPT-5.6 PTU-M Breakpoint Boundary & APIM Leg Stripping',
+    target: 'Microsoft Learn · Prompt Caching',
+    targetUrl: 'https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching',
+    status: 'Ready for PR',
+    tone: 'ready',
+  },
+  {
+    id: 'UPL-02',
+    pattern: 'Stateless Agent Prefix Ordering (Pos 1–6) & >15 RPM Sharding',
+    target: 'Azure Architecture Center · Multi-Backend Gateway',
+    targetUrl: 'https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-multi-backend',
+    status: 'Candidate Scoped',
+    tone: 'scoped',
+  },
+  {
+    id: 'UPL-03',
+    pattern: 'Two-Regime PTU Sizing & Seasonal Filing-Cliff Hybrid Pattern',
+    target: 'Microsoft Learn · PTU Sizing Guide',
+    targetUrl: 'https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/provisioned-throughput-sizing',
+    status: 'Candidate Scoped',
+    tone: 'scoped',
+  },
+  {
+    id: 'UPL-04',
+    pattern: 'Regulated Ethical-Wall Cache Postures (Posture A/B) & Chargeback',
+    target: 'Azure Architecture Center · AI Workloads',
+    targetUrl: 'https://learn.microsoft.com/en-us/azure/architecture/ai-ml/',
+    status: 'Incubating (v1.0)',
+    tone: 'incubating',
+  },
+]
+
 const playbookOneBox = [
   {
     tag: 'DECISION GUIDE & SIZING',
@@ -132,9 +204,9 @@ const playbookOneBox = [
     cta: 'View Regulated Profile',
   },
   {
-    tag: 'DROP-IN AUTOMATION',
-    title: 'Pre-Release Code Check, Live Alert Query & Checklist',
-    body: 'Copy-ready Python code scanner, Application Insights monitoring query, and 15-point launch checklist that catch regressions before production cutover.',
+    tag: 'DROP-IN AUTOMATION & ADRs',
+    title: 'CI Linter, Live KQL Gate, C1–C15 & Customer-Repo ADR',
+    body: 'Copy-ready Python scanner, App Insights query, 15-point cutover checklist, and pilot ADR template + sanitized ADR-001 example for customer repos.',
     href: '/papers/',
     cta: 'Inspect White Paper & Kits',
   },
@@ -192,6 +264,20 @@ const playbookOneBox = [
           <span class="eo-live-sep" aria-hidden="true">&middot;</span>
           <span class="eo-live-meta">100% Sanitized &middot; Grounded in Published Microsoft Learn &middot; Open for Co-Author Contributions</span>
         </div>
+
+        <nav class="eo-kit-strip no-print" aria-label="3-Week CSA Delivery Kit and Stage 4B Upstream Ledger">
+          <span class="eo-kit-strip-label">3-WEEK CSA KIT:</span>
+          <a :href="withBase('/operating-model/delivery-scoping')" class="eo-kit-pill">1. Qualify (Scorecard)</a>
+          <span class="eo-kit-arrow" aria-hidden="true">&rarr;</span>
+          <a :href="withBase('/playbooks/prompt-caching/qualify/04-ptu-sizing-math')" class="eo-kit-pill">2. Size (PTU Calc)</a>
+          <span class="eo-kit-arrow" aria-hidden="true">&rarr;</span>
+          <a :href="withBase('/papers/engineering-kits')" class="eo-kit-pill">3. Build (CI &amp; KQL Kits)</a>
+          <span class="eo-kit-arrow" aria-hidden="true">&rarr;</span>
+          <a :href="withBase('/papers/architecture-decision-records')" class="eo-kit-pill">4. Sign Off (ADR &amp; C1–C15)</a>
+          <a :href="withBase('/operating-model/industrialization-pipeline#stage-4b-upstream-graduation-ledger')" class="eo-kit-pill eo-kit-pill-upstream">
+            Stage 4B: Learn/AAC Feeder Ledger &rarr;
+          </a>
+        </nav>
 
         <div class="eo-kpi-strip">
           <div v-for="item in headlineStats" :key="item.label" class="eo-kpi-card">
@@ -402,6 +488,48 @@ const playbookOneBox = [
             <a v-else :href="withBase(layer.linkHref)" class="eo-box-cta">
               {{ layer.linkLabel }} &rarr;
             </a>
+          </div>
+        </div>
+
+        <div id="stage-4b-upstream" class="eo-upstream-box">
+          <div class="eo-upstream-head">
+            <div>
+              <span class="eo-box-tag">STAGE 4B &middot; UPSTREAM FEEDER ACCOUNTABILITY</span>
+              <h3 class="eo-upstream-title">Live Microsoft Learn &amp; Azure Architecture Center Graduation Ledger</h3>
+              <p class="eo-upstream-sub">
+                Concrete Playbook 01 patterns earmarked for upstream Learn &amp; AAC PRs. Items stay openly tracked here until a public MicrosoftDocs PR merges and the hub de-duplicates back to an <code>[M]</code> link.
+              </p>
+            </div>
+            <a
+              :href="withBase('/operating-model/industrialization-pipeline#stage-4b-upstream-graduation-ledger')"
+              class="eo-box-cta eo-upstream-link"
+            >
+              View Full Stage 4B Ledger &amp; Criteria &rarr;
+            </a>
+          </div>
+          <div class="eo-upstream-table-wrap">
+            <table class="eo-upstream-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Incubated Pattern</th>
+                  <th>Target Official Destination</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="row in upstreamCandidates" :key="row.id">
+                  <td><code>{{ row.id }}</code></td>
+                  <td>{{ row.pattern }}</td>
+                  <td>
+                    <a :href="row.targetUrl" target="_blank" rel="noopener">{{ row.target }} &nearr;</a>
+                  </td>
+                  <td>
+                    <span :class="['eo-status-pill', `status-${row.tone}`]">{{ row.status }}</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -753,6 +881,27 @@ const playbookOneBox = [
               Defined workstreams across architecture, application, gateway, and capacity planning keep engagements bounded to 3 weeks.
             </text>
           </svg>
+        </div>
+
+        <div class="eo-kit-grid">
+          <div v-for="item in deliveryKitSteps" :key="item.step" class="eo-kit-card">
+            <div class="eo-kit-card-top">
+              <span class="eo-box-tag">{{ item.step }}</span>
+              <span class="eo-kit-badge">{{ item.badge }}</span>
+            </div>
+            <h3 class="eo-box-title">{{ item.title }}</h3>
+            <p class="eo-box-body">{{ item.body }}</p>
+            <div class="eo-kit-links">
+              <a :href="withBase(item.href)" class="eo-box-cta">{{ item.cta }} &rarr;</a>
+              <a
+                v-if="item.secondaryHref"
+                :href="withBase(item.secondaryHref)"
+                class="eo-kit-sublink"
+              >
+                {{ item.secondaryLabel }} &rarr;
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
