@@ -153,14 +153,6 @@ Microsoft Learn owns single-service API specs (`[M]`); Azure Architecture Center
 
 ---
 
-## Companion Open-Source Evaluation & Verification Repositories
-
-- **[`microsoft/waza`](https://github.com/microsoft/waza)** — CLI and evaluation framework for measuring agent skill trigger accuracy and trajectory quality.
-- **[`sentinel-evals`](https://github.com/jluocsa/sentinel-evals)** — Reproducible multi-turn LLM safety evaluation harness and baseline benchmarks.
-- **[`agentic-rag-scanner`](https://github.com/jluocsa/agentic-rag-scanner)** — Reference .NET / Azure workflow scanner for agentic RAG readiness and verification.
-
----
-
 ## Repository Structure
 
 ```text
