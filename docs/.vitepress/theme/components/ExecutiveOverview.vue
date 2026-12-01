@@ -17,7 +17,7 @@ function printOverview() {
 async function copyCustomerPitch() {
   const pitch = [
     `Enterprise Azure AI — Solution Industrialization Hub (Verified 2026-11-18 21:21 PST)`,
-    `• How it complements Learn & Azure Architecture Center: Cites Microsoft Learn as [M] product truth, feeds matured patterns upstream to Azure Architecture Center (Stage 4B), and ships the cross-service delivery kits, calculators & CI/KQL gates those sites do not publish.`,
+    `• How it complements Learn & Azure Architecture Center: Microsoft Learn is the authoritative single-service specification and Azure Architecture Center provides broad, evergreen reference architectures; this hub adds the enterprise architecture industrialization & last-mile solutioning layer (interactive sizing tools, regulated profiles, CI/KQL release gates & 3-week scopes) while graduating matured patterns upstream via Stage 4B.`,
     `• What Playbook 01 solves: Prevents 2.56× PTU capacity spikes, cache-miss latency, and 429 throttling when migrating stateless agents to GPT-5.6, GPT-6, and GPT-6.1.`,
     `• Proven outcomes: 2.56× capacity spike avoided · 71% peak-season TCO saved · turnkey 3-week customer readiness scope.`,
     `• Includes: Live 30-min intake scorecard, two-regime PTU & shard calculator, regulated ethical-wall profile, printable white paper, and MIT Python/KQL release gates.`,
@@ -322,10 +322,11 @@ const playbookOneBox = [
           <span class="eo-step-badge">02 &middot; ECOSYSTEM FIT &middot; COMPLEMENT, NOT DUPLICATE</span>
           <h2 class="eo-h2">How This Hub Differs From &amp; Complements Microsoft Learn and Azure Architecture Center</h2>
           <p class="eo-sub">
-            Microsoft Learn owns <strong>single-service product specs</strong> and Azure Architecture Center owns
-            <strong>evergreen reference architectures</strong>. This hub supplies the missing
-            <strong>last-mile production cutover &amp; delivery layer</strong>—and acts as a vetted upstream incubator
-            into both.
+            Microsoft Learn is the authoritative <strong>single-service specification</strong> and Azure Architecture
+            Center provides broad, <strong>evergreen reference architectures</strong>. This hub adds the
+            <strong>enterprise architecture industrialization &amp; last-mile solutioning layer</strong>—packaging
+            Customer-Zero cross-service seams into interactive sizing tools, regulated profiles, executable CI/KQL
+            release gates, and 3-week delivery scopes while graduating matured patterns upstream via Stage 4B.
           </p>
         </div>
 
