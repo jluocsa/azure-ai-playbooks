@@ -159,11 +159,9 @@ const playbookOneBox = [
 
         <p class="eo-lead">
           Enterprise AI projects rarely stall on a basic demo—they stall at production scale when
-          <strong>cost, latency, traffic spikes, and security boundaries collide</strong>. Built on
-          <strong>Microsoft Learn</strong> and complementing the <strong>Azure Architecture Center</strong>, this
-          governed factory turns proven Customer-Zero solutions into
-          <strong>cross-service delivery playbooks, interactive sizing tools, 3-week scopes, and executable CI/KQL guardrails</strong>—while
-          feeding mature patterns upstream into official docs.
+          <strong>cost, latency, traffic spikes, and security boundaries collide</strong>. This hub is a governed
+          factory that takes proven solutions from one flagship customer engagement and packages them into
+          <strong>reusable playbooks, 3-week delivery scopes, and automated guardrails</strong>.
         </p>
 
         <div class="eo-hero-actions no-print">
