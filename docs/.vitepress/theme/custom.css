@@ -347,9 +347,167 @@
   color: var(--vp-c-text-2);
 }
 .dark .arch-diagram {
-  background: #f4f7fb;
-  border-color: #334155;
+  background: linear-gradient(180deg, #0f1928 0%, #0b1320 100%);
+  border-color: var(--ms-border-subtle);
   border-top-color: var(--vp-c-brand-1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+}
+
+/* Native Dark-Mode Adaptation Across All Inline Blueprint SVGs */
+.dark .arch-diagram svg rect[fill="#edf3fb"],
+.dark .arch-diagram svg rect[fill="#eff6ff"],
+.dark .arch-diagram svg rect[fill="#f0f6fc"] {
+  fill: #13233b;
+}
+
+.dark .arch-diagram svg rect[fill="#eaf4f5"],
+.dark .arch-diagram svg rect[fill="#eaf7f5"],
+.dark .arch-diagram svg rect[fill="#ecfdf5"] {
+  fill: #0f292c;
+}
+
+.dark .arch-diagram svg rect[fill="#fff7eb"],
+.dark .arch-diagram svg rect[fill="#fffbeb"] {
+  fill: #291d0e;
+}
+
+.dark .arch-diagram svg rect[fill="#fef2f2"],
+.dark .arch-diagram svg rect[fill="#fff1f2"],
+.dark .arch-diagram svg rect[fill="#fdecea"] {
+  fill: #2d1419;
+}
+
+.dark .arch-diagram svg rect[fill="#f5f3ff"],
+.dark .arch-diagram svg rect[fill="#ede9fe"] {
+  fill: #1e1836;
+}
+
+.dark .arch-diagram svg rect[fill="#f8fafc"],
+.dark .arch-diagram svg rect[fill="#fff"],
+.dark .arch-diagram svg rect[fill="#ffffff"] {
+  fill: #162235;
+}
+
+.dark .arch-diagram svg rect[fill="#dbeafe"] {
+  fill: #1e3a5f;
+}
+
+.dark .arch-diagram svg rect[fill="#fef3c7"] {
+  fill: #45270b;
+}
+
+.dark .arch-diagram svg rect[stroke="#0f766e"],
+.dark .arch-diagram svg rect[stroke="#16858a"],
+.dark .arch-diagram svg rect[stroke="#6ca9a8"] {
+  stroke: #2dd4bf;
+}
+
+.dark .arch-diagram svg rect[stroke="#5b87b2"],
+.dark .arch-diagram svg rect[stroke="#6c93b8"],
+.dark .arch-diagram svg rect[stroke="#93adc7"],
+.dark .arch-diagram svg rect[stroke="#b0c4de"] {
+  stroke: #5b9bf8;
+}
+
+.dark .arch-diagram svg rect[stroke="#d97706"],
+.dark .arch-diagram svg rect[stroke="#be7730"],
+.dark .arch-diagram svg rect[stroke="#d99b52"] {
+  stroke: #f59e0b;
+}
+
+.dark .arch-diagram svg rect[stroke="#dc2626"],
+.dark .arch-diagram svg rect[stroke="#d9534f"] {
+  stroke: #f87171;
+}
+
+.dark .arch-diagram svg text[fill="#183e62"],
+.dark .arch-diagram svg text[fill="#143d65"],
+.dark .arch-diagram svg text[fill="#1e40af"],
+.dark .arch-diagram svg text[fill="#1d4ed8"],
+.dark .arch-diagram svg text[fill="#214f7a"],
+.dark .arch-diagram svg text[fill="#0f172a"],
+.dark .arch-diagram svg tspan[fill="#143d65"] {
+  fill: #93c5fd;
+}
+
+.dark .arch-diagram svg text[fill="#115e59"],
+.dark .arch-diagram svg text[fill="#115e63"],
+.dark .arch-diagram svg text[fill="#0e7279"],
+.dark .arch-diagram svg text[fill="#0f766e"] {
+  fill: #5eead4;
+}
+
+.dark .arch-diagram svg text[fill="#92400e"],
+.dark .arch-diagram svg text[fill="#8a4b0f"],
+.dark .arch-diagram svg text[fill="#985a18"],
+.dark .arch-diagram svg text[fill="#b45309"] {
+  fill: #fcd34d;
+}
+
+.dark .arch-diagram svg text[fill="#991b1b"],
+.dark .arch-diagram svg text[fill="#a93226"],
+.dark .arch-diagram svg text[fill="#b91c1c"] {
+  fill: #fca5a5;
+}
+
+.dark .arch-diagram svg text[fill="#334e68"],
+.dark .arch-diagram svg text[fill="#35556f"],
+.dark .arch-diagram svg text[fill="#355d65"],
+.dark .arch-diagram svg text[fill="#475569"] {
+  fill: #cbd5e1;
+}
+
+.dark .arch-diagram svg text[fill="#526c80"],
+.dark .arch-diagram svg text[fill="#5a7187"],
+.dark .arch-diagram svg text[fill="#64748b"] {
+  fill: #94a3b8;
+}
+
+.dark .arch-diagram svg path[stroke="#0f766e"],
+.dark .arch-diagram svg path[stroke="#16858a"],
+.dark .arch-diagram svg line[stroke="#0f766e"] {
+  stroke: #2dd4bf;
+}
+
+.dark .arch-diagram svg path[fill="#0f766e"],
+.dark .arch-diagram svg path[fill="#16858a"],
+.dark .arch-diagram svg circle[fill="#0f766e"] {
+  fill: #2dd4bf;
+}
+
+.dark .arch-diagram svg path[stroke="#1d4ed8"],
+.dark .arch-diagram svg path[stroke="#214f7a"],
+.dark .arch-diagram svg path[stroke="#0284c7"] {
+  stroke: #60a5fa;
+}
+
+.dark .arch-diagram svg path[fill="#1d4ed8"],
+.dark .arch-diagram svg path[fill="#0284c7"],
+.dark .arch-diagram svg circle[fill="#1d4ed8"] {
+  fill: #60a5fa;
+}
+
+.dark .arch-diagram svg path[stroke="#b45309"],
+.dark .arch-diagram svg path[stroke="#be7730"],
+.dark .arch-diagram svg path[stroke="#d97706"] {
+  stroke: #fbbf24;
+}
+
+.dark .arch-diagram svg path[fill="#b45309"],
+.dark .arch-diagram svg path[fill="#d97706"] {
+  fill: #fbbf24;
+}
+
+.dark .arch-diagram svg path[stroke="#5a7187"] {
+  stroke: #94a3b8;
+}
+
+.dark .arch-diagram svg line[stroke="#cbd5e1"] {
+  stroke: #334155;
+}
+
+.dark .arch-diagram svg line[stroke="#d9534f"] {
+  stroke: #f87171;
 }
 
 /* ==========================================================================
@@ -2156,6 +2314,8 @@
   .arch-diagram {
     overflow: visible !important;
     break-inside: avoid;
+    background: #fcfdff !important;
+    border-color: #e2e8f0 !important;
   }
   .arch-diagram svg {
     min-width: 0 !important;
