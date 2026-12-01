@@ -109,3 +109,18 @@ Microsoft Learn is the authoritative **single-service specification** and Azure 
 ::: tip Graduation & De-Duplication Rule (Stage 4B)
 When an architectural pattern incubated in this hub matures and merges upstream into **Microsoft Learn** or the **Azure Architecture Center**, the playbook converts that section into a direct <span class="ev-badge ev-m">[M]</span> link back to the official article and retains only the **last-mile operational kits** (sizing calculators, regulated workload profiles, CI/KQL automation, and 3-week delivery scope).
 :::
+
+## Stage 4B · Upstream Microsoft Learn & AAC Graduation Ledger {#stage-4b-upstream-graduation-ledger}
+
+To keep the **upstream feeder** commitment auditable rather than aspirational, every Playbook pattern earmarked for official Microsoft Learn or Azure Architecture Center contribution is tracked below with its exact official destination, current submission status, and what remains in this hub after graduation.
+
+| ID | Incubated Hub Pattern (Source) | Target Official Destination | Current Status | What Stays in This Hub Post-Graduation |
+| :--- | :--- | :--- | :--- | :--- |
+| **`UPL-01`** | **GPT-5.6 PTU-M Breakpoint Boundary &amp; APIM Leg Stripping** ([Ch 04](/playbooks/prompt-caching/qualify/04-ptu-sizing-math), [Ch 10](/playbooks/prompt-caching/design/10-apim-spillover)) | [Microsoft Learn · Prompt Caching in Azure OpenAI](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching) (`MicrosoftDocs/azure-ai-docs`) | **Ready for PR** | `pcr_lint.py` (`PCR005`) static check &amp; copy-ready APIM spillover policy kit |
+| **`UPL-02`** | **Stateless Agent Prefix Ordering (`Pos 1–6`) &amp; `>15 RPM` Sharding** ([Ch 07](/playbooks/prompt-caching/design/07-prefix-taxonomy), [Ch 09](/playbooks/prompt-caching/design/09-wire-controls)) | [Azure Architecture Center · Multi-Backend Azure OpenAI Gateway](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-multi-backend) (`MicrosoftDocs/architecture-center`) | **Candidate Scoped** | `PCR001–PCR004` AST linter, 2-pass eval assertions &amp; 3-week delivery scope |
+| **`UPL-03`** | **Two-Regime PTU Sizing &amp; Seasonal Filing-Cliff Hybrid Spillover** ([Ch 04](/playbooks/prompt-caching/qualify/04-ptu-sizing-math), [Regulated Profile](/playbooks/prompt-caching/profiles/regulated-multi-engagement#3-seasonal-filing-cliff-deal-sprint-ptu-economics)) | [Microsoft Learn · Determine PTU Sizing for a Workload](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/provisioned-throughput-sizing) (`MicrosoftDocs/azure-ai-docs`) | **Candidate Scoped** | Interactive Vue PTU/Shard Calculator, `ptu-cache-release-gate.kql` &amp; sanitized `ADR-001` |
+| **`UPL-04`** | **Regulated Ethical-Wall Cache Postures (`Posture A` vs. `Posture B`) &amp; Chargeback Separation** ([Regulated Profile](/playbooks/prompt-caching/profiles/regulated-multi-engagement)) | [Azure Architecture Center · AI Workloads](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/) (`MicrosoftDocs/architecture-center`) | **Incubating (`v1.0`)** | `C-WP1–C-WP4` workpaper parity gate, FinOps chargeback KQL &amp; customer-repo ADR template |
+
+::: info Status Integrity Policy
+Statuses move strictly in order: **`Incubating`** &rarr; **`Candidate Scoped`** &rarr; **`Ready for PR`** &rarr; **`PR Open (#link)`** &rarr; **`Merged (De-Duplicated to [M])`**. No item is marked `PR Open` or `Merged` until its public `MicrosoftDocs/azure-ai-docs` or `MicrosoftDocs/architecture-center` PR link is published in this table.
+:::
