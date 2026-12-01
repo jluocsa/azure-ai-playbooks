@@ -1,40 +1,165 @@
-# Enterprise Azure AI Architecture Playbooks
+<div align="center">
 
-Live Hub: **<https://jluocsa.github.io/azure-ai-playbooks/>**
+<a href="https://jluocsa.github.io/azure-ai-playbooks/">
+  <img src="./docs/public/og-card.png" alt="Enterprise Azure AI & Microsoft Foundry Architecture Playbooks — Solution Industrialization Hub" width="100%" />
+</a>
 
-A governed, multi-author field playbook hub that converts **Customer-Zero** Azure AI and Microsoft Foundry architecture engagements into **repeatable engineering patterns, readiness gates, and scopable delivery kits**.
+# Enterprise Azure AI & Microsoft Foundry Architecture Playbooks
 
-Built with [VitePress](https://vitepress.dev/), enforced by an automated pre-publication sanitization gate (`scripts/check-sanitized.mjs`), zero-dependency `PCR001–006` CLI linting (`docs/public/kits/pcr_lint.py`), and print-ready Markdown white-paper subpages (`@media print`).
+**Production-proven architecture playbooks, interactive PTU & FinOps sizing calculators, regulated ethical-wall profiles, and zero-dependency MIT CI/KQL release gates for Azure OpenAI in Microsoft Foundry Models (`GPT-5.6`, `GPT-6`, `GPT-6.1`), Azure API Management AI Gateways, and Multi-Region BCP.**
 
-## Executive & Field Architecture Introduction Film (2:56 · 1080p HD with Studio Voiceover)
+[![Live Playbook Hub](https://img.shields.io/badge/Live_Hub-jluocsa.github.io-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)](https://jluocsa.github.io/azure-ai-playbooks/)
+[![Playbook 01 Live](https://img.shields.io/badge/Playbook_01-Live_v1.0_(15_Chapters)-0F766E?style=for-the-badge)](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/start/01-executive-thesis)
+[![PTU Calculator](https://img.shields.io/badge/Interactive-PTU_%26_Shard_Calculator-6D28D9?style=for-the-badge)](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/qualify/04-ptu-sizing-math)
+[![MIT Kits](https://img.shields.io/badge/MIT_Kits-pcr__lint.py_%2B_KQL_Gate-D97706?style=for-the-badge)](https://jluocsa.github.io/azure-ai-playbooks/papers/engineering-kits)
+[![License: MIT & CC BY 4.0](https://img.shields.io/badge/License-MIT_%2F_CC_BY_4.0-1D4ED8?style=for-the-badge)](./LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/Co--Authors-PRs_Welcome-10B981?style=for-the-badge)](./CONTRIBUTING.md)
 
-<video controls playsinline preload="metadata" poster="./docs/public/video/azure-ai-playbooks-csa-forum-intro-poster.png" width="100%">
-  <source src="./docs/public/video/azure-ai-playbooks-csa-forum-intro.mp4" type='video/mp4; codecs="avc1.64002a, mp4a.40.2"' />
-  <source src="./docs/public/video/azure-ai-playbooks-csa-forum-intro.webm" type='video/webm; codecs="vp9, opus"' />
-  <a href="https://jluocsa.github.io/azure-ai-playbooks/#csa-forum-video" title="Watch the 2:56 Executive & Field Studio Introduction Film with Voiceover, 8 Chapters & Captions">
-    <img src="./docs/public/video/readme-video-card.png" alt="Watch the 2:56 Executive & Field Studio Introduction Film (1080p HD with Voiceover, Score & Synchronized Captions)" width="100%" />
-  </a>
-</video>
+[**Explore Live Hub**](https://jluocsa.github.io/azure-ai-playbooks/) &middot;
+[**Playbook 01 (GPT-5.6/6/6.1 Cutover)**](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/start/01-executive-thesis) &middot;
+[**Live PTU Calculator**](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/qualify/04-ptu-sizing-math) &middot;
+[**30-Min Intake Triage**](https://jluocsa.github.io/azure-ai-playbooks/operating-model/delivery-scoping) &middot;
+[**Regulated Ethical Walls**](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/profiles/regulated-multi-engagement) &middot;
+[**White Paper (PDF)**](https://jluocsa.github.io/azure-ai-playbooks/papers/foundry-prompt-caching-gpt56-whitepaper) &middot;
+[**CI Linter & KQL Kits**](https://jluocsa.github.io/azure-ai-playbooks/papers/engineering-kits)
 
-> **▶ Watch Online with Sound:** [**Open Interactive Hub Cinema Player (8 Chapters + Captions)**](https://jluocsa.github.io/azure-ai-playbooks/#csa-forum-video) &middot; [**Stream / Download 1080p MP4 (PowerPoint & Teams)**](https://jluocsa.github.io/azure-ai-playbooks/video/azure-ai-playbooks-csa-forum-intro.mp4) &middot; [**Stream 1080p WebM (VS Code & Browsers)**](https://jluocsa.github.io/azure-ai-playbooks/video/azure-ai-playbooks-csa-forum-intro.webm)
+</div>
+
+---
+
+Enterprise AI initiatives rarely fail on a prototype—they stall at **production cutover** when model retirement waves (`gpt-4o`, `gpt-4.1`, `o3-mini` &rarr; `gpt-5.6`, `gpt-6`, `gpt-6.1`), silent prompt-cache misses, Provisioned Throughput (`PTU-M`) capacity spikes, HTTP `429` throttling storms, and regulated client-isolation walls collide.
+
+This governed, multi-author hub converts **Customer-Zero** enterprise production wins into **sanitized, Microsoft Learn-verified (`[M]`) playbooks, interactive sizing tools, 3-week delivery blueprints, and drop-in MIT automation gates**.
+
+| Measured Production Outcome | Engineering Mechanism | Where to Inspect |
+| :--- | :--- | :--- |
+| **`2.56×` PTU Capacity Spike Prevented** | `170 PTUs` at `80%` KV cache reuse vs. `435 PTUs` on an un-tuned `0%`-hit migration (`gpt-5.6-terra`, 5-PTU increment) via `Pos 1–6` prefix ordering &amp; `>15 RPM` key sharding | [Playbook 01 · PTU Math &amp; Live Calculator](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/qualify/04-ptu-sizing-math) |
+| **`71%` Peak-Season TCO Saved** | Right-sized annual `PTU-M` baseline paired with SKU-aware Azure APIM `429 Retry-After` spillover to Standard PAYG during `3×–6×` filing/audit cliffs | [Regulated Profile · Filing-Cliff Economics](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/profiles/regulated-multi-engagement#3-seasonal-filing-cliff-deal-sprint-ptu-economics) |
+| **`15` Standing Cutover Controls (`C1–C15`)** | Zero-dependency Python AST PR linter (`pcr_lint.py`), 2-pass DeepEval cache assertions, and two-regime Application Insights KQL release gate | [MIT Kits &amp; PR Cutover Checklist](https://jluocsa.github.io/azure-ai-playbooks/papers/) |
+| **`30-Min` Triage &rarr; `3-Week` Delivery Scope** | Interactive intake qualification scorecard with concrete weekly exit artifacts for Architecture Design Sessions (ADS) and customer readiness sprints | [Repeatable 3-Week Delivery Blueprint](https://jluocsa.github.io/azure-ai-playbooks/operating-model/delivery-scoping) |
+
+---
+
+## Executive & Field Architecture Introduction Film (2:56 · 1080p HD · 8 Chapters)
+
+<a href="https://jluocsa.github.io/azure-ai-playbooks/#csa-forum-video" title="Watch the 2:56 Executive & Field Studio Introduction Film with Voiceover, 8 Chapters & Synchronized Captions">
+  <img src="./docs/public/video/readme-video-card.png" alt="Watch the 2:56 Executive & Field Studio Introduction Film — 1080p HD with Studio Voiceover, Score, 8 Chapters & Synchronized Captions" width="100%" />
+</a>
+
+> **▶ Watch with Sound:** [**Interactive Hub Cinema Player (8 Chapters + Captions)**](https://jluocsa.github.io/azure-ai-playbooks/#csa-forum-video) &middot; [**Download 1080p MP4 (PowerPoint / Teams)**](https://jluocsa.github.io/azure-ai-playbooks/video/azure-ai-playbooks-csa-forum-intro.mp4?v=4) &middot; [**Stream 1080p WebM**](https://jluocsa.github.io/azure-ai-playbooks/video/azure-ai-playbooks-csa-forum-intro.webm?v=4) &middot; [**WebVTT Transcript**](./docs/public/video/azure-ai-playbooks-csa-forum-intro.vtt)
+
+---
 
 ## How This Hub Complements Microsoft Learn & Azure Architecture Center
 
-This hub **never duplicates or forks official Microsoft documentation**. Each surface owns a distinct layer:
+This hub **never duplicates or forks official Microsoft documentation**. Each surface owns a distinct layer in the enterprise AI lifecycle:
 
-| Surface | Role & Cadence | Concrete Deliverables | Relationship |
+| Surface | Role &amp; Cadence | Concrete Deliverables | Relationship |
 | :--- | :--- | :--- | :--- |
-| **[Microsoft Learn](https://learn.microsoft.com/en-us/azure/foundry/)** | Authoritative single-service API & feature spec | Parameter syntax, limits, quotas & pricing tables (e.g., [Prompt Caching](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching)) | **System of record** (cited directly as `[M]`) |
-| **[Azure Architecture Center (AAC)](https://learn.microsoft.com/en-us/azure/architecture/)** | Evergreen reference architectures & WAF/CAF guidance | Broad conceptual architectures, decision trees & service-choice guides | **Upstream graduation target** (Stage 4B routes mature patterns into AAC/Learn PRs) |
-| **This Hub (`azure-ai-playbooks`)** | High-velocity Customer-Zero cutover & delivery layer | Cross-service middleware patterns (`Pos 1–6`, APIM SKU spillover), interactive PTU/TCO calculators, regulated ethical-wall profiles, `pcr_lint.py` CI linter, KQL release gates, `C1–C15` checklists & 3-week scopes | **Field incubator + last-mile execution kits** AAC intentionally does not publish |
+| **[Microsoft Learn](https://learn.microsoft.com/en-us/azure/foundry/)** | Authoritative single-service API &amp; feature specification | Parameter syntax, token thresholds, limits, quotas &amp; pricing tables (e.g., [Prompt Caching in Azure OpenAI](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching)) | **System of record** (cited directly via `[M]` links) |
+| **[Azure Architecture Center (AAC)](https://learn.microsoft.com/en-us/azure/architecture/)** | Evergreen reference architectures &amp; WAF / CAF guidance | Broad conceptual diagrams, decision trees &amp; service-choice guides (e.g., [Multi-Backend AI Gateway Guide](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-multi-backend)) | **Upstream graduation target** (Stage 4B routes mature evergreen patterns into AAC &amp; Learn PRs) |
+| **This Hub (`azure-ai-playbooks`)** | High-velocity Customer-Zero cutover &amp; execution workbench | Cross-service middleware design (`Pos 1–6`, APIM SKU spillover), interactive PTU/TCO calculators, regulated ethical-wall profiles, `pcr_lint.py` CI linter, KQL release gates, `C1–C15` PR checklists &amp; 3-week scopes | **Field incubator + last-mile execution kits** AAC intentionally does not publish |
 
-## Why This Hub Exists
+```mermaid
+flowchart LR
+  S1["1. Customer-Zero<br/>Live Prod Telemetry"] --> S2["2. Sanitization Gate<br/>check-sanitized.mjs"]
+  S2 --> S3["3. Peer Arch Review<br/>[M] Learn vs [Arch]"]
+  S3 --> S4A["4A. Patent / IP Hold<br/>Prior-Art Screen"]
+  S3 --> S4B["4B. Learn & AAC PR<br/>Upstream Graduation"]
+  S3 --> S4C["4C. Field Playbook<br/>Web + PDF + MIT Kits"]
+  S4B --> S5["5. 1:N Field Reuse<br/>ADS, 3-Wk Scope & CI"]
+  S4C --> S5
+```
 
-1. **1:N Architectural Leverage:** One deep Customer-Zero engagement sets a verified engineering bar reusable across specialist teams and enterprise accounts without re-deriving cross-service answers under cutover pressure.
-2. **Cutover & Capacity Risk Protection:** Readiness gates (`C1–C15`), two-regime PTU math, and APIM spillover patterns prevent latency regressions, HTTP `429` storms, and stalled rollouts during model retirement waves.
-3. **Solution Industrialization Factory:** Standardizes the pipeline from *Customer-Zero Validation → Sanitization Gate → Architecture Review → IP / Product Group / Playbook Disposition*.
-4. **Governed Field-to-Product Pathway:** Routes field discoveries cleanly toward Product Group feedback, Azure Architecture Center pull requests, or prior-art-safe IP review before publication.
-5. **Scopable Delivery Accelerators:** Pairs every playbook with an intake qualification scorecard, a 3-week readiness engagement blueprint, static CI rules, eval contracts, and Application Insights KQL gates.
+---
+
+## 30-Second Quick Start: Run the MIT Release Gates Locally
+
+Every automation kit is **MIT-licensed**, **zero-dependency**, and ready to drop straight into GitHub Actions, Azure DevOps, or Application Insights:
+
+### 1. Scan Any Repo for Prefix-Breaking Anti-Patterns (`PCR001–PCR006`)
+
+Works across **Python, TypeScript, JavaScript, and C#** codebases with zero third-party packages (`python >= 3.9`):
+
+```bash
+# Clone or download docs/public/kits/pcr_lint.py directly
+python docs/public/kits/pcr_lint.py ./src
+
+# Emit structured JSON findings for CI / SARIF pipelines
+python docs/public/kits/pcr_lint.py ./src --json
+```
+
+**What `pcr_lint.py` catches before production cutover:**
+- `PCR001` — Missing or high-cardinality `prompt_cache_key` (e.g., embedding `user_id`, `request_id`, or `engagement_id`)
+- `PCR002` — Volatile timestamps (`datetime.now`, `DateTime.UtcNow`, `Date.now`) or `req_ctx` injected near Position 1
+- `PCR003` — Unsorted `tools[]` or JSON schemas (`json.dumps` missing `sort_keys=True`) causing silent cross-pod cache misses
+- `PCR004` — Live RAG chunks or dynamic retrieval blocks injected before static `T0` instructions
+- `PCR005` — Unsupported explicit `prompt_cache_breakpoint` / `prompt_cache_options` sent to `GPT-5.6 PTU-M` (causes HTTP `400`)
+- `PCR006` — Missing `cached_tokens` / `cache_write_tokens` OpenTelemetry extraction
+
+### 2. Size PTU-M, Cache Shards & Seasonal Spillover in Your Browser (Zero Telemetry)
+
+- **[Two-Regime PTU &amp; Shard Calculator](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/qualify/04-ptu-sizing-math):** Compare pre-GPT-6 (`0%` cached PTU draw, `6×` output) vs. GPT-6 / GPT-6.1 normalized weights (`0.1×`/`0.05×` cached read, `1.25×` write, `5.0×` output), calculate `N = ⌈Peak RPM ÷ 12⌉` cache shards, and copy a Markdown estimate.
+- **[30-Minute Customer Intake Scorecard](https://jluocsa.github.io/azure-ai-playbooks/operating-model/delivery-scoping):** Score 6 architectural boundaries live in discovery and generate a copy-ready ADS or 3-week engagement scope.
+
+### 3. Deploy the Live Telemetry Gate & PR Checklist
+
+- **Azure Monitor / App Insights KQL:** Copy [`docs/public/kits/ptu-cache-release-gate.kql`](./docs/public/kits/ptu-cache-release-gate.kql) to monitor deployment-wide `DeployPeakNormTPM`, per-shard `HitRatePct` (`≥80%`), `CachedSharePct` (`≥60%`), and `ReadWriteRatio` (`≥10:1`).
+- **PR / Release Sign-Off:** Paste [`C1–C15` Migration Readiness Checklist](https://jluocsa.github.io/azure-ai-playbooks/papers/migration-readiness-checklist) directly into `.github/pull_request_template.md` or Azure DevOps release gates.
+
+---
+
+## Playbook Catalog & Architecture Coverage
+
+| Track / Asset | Status | Scope &amp; Production Layer | Key Deliverables |
+| :--- | :---: | :--- | :--- |
+| **[Operating Model &amp; Factory](https://jluocsa.github.io/azure-ai-playbooks/operating-model/industrialization-pipeline)** | **Live** | 5-Stage Customer-Zero industrialization pipeline, 4-tier evidence discipline (`[M]`/`[Arch]`/`[Agree]`/`[Validate]`), Learn/AAC Stage 4B graduation rule &amp; 3-week scoping | [Pipeline](https://jluocsa.github.io/azure-ai-playbooks/operating-model/industrialization-pipeline) · [Governance](https://jluocsa.github.io/azure-ai-playbooks/operating-model/governance-and-quality) · [3-Week Scope](https://jluocsa.github.io/azure-ai-playbooks/operating-model/delivery-scoping) |
+| **[Playbook 01 · Prompt Caching &amp; PTU Readiness (GPT-5.6+)](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/start/01-executive-thesis)** | **Live `v1.0`** | 15 chapters covering Model 2 stateless hydration, `Pos 1–6` `Scope × Volatility` prefix ordering, 6 anti-patterns, `>15 RPM` key sharding, SKU-aware APIM spillover, two-regime PTU math, 7-layer quality gates &amp; `C1–C15` | [15 Chapters](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/start/01-executive-thesis) · [PTU Calculator](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/qualify/04-ptu-sizing-math) · [White Paper (PDF)](https://jluocsa.github.io/azure-ai-playbooks/papers/foundry-prompt-caching-gpt56-whitepaper) · [`pcr_lint.py` + KQL](https://jluocsa.github.io/azure-ai-playbooks/papers/engineering-kits) |
+| **[Workload Profile · Regulated Multi-Engagement &amp; Ethical Walls](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/profiles/regulated-multi-engagement)** | **Live `v1.0`** | Assurance, tax, legal &amp; financial platforms: `Posture A` zero-client-cache mode vs. `Posture B`, out-of-band `x-cost-center` OTel FinOps chargeback, `71%` filing-cliff TCO &amp; `C-WP1–C-WP4` workpaper parity | [Regulated Profile](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/profiles/regulated-multi-engagement) · [FinOps Chargeback KQL](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/profiles/regulated-multi-engagement#2-chargeback-vs-cache-key-separation-preventing-cardinality-collapse) |
+| **[Playbook 02 · Multi-Backend Foundry APIM AI Gateway](https://jluocsa.github.io/azure-ai-playbooks/playbooks/series-charters/#playbook-02-multi-backend-foundry-apim-gateway-spillover)** | **Chartered** | Managed Identity RBAC, native `Retry-After` backend-pool circuit breakers, GPT-5.6 SKU breakpoint stripping, unbuffered SSE streaming &amp; token quotas | [Series Charter (Co-Author Open)](https://jluocsa.github.io/azure-ai-playbooks/playbooks/series-charters/#playbook-02-multi-backend-foundry-apim-gateway-spillover) |
+| **[Playbook 03 · Multi-Region Foundry BCP &amp; Failover Drills](https://jluocsa.github.io/azure-ai-playbooks/playbooks/series-charters/#playbook-03-multi-region-foundry-bcp-failover-drills)** | **Chartered** | Global vs. Data Zone vs. Regional PTU-M residency boundaries, cold-cache regional failover surge modeling, Cosmos DB + AI Search stamp sync &amp; Game-Day drills | [Series Charter (Co-Author Open)](https://jluocsa.github.io/azure-ai-playbooks/playbooks/series-charters/#playbook-03-multi-region-foundry-bcp-failover-drills) |
+
+---
+
+## Frequently Asked Architecture Questions
+
+<details>
+<summary><strong>Why did our Azure OpenAI PTU requirement spike 2×–2.5× after upgrading from GPT-4o to GPT-5.6 or GPT-6?</strong></summary>
+
+Stateless web/container agents (`Model 2`) re-send `4,000–25,000+` system, tool, and rubric tokens on every turn. A single dynamic character before token `1,024` (such as a live timestamp, user ID, or unsorted `tools[]` JSON) forces `cached_tokens = 0`. In addition, `gpt-5.6` and `gpt-6` default `reasoning.context` to `"all_turns"` (amplifying multi-turn input volume) and introduce billed cache writes. See [Ch 03 · KV Mechanics](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/start/03-kv-mechanics) and [Ch 08 · Anti-Patterns](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/design/08-anti-patterns).
+
+</details>
+
+<details>
+<summary><strong>Do explicit <code>prompt_cache_breakpoint</code> controls work on GPT-5.6 PTU-M deployments?</strong></summary>
+
+**No.** Per published [Microsoft Learn documentation](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching), explicit breakpoints work on **Standard PAYG (`GPT-5.6+`)** and **PTU-M (`GPT-6` and newer)**—not on `GPT-5.6 PTU-M`. When mixing `GPT-5.6 PTU-M` primary with Standard PAYG spillover behind Azure API Management, strip breakpoint fields on the `5.6 PTU-M` leg while preserving `Pos 1–6` prefix ordering and sharded `prompt_cache_key`. See [Ch 04 · SKU Boundary](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/qualify/04-ptu-sizing-math) and [Ch 10 · APIM Spillover](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/design/10-apim-spillover).
+
+</details>
+
+<details>
+<summary><strong>Can Azure OpenAI prompt caching leak data across clients or regulated engagements?</strong></summary>
+
+Prompt caching reuses KV attention tensors **only** when the caller already transmits the exact character-for-character leading prefix (`≥1,024` tokens), never shares caches across Azure subscriptions, and honors Data Zone / Regional boundaries (`[M]`). For strict M&amp;A clean-rooms or MSAs prohibiting any temporary client-text caching, use **Posture A (Zero-Client-Cache Mode)** (`mode: "explicit"` with Breakpoint #1 at Pos 3 `T0` only). See the [Regulated Multi-Engagement Profile](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/profiles/regulated-multi-engagement).
+
+</details>
+
+<details>
+<summary><strong>How is this different from Microsoft Learn and Azure Architecture Center?</strong></summary>
+
+Microsoft Learn owns single-service API specs (`[M]`); Azure Architecture Center owns evergreen reference architectures. This hub **never forks official docs**—it builds on them to ship the rapid Customer-Zero cross-service cutover layer (calculators, middleware anti-patterns, ethical walls, CI AST linters, KQL gates, and 3-week scopes) and graduates mature patterns upstream into Learn &amp; AAC via **Stage 4B**. See [Where This Hub Fits](https://jluocsa.github.io/azure-ai-playbooks/operating-model/industrialization-pipeline#where-this-hub-fits).
+
+</details>
+
+---
+
+## Companion Open-Source Evaluation & Verification Repositories
+
+- **[`microsoft/waza`](https://github.com/microsoft/waza)** — CLI and evaluation framework for measuring agent skill trigger accuracy and trajectory quality.
+- **[`sentinel-evals`](https://github.com/jluocsa/sentinel-evals)** — Reproducible multi-turn LLM safety evaluation harness and baseline benchmarks.
+- **[`agentic-rag-scanner`](https://github.com/jluocsa/agentic-rag-scanner)** — Reference .NET / Azure workflow scanner for agentic RAG readiness and verification.
+
+---
 
 ## Repository Structure
 
@@ -42,41 +167,51 @@ This hub **never duplicates or forks official Microsoft documentation**. Each su
 azure-ai-playbooks/
 ├─ docs/
 │  ├─ .vitepress/
-│  │  ├─ config.mts                  # Site config, path-scoped sidebars & local search
-│  │  └─ theme/                      # Executive styling, @media print, <PlaybookMeta /> & <PtuCalculator />
-│  ├─ operating-model/               # Industrialization pipeline, governance & 3-week delivery scope
+│  │  ├─ config.mts                  # Site config, path-scoped sidebars, SEO/OG & local search
+│  │  └─ theme/                      # Fluent 2 Light/Dark theme, @media print, SVG theming & Vue tools
+│  ├─ operating-model/               # 5-stage factory, Learn/AAC boundaries, governance & 3-week scope
 │  ├─ playbooks/
-│  │  ├─ prompt-caching/             # Playbook 01 (Live): GPT-5.6+ Prompt Caching, PTU & Regulated Multi-Engagement Profile
+│  │  ├─ prompt-caching/             # Playbook 01 (Live): 15 chapters + Regulated Profile + Sources
 │  │  └─ series-charters/            # Playbooks 02 & 03: Scoped charters open for co-author leads
-│  ├─ papers/                        # Single-page Markdown white paper, inline kits & PR checklist subpages
+│  ├─ papers/                        # Printable single-page white paper, inline kits & C1–C15 checklist
 │  └─ public/
-│     ├─ kits/                       # Runnable pcr_lint.py CLI & ptu-cache-release-gate.kql
-│     └─ video/                      # 1080p CSA Forum studio intro MP4, poster PNG & synchronized WebVTT
+│     ├─ kits/                       # Runnable MIT pcr_lint.py CLI & ptu-cache-release-gate.kql
+│     └─ video/                      # 1080p 8-chapter intro MP4, WebM, poster PNG, card & WebVTT
 ├─ scripts/
-│  ├─ build-intro-video.mjs          # Deterministic 1080p studio video, neural VO, ambient score & VTT builder
-│  ├─ check-sanitized.mjs            # Blocks customer names, internal terms, emails & GUIDs
+│  ├─ build-intro-video.mjs          # Deterministic 1080p studio film, neural VO, score & VTT builder
+│  ├─ check-sanitized.mjs            # Automated confidentiality, email, org-acronym & GUID gate
 │  └─ deploy-gh-pages.mjs            # Runs sanitization + VitePress build & publishes to gh-pages
-├─ CONTRIBUTING.md                   # Co-authoring workflow & 3-gate pre-publication checklist
+├─ CONTRIBUTING.md                   # Multi-author workflow & 3-gate pre-publication checklist
 └─ .github/
-   ├─ CODEOWNERS                     # Per-playbook track ownership
-   ├─ pull_request_template.md       # Sanitization, ARB & IP disposition attestation
-   └─ workflows/deploy.yml           # Sanitization check -> CLI lint smoke -> VitePress build -> Pages
+   ├─ CODEOWNERS                     # Per-playbook track ownership & attribution
+   ├─ pull_request_template.md       # Sanitization, Peer ARB & IP disposition attestation
+   └─ workflows/deploy.yml           # Sanitization gate -> VitePress build -> GitHub Pages
 ```
 
 ## Local Development & Verification
 
 ```bash
 npm install
-npm run verify            # Run check:sanitized + production VitePress build
-npm run video:build       # Re-synthesize neural voiceover, ambient score, VTT & 1080p MP4
-npm run docs:dev          # Start local VitePress dev server
-npm run deploy:pages      # Verify sanitization, build static site, and push to origin/gh-pages
+npm run verify            # Gate 1 (Sanitization check) + VitePress production build
+npm run docs:dev          # Launch local VitePress dev server with hot reload
+npm run video:build       # Re-synthesize neural voiceover, ambient score, VTT & 1080p MP4/WebM
+npm run deploy:pages      # Verify sanitization, build static site, and publish to origin/gh-pages
 ```
 
-## Publishing to GitHub Pages
+## Contributing, Co-Authoring & Community
 
-1. Initialize a clean Git repository from this directory (`git init` — never import history from private customer repositories).
-2. If deploying at a root domain (`<owner>.github.io`), set `VITEPRESS_BASE=/`; for a project subpath (`<owner>.github.io/<repo>/`), the default `/azure-ai-playbooks/` base applies automatically.
-3. Run `npm run deploy:pages` to publish directly to the `gh-pages` branch (or push to `main` when GitHub Actions runners are enabled).
+Contributions are welcome from cloud architects, AI engineers, platform teams, and FinOps leads:
 
-> **Disclaimer:** Community architecture guidance grounded in public Microsoft Learn documentation. Personal/community views of the contributors; not official Microsoft product documentation or contractual SLA guidance.
+- **Use Playbook 01** on your next `GPT-5.6` / `GPT-6` / `GPT-6.1` migration and share feedback via Issues or PRs.
+- **Claim a Track Lead or Co-Author Charter** on [Playbook 02 (APIM AI Gateway)](https://jluocsa.github.io/azure-ai-playbooks/playbooks/series-charters/#playbook-02-multi-backend-foundry-apim-gateway-spillover) or [Playbook 03 (Multi-Region Foundry BCP)](https://jluocsa.github.io/azure-ai-playbooks/playbooks/series-charters/#playbook-03-multi-region-foundry-bcp-failover-drills) with full byline and `.github/CODEOWNERS` ownership.
+- **Contribute a Pattern, Anti-Pattern, KQL Query, or Lint Rule** following the 3-gate pre-publication checklist in [`CONTRIBUTING.md`](./CONTRIBUTING.md).
+
+If these playbooks, calculators, or MIT gates saved your team from a capacity spike or cutover fire-drill, **please consider starring the repository** so other Azure AI engineering teams can find it!
+
+---
+
+## Licensing & Disclaimer
+
+- **Documentation, Diagrams &amp; White Papers:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- **Code, CLI Linters &amp; KQL Queries (`docs/public/kits/`):** [MIT License](./LICENSE)
+- **Disclaimer:** Community architecture guidance grounded in public [Microsoft Learn](https://learn.microsoft.com/en-us/azure/foundry/) documentation. Personal and community views of the contributors; not official Microsoft product documentation or contractual SLA guidance.
