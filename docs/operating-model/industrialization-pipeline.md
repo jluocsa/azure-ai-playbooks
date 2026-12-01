@@ -97,7 +97,7 @@ This hub provides the **Solution Industrialization mechanism** that converts bes
 
 ## Where This Hub Fits: Microsoft Learn vs. Azure Architecture Center vs. Field Playbooks {#where-this-hub-fits}
 
-This hub is designed to **complement—never duplicate or fork—official Microsoft documentation**. Each surface owns a clear layer in the enterprise architecture lifecycle:
+Microsoft Learn is the authoritative **single-service specification** and Azure Architecture Center provides broad, **evergreen reference architectures**; this hub adds the **enterprise architecture industrialization and last-mile solutioning layer**—converting Customer-Zero cross-service seams into interactive sizing tools, regulated profiles, executable CI/KQL release gates, and 3-week delivery scopes without duplicating or forking official Microsoft documentation.
 
 | Dimension | [Microsoft Learn (Product Docs)](https://learn.microsoft.com/en-us/azure/foundry/) | [Azure Architecture Center (AAC)](https://learn.microsoft.com/en-us/azure/architecture/) | This Hub (Field Industrialization) |
 | :--- | :--- | :--- | :--- |

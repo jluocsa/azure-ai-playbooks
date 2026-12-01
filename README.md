@@ -52,7 +52,7 @@ This governed, multi-author hub converts **Customer-Zero** enterprise production
 
 ## How This Hub Complements Microsoft Learn & Azure Architecture Center
 
-This hub **never duplicates or forks official Microsoft documentation**. Each surface owns a distinct layer in the enterprise AI lifecycle:
+> **Positioning:** Microsoft Learn is the authoritative single-service specification and Azure Architecture Center provides broad, evergreen reference architectures; this hub adds the **enterprise architecture industrialization and last-mile solutioning layer**—packaging Customer-Zero cross-service seams into interactive sizing tools, regulated profiles, executable CI/KQL release gates, and 3-week delivery scopes without duplicating or forking official Microsoft documentation.
 
 | Surface | Role &amp; Cadence | Concrete Deliverables | Relationship |
 | :--- | :--- | :--- | :--- |
