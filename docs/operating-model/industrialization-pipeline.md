@@ -83,4 +83,21 @@ This hub provides the **Solution Industrialization mechanism** that converts bes
    - **Path A — Patent / Invention Disclosure Hold:** Novel algorithms or system mechanisms with non-obvious technical distinctions are routed confidentially for IP evaluation *before* any public commit (preventing accidental prior-art disclosure).
    - **Path B — Product Group & Official Docs Upstream:** Service-boundary gaps, telemetry seams, and cross-service reference architectures are packaged as concise Product Group engineering briefs or pull requests into Microsoft Learn / Azure Architecture Center.
    - **Path C — Industrialized Field Playbook:** Cross-service readiness standards, sizing calculators, static CI linters, and KQL workbooks publish into this hub (internal channel first; public mirror as an approved amplification step).
-5. **Multi-Account Delivery & Outcome Tracking:** Peer architects apply the playbook in Architecture Design Sessions (ADS) and structured 3-week readiness engagements, recording concrete engineering outcomes.
+5. **Multi-Account Delivery & Outcome Tracking:** Delivery teams apply the playbook in Architecture Design Sessions (ADS) and structured 3-week readiness engagements, recording concrete engineering outcomes.
+
+---
+
+## Where This Hub Fits: Microsoft Learn vs. Azure Architecture Center vs. Field Playbooks {#where-this-hub-fits}
+
+This hub is designed to **complement—never duplicate or fork—official Microsoft documentation**. Each surface owns a clear layer in the enterprise architecture lifecycle:
+
+| Dimension | [Microsoft Learn (Product Docs)](https://learn.microsoft.com/en-us/azure/foundry/) | [Azure Architecture Center (AAC)](https://learn.microsoft.com/en-us/azure/architecture/) | This Hub (Field Industrialization) |
+| :--- | :--- | :--- | :--- |
+| **Primary Role** | Authoritative **single-service specification** ("how a feature or API parameter works"). | **Evergreen reference architectures**, Well-Architected Framework (WAF), Cloud Adoption Framework (CAF), and service-choice guides. | **Customer-Zero delivery workbench &amp; upstream incubator** ("how a team qualifies, sizes, builds, and signs off a cross-service cutover in 3 weeks"). |
+| **Cadence &amp; Specificity** | Tracks GA and preview feature releases per service. | Broad, multi-industry, deliberately opinion-light; multi-month editorial cycle. | High-velocity, model-wave-specific (`gpt-4.x` &rarr; `gpt-5.6/6/6.1`), and industry-profiled (e.g., Ethical Walls, Filing Cliffs). |
+| **Concrete Artifacts** | API syntax, limits, quotas, and pricing tables. | Conceptual architecture diagrams, decision trees, and baseline deployment patterns. | **Last-mile execution assets:** 30-minute intake scorecard, interactive PTU/TCO calculators, `Pos 1–6` middleware anti-patterns, zero-dependency CI AST linters (`pcr_lint.py`), KQL release gates, `C1–C15` PR checklists, and 3-week engagement plans. |
+| **Relationship** | **System of record** (cited via <span class="ev-badge ev-m">[M]</span> links; never copied as an alternate spec). | **Upstream graduation target** via **Stage 4B** (matured evergreen patterns are submitted as AAC / Learn PRs). | **Field-to-AAC incubator + operational delivery layer** covering both the rapid Customer-Zero window and the execution kits AAC intentionally does not publish. |
+
+::: tip Graduation & De-Duplication Rule (Stage 4B)
+When an architectural pattern incubated in this hub matures and merges upstream into **Microsoft Learn** or the **Azure Architecture Center**, the playbook converts that section into a direct <span class="ev-badge ev-m">[M]</span> link back to the official article and retains only the **last-mile operational kits** (sizing calculators, regulated workload profiles, CI/KQL automation, and 3-week delivery scope).
+:::

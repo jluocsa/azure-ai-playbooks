@@ -35,6 +35,10 @@ description: Consolidated single-page architecture white paper covering stateles
 
 ## 01 · Executive Summary & Core Questions {#sec-01}
 
+::: info Scope Boundary: How This White Paper Complements Microsoft Learn & Azure Architecture Center
+This paper **does not duplicate or replace** [Microsoft Learn's Prompt Caching specification](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching) or the [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/). Product facts are cited directly back to Microsoft Learn (<span class="ev-badge ev-m">[M]</span>), and matured patterns graduate upstream into AAC via Stage 4B. What this white paper adds is the **Customer-Zero cross-service cutover layer**: `Pos 1–6` stateless agent prefix engineering, the APIM + GPT-5.6 PTU-M SKU-rewriting seam, regulated ethical-wall &amp; `71%` filing-cliff TCO math, and executable CI (`pcr_lint.py`), 2-pass DeepEval, and App Insights KQL release gates (`C1–C15`).
+:::
+
 Enterprise AI applications—such as **rubric-scoring / control-evaluation agents** and multi-node document-review workflows—assemble multi-thousand-token prompts combining system policies, skill catalogs, tool schemas, workspace context cards, and retrieved grounding evidence. Migrating these workloads from `gpt-4.x` or `o3-mini` to **GPT-5.6, GPT-6, and GPT-6.1** without explicit prefix engineering causes cache misses, a **2.56× spike in deployed PTU draw** (`170 → 435 PTUs` at the 5-PTU increment; `2.60×` raw TPM), higher time-to-first-token (TTFT) latency, and unamortized cache-write charges.
 
 1. **Prompt caching remains active on GPT-5.6+**, introducing an explicit control surface (`prompt_cache_key`, `prompt_cache_options`, `prompt_cache_breakpoint`), TTL-tiered cache-write billing (`12h` billed from November 1, 2026), and a default `reasoning.context = "all_turns"` setting on GPT-5.6 and GPT-6 that amplifies multi-turn token volume <span class="ev-badge ev-m">[M]</span>.

@@ -17,7 +17,8 @@ function printOverview() {
 async function copyCustomerPitch() {
   const pitch = [
     `Enterprise Azure AI — Solution Industrialization Hub (Verified 2026-11-18 21:21 PST)`,
-    `• What it solves: Prevents 2.56× PTU capacity spikes, cache-miss latency, and 429 throttling when migrating AI workloads to GPT-5.6, GPT-6, and GPT-6.1.`,
+    `• How it complements Learn & Azure Architecture Center: Cites Microsoft Learn as [M] product truth, feeds matured patterns upstream to Azure Architecture Center (Stage 4B), and ships the cross-service delivery kits, calculators & CI/KQL gates those sites do not publish.`,
+    `• What Playbook 01 solves: Prevents 2.56× PTU capacity spikes, cache-miss latency, and 429 throttling when migrating stateless agents to GPT-5.6, GPT-6, and GPT-6.1.`,
     `• Proven outcomes: 2.56× capacity spike avoided · 71% peak-season TCO saved · turnkey 3-week customer readiness scope.`,
     `• Includes: Live 30-min intake scorecard, two-regime PTU & shard calculator, regulated ethical-wall profile, printable white paper, and MIT Python/KQL release gates.`,
     `• Hub link: https://jluocsa.github.io/azure-ai-playbooks/`,
@@ -30,6 +31,39 @@ async function copyCustomerPitch() {
     }, 2200)
   } catch {}
 }
+
+const ecosystemLayers = [
+  {
+    tag: 'LAYER 1 · SYSTEM OF RECORD [M]',
+    tone: 'learn',
+    title: 'Microsoft Learn (Product Docs)',
+    role: 'Authoritative single-service API specs, parameter syntax, token limits, and pricing tables.',
+    leavesOut: 'Does not design multi-service agent middleware, regulated ethical walls, CI linters, or customer delivery plans.',
+    linkHref: 'https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching',
+    linkLabel: 'Example: Foundry Prompt Caching Docs',
+    external: true,
+  },
+  {
+    tag: 'LAYER 2 · UPSTREAM TARGET (STAGE 4B)',
+    tone: 'aac',
+    title: 'Azure Architecture Center (AAC)',
+    role: 'Evergreen reference architectures, Well-Architected & Cloud Adoption principles, and service selection guides.',
+    leavesOut: 'Deliberately broad and conceptual—multi-month editorial cycle; does not ship model-wave cutover kits, calculators, or PR gates.',
+    linkHref: 'https://learn.microsoft.com/en-us/azure/architecture/',
+    linkLabel: 'Explore Azure Architecture Center',
+    external: true,
+  },
+  {
+    tag: 'LAYER 3 · FIELD DELIVERY & INCUBATOR',
+    tone: 'hub',
+    title: 'This Hub (Customer-Zero Playbooks)',
+    role: 'Rapid cross-service cutover kits built on Learn + AAC: Pos 1–6 middleware design, live PTU/TCO calculators, ethical-wall profiles, CI/KQL gates & 3-week scopes.',
+    leavesOut: 'Never forks product docs: cites Learn as [M] truth and graduates evergreen patterns upstream into AAC & Learn via Stage 4B.',
+    linkHref: '/operating-model/industrialization-pipeline#where-this-hub-fits',
+    linkLabel: 'Inspect Ecosystem Boundaries & Stage 4B',
+    external: false,
+  },
+]
 
 const headlineStats = [
   {
@@ -125,9 +159,11 @@ const playbookOneBox = [
 
         <p class="eo-lead">
           Enterprise AI projects rarely stall on a basic demo—they stall at production scale when
-          <strong>cost, latency, traffic spikes, and security boundaries collide</strong>. This hub is a governed
-          factory that takes proven solutions from one flagship customer engagement and packages them into
-          <strong>reusable playbooks, 3-week delivery scopes, and automated guardrails</strong>.
+          <strong>cost, latency, traffic spikes, and security boundaries collide</strong>. Built on
+          <strong>Microsoft Learn</strong> and complementing the <strong>Azure Architecture Center</strong>, this
+          governed factory turns proven Customer-Zero solutions into
+          <strong>cross-service delivery playbooks, interactive sizing tools, 3-week scopes, and executable CI/KQL guardrails</strong>—while
+          feeding mature patterns upstream into official docs.
         </p>
 
         <div class="eo-hero-actions no-print">
@@ -262,11 +298,104 @@ const playbookOneBox = [
       </div>
     </section>
 
-    <!-- Story Step 2: Why This Solves the 1:1 Bottleneck -->
-    <section id="step-2-why" class="eo-section eo-section-alt">
+    <!-- Story Step 2: How This Complements Microsoft Learn & Azure Architecture Center -->
+    <section id="step-2-ecosystem" class="eo-section eo-section-alt">
       <div class="ms-container">
         <div class="eo-step-header">
-          <span class="eo-step-badge">02 &middot; THE PROBLEM SOLVED</span>
+          <span class="eo-step-badge">02 &middot; ECOSYSTEM FIT &middot; COMPLEMENT, NOT DUPLICATE</span>
+          <h2 class="eo-h2">How This Hub Differs From &amp; Complements Microsoft Learn and Azure Architecture Center</h2>
+          <p class="eo-sub">
+            Microsoft Learn owns <strong>single-service product specs</strong> and Azure Architecture Center owns
+            <strong>evergreen reference architectures</strong>. This hub supplies the missing
+            <strong>last-mile production cutover &amp; delivery layer</strong>—and acts as a vetted upstream incubator
+            into both.
+          </p>
+        </div>
+
+        <div class="arch-diagram eo-diagram">
+          <svg
+            viewBox="0 0 760 184"
+            role="img"
+            aria-labelledby="eo-eco-title eo-eco-desc"
+            font-family="Segoe UI, Inter, -apple-system, sans-serif"
+          >
+            <title id="eo-eco-title">Three Complementary Layers: Microsoft Learn, Azure Architecture Center, and Field Industrialization Playbooks</title>
+            <desc id="eo-eco-desc">Shows Microsoft Learn as the single-service API and pricing source of truth, Azure Architecture Center as the evergreen reference architecture catalog, and this Hub as the Customer-Zero cross-service delivery layer shipping calculators, regulated profiles, CI linters, KQL gates, and 3-week scopes while feeding matured patterns upstream via Stage 4B.</desc>
+            <defs>
+              <marker id="eo-arr-eco" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0 0 L8 4 L0 8Z" fill="#0f766e" />
+              </marker>
+              <marker id="eo-arr-up" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0 0 L8 4 L0 8Z" fill="#1d4ed8" />
+              </marker>
+            </defs>
+
+            <rect x="10" y="14" width="224" height="114" rx="6" fill="#edf3fb" stroke="#5b87b2" stroke-width="1.4" />
+            <text x="20" y="33" font-size="9.4" font-weight="700" fill="#183e62">1. Microsoft Learn</text>
+            <text x="20" y="48" font-size="8.2" fill="#334e68">&bull; Single-service API &amp; SDK specs</text>
+            <text x="20" y="61" font-size="8.2" fill="#334e68">&bull; Parameter limits &amp; pricing tables</text>
+            <text x="20" y="74" font-size="8.2" fill="#334e68">&bull; e.g., Prompt Caching how-to</text>
+            <text x="20" y="92" font-size="7.9" fill="#526c80">Never forked; cited as [M] truth</text>
+            <text x="20" y="114" font-size="7.9" font-weight="700" fill="#1d4ed8">[System of Record]</text>
+
+            <path d="M234 71 H260" stroke="#0f766e" stroke-width="1.8" marker-end="url(#eo-arr-eco)" />
+
+            <rect x="264" y="14" width="226" height="114" rx="6" fill="#edf3fb" stroke="#5b87b2" stroke-width="1.4" />
+            <text x="274" y="33" font-size="9.4" font-weight="700" fill="#183e62">2. Azure Architecture Center</text>
+            <text x="274" y="48" font-size="8.2" fill="#334e68">&bull; Evergreen reference architectures</text>
+            <text x="274" y="61" font-size="8.2" fill="#334e68">&bull; WAF / CAF design principles</text>
+            <text x="274" y="74" font-size="8.2" fill="#334e68">&bull; Service-choice decision guides</text>
+            <text x="274" y="92" font-size="7.9" fill="#526c80">Broad &amp; conceptual; slow release cycle</text>
+            <text x="274" y="114" font-size="7.9" font-weight="700" fill="#1d4ed8">[Upstream Target · Stage 4B]</text>
+
+            <path d="M490 71 H516" stroke="#0f766e" stroke-width="1.8" marker-end="url(#eo-arr-eco)" />
+
+            <rect x="520" y="14" width="230" height="114" rx="6" fill="#eaf7f5" stroke="#0f766e" stroke-width="1.6" />
+            <text x="530" y="33" font-size="9.4" font-weight="700" fill="#115e59">3. This Hub (Field Playbooks)</text>
+            <text x="530" y="48" font-size="8.2" fill="#334e68">&bull; Cross-service cutover middleware</text>
+            <text x="530" y="61" font-size="8.2" fill="#334e68">&bull; Live PTU/TCO &amp; filing-cliff math</text>
+            <text x="530" y="74" font-size="8.2" fill="#334e68">&bull; Regulated ethical-wall postures</text>
+            <text x="530" y="87" font-size="8.2" fill="#334e68">&bull; MIT CI linter, KQL &amp; 3-wk scope</text>
+            <text x="530" y="114" font-size="7.9" font-weight="700" fill="#0f766e">[Last-Mile Execution &amp; Incubator]</text>
+
+            <path d="M635 128 V149 H377 V132" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="4 3" fill="none" marker-end="url(#eo-arr-up)" />
+            <text x="506" y="162" text-anchor="middle" font-size="8.0" font-weight="700" fill="#1d4ed8">
+              Stage 4B Feedback Loop: Matured patterns graduate upstream to AAC &amp; Learn PRs (playbook links back, never forks)
+            </text>
+            <text x="10" y="177" font-size="8.3" fill="#526c80">
+              Use Learn for API syntax, AAC for evergreen architecture foundations, and this hub for repeatable Customer-Zero delivery &amp; CI gates.
+            </text>
+          </svg>
+        </div>
+
+        <div class="eo-eco-grid">
+          <div v-for="layer in ecosystemLayers" :key="layer.title" :class="['eo-eco-card', `tone-${layer.tone}`]">
+            <span class="eo-box-tag">{{ layer.tag }}</span>
+            <h3 class="eo-box-title">{{ layer.title }}</h3>
+            <p class="eo-eco-role"><strong>Owns:</strong> {{ layer.role }}</p>
+            <p class="eo-eco-gap"><strong>Boundary:</strong> {{ layer.leavesOut }}</p>
+            <a
+              v-if="layer.external"
+              :href="layer.linkHref"
+              target="_blank"
+              rel="noopener"
+              class="eo-box-cta"
+            >
+              {{ layer.linkLabel }} &nearr;
+            </a>
+            <a v-else :href="withBase(layer.linkHref)" class="eo-box-cta">
+              {{ layer.linkLabel }} &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story Step 3: Why This Solves the 1:1 Bottleneck -->
+    <section id="step-3-why" class="eo-section">
+      <div class="ms-container">
+        <div class="eo-step-header">
+          <span class="eo-step-badge">03 &middot; THE PROBLEM SOLVED</span>
           <h2 class="eo-h2">Why Bespoke 1:1 AI Architecture Does Not Scale</h2>
           <p class="eo-sub">
             When every account solves next-generation model upgrades, capacity sizing, and failover from scratch,
@@ -354,16 +483,17 @@ const playbookOneBox = [
       </div>
     </section>
 
-    <!-- Story Step 3: Proof in Action (Playbook 01 Overview) -->
-    <section id="step-3-proof" class="eo-section">
+    <!-- Story Step 4: Proof in Action (Playbook 01 Overview) -->
+    <section id="step-4-proof" class="eo-section eo-section-alt">
       <div class="ms-container">
         <div class="eo-step-header">
-          <span class="eo-step-badge">03 &middot; LIVE TODAY &middot; PLAYBOOK 01</span>
-          <h2 class="eo-h2">What a Finished Playbook Looks Like: Stopping the Model-Upgrade Spike</h2>
+          <span class="eo-step-badge">04 &middot; LIVE TODAY &middot; PLAYBOOK 01</span>
+          <h2 class="eo-h2">What a Finished Playbook Adds Beyond Learn Docs: Stopping the Model-Upgrade Spike</h2>
           <p class="eo-sub">
-            Our first live playbook solves a problem hitting enterprises moving from GPT-4 to GPT-5.6 and GPT-6:
-            <strong>tiny dynamic changes at the top of a prompt silently break Azure’s prompt cache</strong>,
-            driving a 2.56&times; jump in required capacity and latency.
+            Microsoft Learn documents the raw prompt-caching API knobs. Playbook 01 operationalizes them end to end for
+            stateless enterprise agents moving to GPT-5.6 and GPT-6—combining <strong>Pos 1–6 middleware ordering</strong>,
+            <strong>APIM SKU-aware spillover</strong>, <strong>regulated ethical-wall isolation</strong>,
+            <strong>two-regime PTU/TCO sizing</strong>, and <strong>runnable CI + KQL release gates</strong>.
           </p>
         </div>
 
@@ -452,11 +582,11 @@ const playbookOneBox = [
       </div>
     </section>
 
-    <!-- Story Step 4: How the Playbook Series Connects -->
-    <section id="step-4-series" class="eo-section eo-section-alt">
+    <!-- Story Step 5: How the Playbook Series Connects -->
+    <section id="step-5-series" class="eo-section">
       <div class="ms-container">
         <div class="eo-step-header">
-          <span class="eo-step-badge">04 &middot; SERIES ROADMAP</span>
+          <span class="eo-step-badge">05 &middot; SERIES ROADMAP</span>
           <h2 class="eo-h2">One Connected Three-Playbook Series</h2>
           <p class="eo-sub">
             Rather than publishing disconnected articles, the hub is organized around the three production layers
@@ -533,11 +663,11 @@ const playbookOneBox = [
       </div>
     </section>
 
-    <!-- Story Step 5: How Teams Deliver It in 3 Weeks -->
-    <section id="step-5-delivery" class="eo-section">
+    <!-- Story Step 6: How Teams Deliver It in 3 Weeks -->
+    <section id="step-6-delivery" class="eo-section eo-section-alt">
       <div class="ms-container">
         <div class="eo-step-header">
-          <span class="eo-step-badge">05 &middot; REPEATABLE FIELD EXECUTION</span>
+          <span class="eo-step-badge">06 &middot; REPEATABLE FIELD EXECUTION</span>
           <h2 class="eo-h2">How Any Team Runs a Playbook with a Customer in 3 Weeks</h2>
           <p class="eo-sub">
             Every playbook includes a concrete engagement blueprint—turning architectural guidance into a predictable
