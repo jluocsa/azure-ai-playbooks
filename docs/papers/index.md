@@ -1,6 +1,6 @@
 ---
 title: White Papers & Copy-Ready Engineering Kits
-description: Searchable single-page executive white papers with print-to-PDF support, inline KQL release-gate queries, static CI linters, PR readiness checklists, and companion evaluation repositories.
+description: Searchable single-page executive white papers with print-to-PDF support, inline KQL release-gate queries, static CI linters, PR readiness checklists, and pilot ADR templates.
 ---
 
 <script setup>
@@ -66,11 +66,3 @@ Every live playbook in this hub provides **first-class Markdown subpages**—ful
 | **Two-Regime App Insights KQL Release Gate** | Computes deployment-wide `DeployPeakNormTPM` (across all calls sharing the PTU deployment) alongside per-shard `HitRatePct`, `CachedSharePct`, `ReadWriteRatio`, `TTFT_p95_ms`, and `GateStatus` across pre-GPT-6 (`5.6`/`5.4`) and `gpt-6`/`6.1` normalized weights. | **[View & Copy KQL →](/papers/engineering-kits#kql-release-gate)** | <a :href="withBase('/kits/ptu-cache-release-gate.kql')" download target="_blank" rel="noopener"><code>ptu-cache-release-gate.kql</code></a> |
 | **`C1–C15` Migration Readiness PR / Cutover Checklist** | Rendered release-gate sign-off checklist plus a 1-click copyable Markdown block ready to paste into `.github/pull_request_template.md` or Azure DevOps release work items. | **[Open Checklist & PR Template →](/papers/migration-readiness-checklist)** | Markdown subpage + print view |
 | **Pilot · Architecture Decision Record (ADR) Template & `ADR-001` Example** | Hub-native ADR template bound to `[M]`/`[Arch]`/`[Agree]`/`[Validate]` evidence tags, `C1–C15` / `C-WP1–C-WP4` controls, and a 4-state provisional lifecycle—designed to live strictly in each customer's own repository (`docs/decisions/`), paired with one sanitized reference example (`ADR-001`). | **[Open ADR Pilot & Example →](/papers/architecture-decision-records)** | <a :href="withBase('/kits/adr-template.md')" download target="_blank" rel="noopener"><code>adr-template.md</code></a> · <a :href="withBase('/kits/adr-001-ethical-wall-ptu-spillover.example.md')" download target="_blank" rel="noopener"><code>ADR-001 example</code></a> |
-
-## 3. Companion Open-Source Evaluation & Governance Repositories
-
-Keep runnable harnesses, CLI tools, and evaluation suites modular in dedicated code repositories:
-
-- **[`microsoft/waza`](https://github.com/microsoft/waza):** CLI and evaluation framework for creating, testing, and measuring agent skill quality and effectiveness.
-- **[`sentinel-evals`](https://github.com/jluocsa/sentinel-evals):** Reproducible multi-turn LLM safety evaluation harness with baseline benchmarks.
-- **[`agentic-rag-scanner`](https://github.com/jluocsa/agentic-rag-scanner):** Reference .NET / Azure workflow scanner for agentic RAG readiness and verification.
