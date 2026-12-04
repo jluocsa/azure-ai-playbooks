@@ -37,6 +37,14 @@ export default defineConfig({
     ['meta', { property: 'og:image:alt', content: 'Enterprise Azure AI Playbooks — Solution Industrialization Hub' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:image', content: `${siteUrl}og-card.png` }],
+    [
+      'script',
+      {
+        'data-goatcounter': 'https://jluocsa-ai-playbooks.goatcounter.com/count',
+        async: '',
+        src: 'https://gc.zgo.at/count.js',
+      },
+    ],
   ],
 
   transformHead({ pageData }) {
