@@ -1,7 +1,7 @@
 ---
-title: Frontier LLM Inference Economics on Azure
-titleTemplate: Azure AI Playbooks
-description: Customer-Zero prompt caching playbooks, two-regime PTU sizing calculator, APIM 429 spillover, regulated ethical walls, and MIT CI/KQL release gates for Microsoft Foundry and Azure AI.
+title: Enterprise Azure AI Playbooks
+titleTemplate: Solution Industrialization Hub
+description: Governed five-stage factory converting Customer-Zero Azure AI and Microsoft Foundry engagements into repeatable playbooks, 3-week delivery scopes, and automated guardrails.
 layout: page
 sidebar: false
 ---
