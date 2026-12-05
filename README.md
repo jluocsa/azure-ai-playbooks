@@ -32,6 +32,8 @@
 </div>
 
 > **Follow updates without commit noise:** Click **Star** to bookmark and **Watch &rarr; Custom &rarr; Releases** at the top right of GitHub to get notified only when new playbooks, model-wave verifications, or MIT gate updates ship. Have a PTU sizing question or Playbook 02/03 vote? Join [**GitHub Discussions**](https://github.com/jluocsa/azure-ai-playbooks/discussions).
+>
+> **Which hub should you use?** This repository (**`azure-ai-playbooks` v1.0**) is the focused, lightweight **Prompt Caching &amp; PTU Cutover Guide + ADR Pilot** for `GPT-5.6 / 6 / 6.1` migrations. Looking for all **5 live full-stack playbooks** (Prompt Caching, APIM AI Gateway, Multi-Region BCP, Sandboxed Agentic RAG &amp; Fabric/Purview/Cosmos AI Data Strategy), the **6-tool Decision Studio**, and **64 release gates**? Visit our flagship full-stack workbench: [**`jluocsa/enterprise-azure-ai-hub`**](https://github.com/jluocsa/enterprise-azure-ai-hub) ([Live Site](https://jluocsa.github.io/enterprise-azure-ai-hub/)).
 
 ---
 
