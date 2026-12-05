@@ -6,9 +6,9 @@ const siteUrl = `${siteOrigin}${base}`
 const buildTimestamp = Date.now()
 
 export default defineConfig({
-  title: 'Azure AI Playbooks',
+  title: 'Frontier LLM Inference Economics',
   description:
-    'Customer-Zero validated architecture playbooks, readiness gates, PTU sizing economics, and repeatable delivery kits for Microsoft Foundry and Azure AI.',
+    'Frontier LLM Inference Economics on Azure — Customer-Zero prompt caching playbooks, two-regime PTU sizing calculator, APIM 429 spillover, regulated ethical walls, and MIT CI/KQL release gates.',
   lang: 'en-US',
   base,
   cleanUrls: true,
@@ -28,13 +28,13 @@ export default defineConfig({
     ['link', { rel: 'icon', sizes: '48x48 32x32 16x16', href: `${base}favicon.ico?v=2` }],
     ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: `${base}apple-touch-icon.png?v=2` }],
     ['meta', { name: 'theme-color', content: '#0a2652' }],
-    ['meta', { property: 'og:site_name', content: 'Enterprise Azure AI Playbooks' }],
+    ['meta', { property: 'og:site_name', content: 'Frontier LLM Inference Economics on Azure' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:locale', content: 'en_US' }],
     ['meta', { property: 'og:image', content: `${siteUrl}og-card.png` }],
     ['meta', { property: 'og:image:width', content: '1200' }],
     ['meta', { property: 'og:image:height', content: '630' }],
-    ['meta', { property: 'og:image:alt', content: 'Enterprise Azure AI Playbooks — Solution Industrialization Hub' }],
+    ['meta', { property: 'og:image:alt', content: 'Frontier LLM Inference Economics on Azure — Prompt Caching, PTU Sizing & CI Gates' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:image', content: `${siteUrl}og-card.png` }],
     [
@@ -53,12 +53,12 @@ export default defineConfig({
       .replace(/\.md$/, '')
     const canonicalUrl = `${siteUrl}${relPath}`
       const pageTitle = pageData.relativePath === 'index.md'
-      ? 'Enterprise Azure AI Playbooks | Solution Industrialization Hub'
-      : `${pageData.title} | Azure AI Playbooks`
+      ? 'Frontier LLM Inference Economics on Azure | Azure AI Playbooks'
+      : `${pageData.title} | Frontier LLM Inference Economics on Azure`
     const pageDesc =
       pageData.description ||
       pageData.frontmatter.description ||
-      'Customer-Zero validated architecture playbooks, readiness gates, PTU sizing economics, and repeatable delivery kits for Microsoft Foundry and Azure AI.'
+      'Frontier LLM Inference Economics on Azure — Customer-Zero prompt caching playbooks, two-regime PTU sizing calculator, APIM 429 spillover, regulated ethical walls, and MIT CI/KQL release gates.'
 
     return [
       ['link', { rel: 'canonical', href: canonicalUrl }],
