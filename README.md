@@ -12,18 +12,26 @@
 [![Playbook 01 Live](https://img.shields.io/badge/Playbook_01-Live_v1.0_(15_Chapters)-0F766E?style=for-the-badge)](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/start/01-executive-thesis)
 [![PTU Calculator](https://img.shields.io/badge/Interactive-PTU_%26_Shard_Calculator-6D28D9?style=for-the-badge)](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/qualify/04-ptu-sizing-math)
 [![MIT Kits](https://img.shields.io/badge/MIT_Kits-pcr__lint.py_%2B_KQL_Gate-D97706?style=for-the-badge)](https://jluocsa.github.io/azure-ai-playbooks/papers/engineering-kits)
-[![License: MIT & CC BY 4.0](https://img.shields.io/badge/License-MIT_%2F_CC_BY_4.0-1D4ED8?style=for-the-badge)](./LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/Co--Authors-PRs_Welcome-10B981?style=for-the-badge)](./CONTRIBUTING.md)
+
+[![GitHub Release](https://img.shields.io/github/v/release/jluocsa/azure-ai-playbooks?style=flat-square&color=0078D4)](https://github.com/jluocsa/azure-ai-playbooks/releases)
+[![GitHub Stars](https://img.shields.io/github/stars/jluocsa/azure-ai-playbooks?style=flat-square&color=D97706)](https://github.com/jluocsa/azure-ai-playbooks/stargazers)
+[![GitHub Discussions](https://img.shields.io/github/discussions/jluocsa/azure-ai-playbooks?style=flat-square&color=0F766E)](https://github.com/jluocsa/azure-ai-playbooks/discussions)
+[![Last Commit](https://img.shields.io/github/last-commit/jluocsa/azure-ai-playbooks?style=flat-square&color=6D28D9)](https://github.com/jluocsa/azure-ai-playbooks/commits/main)
+[![License: MIT & CC BY 4.0](https://img.shields.io/badge/License-MIT_%2F_CC_BY_4.0-1D4ED8?style=flat-square)](./LICENSE)
 
 [**Explore Live Hub**](https://jluocsa.github.io/azure-ai-playbooks/) &middot;
 [**Playbook 01 (GPT-5.6/6/6.1 Cutover)**](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/start/01-executive-thesis) &middot;
 [**Live PTU Calculator**](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/qualify/04-ptu-sizing-math) &middot;
 [**30-Min Intake Triage**](https://jluocsa.github.io/azure-ai-playbooks/operating-model/delivery-scoping) &middot;
 [**Regulated Ethical Walls**](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/profiles/regulated-multi-engagement) &middot;
-[**White Paper (PDF)**](https://jluocsa.github.io/azure-ai-playbooks/papers/foundry-prompt-caching-gpt56-whitepaper) &middot;
-[**CI Linter & KQL Kits**](https://jluocsa.github.io/azure-ai-playbooks/papers/engineering-kits)
+[**CI Linter & KQL Kits**](https://jluocsa.github.io/azure-ai-playbooks/papers/engineering-kits) &middot;
+[**Discussions & Q&A**](https://github.com/jluocsa/azure-ai-playbooks/discussions) &middot;
+[**Releases**](./CHANGELOG.md)
 
 </div>
+
+> **Follow updates without commit noise:** Click **Star** to bookmark and **Watch &rarr; Custom &rarr; Releases** at the top right of GitHub to get notified only when new playbooks, model-wave verifications, or MIT gate updates ship. Have a PTU sizing question or Playbook 02/03 vote? Join [**GitHub Discussions**](https://github.com/jluocsa/azure-ai-playbooks/discussions).
 
 ---
 
@@ -85,6 +93,16 @@ python docs/public/kits/pcr_lint.py ./src
 
 # Emit structured JSON findings for CI / SARIF pipelines
 python docs/public/kits/pcr_lint.py ./src --json
+```
+
+Or drop the reusable **GitHub Action** (`action.yml`) straight into `.github/workflows/pcr-lint.yml` for inline PR annotations and job summaries:
+
+```yaml
+- name: Check Azure AI Prompt Caching Readiness (PCR001-PCR006)
+  uses: jluocsa/azure-ai-playbooks@v1
+  with:
+    paths: ./src
+    fail-on-findings: 'true'
 ```
 
 **What `pcr_lint.py` catches before production cutover:**
@@ -172,9 +190,17 @@ azure-ai-playbooks/
 │  ├─ build-intro-video.mjs          # Deterministic 1080p studio film, neural VO, score & VTT builder
 │  ├─ check-sanitized.mjs            # Automated confidentiality, email, org-acronym & GUID gate
 │  └─ deploy-gh-pages.mjs            # Runs sanitization + VitePress build & publishes to gh-pages
+├─ action.yml                        # Reusable GitHub Action wrapping pcr_lint.py with PR annotations
+├─ CHANGELOG.md                      # Versioned release notes (Watch -> Releases to follow)
+├─ CITATION.cff                      # Native GitHub "Cite this repository" metadata
+├─ CODE_OF_CONDUCT.md                # Community standards & Contributor Covenant v2.1
 ├─ CONTRIBUTING.md                   # Multi-author workflow & 3-gate pre-publication checklist
+├─ LICENSE                           # MIT License (code, linters, KQL gates & GitHub Action)
+├─ LICENSE-DOCS                      # CC BY 4.0 License (playbooks, diagrams & white papers)
+├─ SECURITY.md                       # Private security & sanitization-leak reporting policy
 └─ .github/
    ├─ CODEOWNERS                     # Per-playbook track ownership & attribution
+   ├─ ISSUE_TEMPLATE/                # Structured forms: playbook request, Learn drift & patterns
    ├─ pull_request_template.md       # Sanitization, Peer ARB & IP disposition attestation
    └─ workflows/deploy.yml           # Sanitization gate -> VitePress build -> GitHub Pages
 ```
@@ -193,16 +219,16 @@ npm run deploy:pages      # Verify sanitization, build static site, and publish 
 
 Contributions are welcome from cloud architects, AI engineers, platform teams, and FinOps leads:
 
-- **Use Playbook 01** on your next `GPT-5.6` / `GPT-6` / `GPT-6.1` migration and share feedback via Issues or PRs.
+- **Use Playbook 01** on your next `GPT-5.6` / `GPT-6` / `GPT-6.1` migration and share feedback via [Issues](https://github.com/jluocsa/azure-ai-playbooks/issues) or [GitHub Discussions](https://github.com/jluocsa/azure-ai-playbooks/discussions).
 - **Claim a Track Lead or Co-Author Charter** on [Playbook 02 (APIM AI Gateway)](https://jluocsa.github.io/azure-ai-playbooks/playbooks/series-charters/#playbook-02-multi-backend-foundry-apim-gateway-spillover) or [Playbook 03 (Multi-Region Foundry BCP)](https://jluocsa.github.io/azure-ai-playbooks/playbooks/series-charters/#playbook-03-multi-region-foundry-bcp-failover-drills) with full byline and `.github/CODEOWNERS` ownership.
 - **Contribute a Pattern, Anti-Pattern, KQL Query, or Lint Rule** following the 3-gate pre-publication checklist in [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
-If these playbooks, calculators, or MIT gates saved your team from a capacity spike or cutover fire-drill, **please consider starring the repository** so other Azure AI engineering teams can find it!
+If these playbooks, calculators, or MIT gates saved your team from a capacity spike or cutover fire-drill, **please star the repository and click Watch &rarr; Releases** so other Azure AI engineering teams can find and follow it!
 
 ---
 
 ## Licensing & Disclaimer
 
-- **Documentation, Diagrams &amp; White Papers:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- **Code, CLI Linters &amp; KQL Queries (`docs/public/kits/`):** [MIT License](./LICENSE)
+- **Code, CLI Linters, KQL Queries &amp; GitHub Action (`docs/public/kits/`, `action.yml`, `scripts/`):** [MIT License](./LICENSE)
+- **Documentation, Diagrams &amp; White Papers (`docs/**/*.md`):** [CC BY 4.0](./LICENSE-DOCS)
 - **Disclaimer:** Community architecture guidance grounded in public [Microsoft Learn](https://learn.microsoft.com/en-us/azure/foundry/) documentation. Personal and community views of the contributors; not official Microsoft product documentation or contractual SLA guidance.

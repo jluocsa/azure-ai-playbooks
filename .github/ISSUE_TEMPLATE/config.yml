@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Architecture Q&A & Roadmap Polls (GitHub Discussions)
+    url: https://github.com/jluocsa/azure-ai-playbooks/discussions
+    about: Ask PTU sizing, prompt caching, or APIM spillover questions and vote on Playbook 02 & 03 priorities.
+  - name: Interactive PTU & Shard Calculator (Live Hub)
+    url: https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/qualify/04-ptu-sizing-math
+    about: Model GPT-5.6 vs. GPT-6/6.1 PTUs, cache shards, and filing-cliff spillover directly in your browser.
+  - name: Report a Security or Sanitization Leak Privately
+    url: https://github.com/jluocsa/azure-ai-playbooks/security/advisories/new
+    about: Do not open a public issue for security bugs or confidential data leaks—use a private Security Advisory.

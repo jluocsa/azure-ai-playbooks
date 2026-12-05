@@ -1,0 +1,43 @@
+name: Request a Playbook, Profile, or Model-Wave Update
+description: Suggest a new architecture playbook, regulated industry profile, lint rule, or model-wave update.
+title: "[Request]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please strip all customer names, stakeholder names, internal emails, and tenant/subscription GUIDs before submitting.
+  - type: dropdown
+    id: track
+    attributes:
+      label: Target Track or Kit
+      options:
+        - "Playbook 01 · Prompt Caching & PTU Readiness"
+        - "Playbook 02 · Multi-Backend Foundry APIM AI Gateway"
+        - "Playbook 03 · Multi-Region Foundry BCP & Failover Drills"
+        - "New Workload Profile (e.g., Healthcare, FinServ, Public Sector)"
+        - "Engineering Kits (pcr_lint.py / KQL Gate / GitHub Action / ADR)"
+        - "Interactive Calculator or Intake Scorecard"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Production Bottleneck or Gap
+      description: Describe the real-world architecture, cost, latency, or compliance problem this should solve.
+      placeholder: "e.g., Migrating multi-turn agents to GPT-6.1 on Regional PTU-M with APIM spillover..."
+    validations:
+      required: true
+  - type: textarea
+    id: deliverables
+    attributes:
+      label: Desired Deliverables
+      description: What artifacts would help your team most? (e.g., sizing formula, KQL query, lint rule, C# sample, ADR template)
+    validations:
+      required: false
+  - type: checkboxes
+    id: coauthor
+    attributes:
+      label: Co-Authoring Interest
+      options:
+        - label: I'm interested in co-authoring or reviewing a PR for this topic.
