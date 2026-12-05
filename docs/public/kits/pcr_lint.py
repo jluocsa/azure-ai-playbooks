@@ -6,6 +6,7 @@ Last verified: 2026-11-18 21:21 PST
 Usage:
     python pcr_lint.py ./src
     python pcr_lint.py ./src --json
+    python pcr_lint.py ./src --sarif > pcr-results.sarif
 
 License: MIT
 """
@@ -19,6 +20,7 @@ import re
 import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from urllib.parse import quote
 
 SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "__pycache__", "dist", "build"}
 TARGET_EXTS = {".py", ".ts", ".js", ".cs"}
@@ -32,6 +34,19 @@ DYNAMIC_KEY_RE = re.compile(
 )
 GPT56_OR_6_RE = re.compile(r"gpt-(5\.6|6(\.1)?)", re.IGNORECASE)
 PTU_56_RE = re.compile(r"gpt-5[.-]6.*ptu|ptu.*gpt-5[.-]6", re.IGNORECASE)
+
+ANTI_PATTERNS_HELP_URI = (
+    "https://jluocsa.github.io/azure-ai-playbooks/"
+    "playbooks/prompt-caching/design/08-anti-patterns"
+)
+RULE_METADATA = {
+    "PCR001": ("PromptCacheKey", "Missing or high-cardinality prompt_cache_key."),
+    "PCR002": ("VolatileSystemPrompt", "Volatile timestamp, UUID, or request context near a system/developer prompt."),
+    "PCR003": ("UnsortedSerializedContext", "Schema/tool/context serialization lacks deterministic key ordering."),
+    "PCR004": ("RagBeforeStaticInstructions", "Dynamic RAG/search content appears before static instructions."),
+    "PCR005": ("UnsupportedCacheControl", "Deprecated retention or an unsupported GPT-5.6 PTU-M cache breakpoint."),
+    "PCR006": ("MissingCachedTokensTelemetry", "Token usage is read without extracting cached-token telemetry."),
+}
 
 
 @dataclass
@@ -171,6 +186,57 @@ def scan_text_patterns(path: Path, source: str) -> list[Finding]:
     return findings
 
 
+def to_sarif(findings: list[Finding]) -> dict:
+    rules = [
+        {
+            "id": rule_id,
+            "name": name,
+            "shortDescription": {"text": description},
+            "help": {"text": description},
+            "helpUri": ANTI_PATTERNS_HELP_URI,
+            "defaultConfiguration": {"level": "warning"},
+        }
+        for rule_id, (name, description) in RULE_METADATA.items()
+    ]
+    rule_indices = {rule["id"]: index for index, rule in enumerate(rules)}
+    results = []
+    for finding in findings:
+        uri = quote(Path(finding.file).as_posix(), safe="/")
+        results.append(
+            {
+                "ruleId": finding.rule,
+                "ruleIndex": rule_indices[finding.rule],
+                "level": "warning",
+                "message": {"text": finding.message},
+                "locations": [
+                    {
+                        "physicalLocation": {
+                            "artifactLocation": {"uri": uri},
+                            "region": {"startLine": max(1, finding.line)},
+                        }
+                    }
+                ],
+            }
+        )
+
+    return {
+        "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+        "version": "2.1.0",
+        "runs": [
+            {
+                "tool": {
+                    "driver": {
+                        "name": "pcr_lint",
+                        "informationUri": "https://github.com/jluocsa/azure-ai-playbooks",
+                        "rules": rules,
+                    }
+                },
+                "results": results,
+            }
+        ],
+    }
+
+
 def scan_path(target: Path) -> list[Finding]:
     files = [target] if target.is_file() else [
         p for p in target.rglob("*") if p.is_file() and p.suffix.lower() in TARGET_EXTS and not (set(p.parts) & SKIP_DIRS)
@@ -195,7 +261,9 @@ def scan_path(target: Path) -> list[Finding]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="PCR001-PCR006 static prompt-caching readiness linter.")
     parser.add_argument("paths", nargs="+", help="Files or directories to scan")
-    parser.add_argument("--json", action="store_true", help="Emit findings as JSON")
+    output_format = parser.add_mutually_exclusive_group()
+    output_format.add_argument("--json", action="store_true", help="Emit findings as JSON")
+    output_format.add_argument("--sarif", action="store_true", help="Emit findings as SARIF v2.1.0 JSON")
     args = parser.parse_args()
 
     findings: list[Finding] = []
@@ -204,6 +272,8 @@ def main() -> int:
 
     if args.json:
         print(json.dumps([asdict(f) for f in findings], indent=2))
+    elif args.sarif:
+        print(json.dumps(to_sarif(findings), indent=2))
     elif findings:
         for f in findings:
             print(f"{f.file}:{f.line}: [{f.rule}] {f.message}")

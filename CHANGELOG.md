@@ -4,6 +4,12 @@ All notable playbook releases, model-wave verifications, calculator updates, and
 
 > **Follow updates without commit noise:** Click **Watch → Custom → Releases** at the top of this repository to be notified only when a new version ships.
 
+## [Unreleased]
+
+### Added
+
+- `pcr_lint.py --sarif` for SARIF v2.1.0 output with rule metadata, anti-pattern help links, and source locations.
+
 ## [1.0.0] - 2026-12-04
 
 ### Added
