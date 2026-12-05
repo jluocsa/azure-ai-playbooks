@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "Enterprise Azure AI & Microsoft Foundry Architecture Playbooks"
+message: "If you use these playbooks, PTU sizing formulas, or MIT release gates (pcr_lint.py, KQL gate) in your architecture reviews, papers, or engineering standards, please cite this repository."
+type: software
+authors:
+  - name: "Enterprise Azure AI Playbooks Contributors"
+    website: "https://github.com/jluocsa/azure-ai-playbooks"
+repository-code: "https://github.com/jluocsa/azure-ai-playbooks"
+url: "https://jluocsa.github.io/azure-ai-playbooks/"
+abstract: "Customer-Zero validated enterprise architecture playbooks, two-regime PTU sizing calculator, regulated ethical-wall prompt caching profiles, and zero-dependency MIT CI/KQL release gates for Azure OpenAI in Microsoft Foundry Models (GPT-5.6, GPT-6, GPT-6.1), Azure APIM AI Gateways, and Multi-Region BCP."
+keywords:
+  - azure-openai
+  - microsoft-foundry
+  - azure-ai-foundry
+  - prompt-caching
+  - ptu
+  - finops
+  - ai-agents
+  - azure-apim
+  - opentelemetry
+  - kql
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-04"

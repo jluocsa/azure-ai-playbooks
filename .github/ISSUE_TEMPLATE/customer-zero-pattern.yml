@@ -1,0 +1,38 @@
+name: Propose a Sanitized Customer-Zero Pattern or Co-Author Charter
+description: Contribute a field-validated pattern, anti-pattern, KQL query, or claim a co-author lead role on Playbook 02 or 03.
+title: "[Pattern / Co-Author]: "
+labels: ["help wanted", "documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every contribution passes the **3-Gate Pre-Publication Checklist** (`CONTRIBUTING.md`): Sanitization, `[M]`/`[Arch]`/`[Agree]`/`[Validate]` source discipline, and IP/channel clearance.
+  - type: dropdown
+    id: contribution-type
+    attributes:
+      label: Contribution Type
+      options:
+        - "Claim Co-Author / Track Lead on Playbook 02 (APIM AI Gateway)"
+        - "Claim Co-Author / Track Lead on Playbook 03 (Multi-Region Foundry BCP)"
+        - "New Prompt-Caching Anti-Pattern / pcr_lint.py Rule"
+        - "New KQL Telemetry Query or OTel Instrumentation Pattern"
+        - "New Regulated / Industry Workload Profile"
+    validations:
+      required: true
+  - type: textarea
+    id: provenance
+    attributes:
+      label: Anonymized Workload Provenance & Measured Outcome
+      description: Summarize the industry/workload archetype and measured production outcome without any customer-identifying details.
+      placeholder: "e.g., Multi-region regulated document-review platform — reduced 429 burst failures by 94% using APIM Retry-After spillover..."
+    validations:
+      required: true
+  - type: checkboxes
+    id: gates
+    attributes:
+      label: Pre-Submission Sanitization & IP Attestation
+      options:
+        - label: Zero customer names, stakeholder names, internal emails, or tenant/subscription GUIDs are included.
+          required: true
+        - label: Confirmed this proposal does NOT disclose an active / un-cleared patent or invention disclosure (IDF).
+          required: true
