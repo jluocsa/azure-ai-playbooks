@@ -37,7 +37,10 @@ Zero-dependency Python 3 AST + regex scanner checking Python, TypeScript, JavaSc
 ```bash
 python3 pcr_lint.py ./src
 python3 pcr_lint.py ./src --json
+python3 pcr_lint.py ./src --sarif > pcr-results.sarif
 ```
+
+`--sarif` emits SARIF v2.1.0 with `PCR001–PCR006` rule metadata, anti-pattern help links, and source locations for GitHub Code Scanning or Azure DevOps Advanced Security.
 
 Raw CLI download: <a :href="withBase('/kits/pcr_lint.py')" download target="_blank" rel="noopener"><strong><code>Download pcr_lint.py</code></strong></a>
 
