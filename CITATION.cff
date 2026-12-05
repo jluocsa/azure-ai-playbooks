@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Enterprise Azure AI & Microsoft Foundry Architecture Playbooks"
+title: "Frontier LLM Inference Economics on Azure (Azure AI Playbooks)"
 message: "If you use these playbooks, PTU sizing formulas, or MIT release gates (pcr_lint.py, KQL gate) in your architecture reviews, papers, or engineering standards, please cite this repository."
 type: software
 authors:

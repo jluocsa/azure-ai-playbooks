@@ -16,7 +16,7 @@ function printOverview() {
 
 async function copyCustomerPitch() {
   const pitch = [
-    `Enterprise Azure AI — Solution Industrialization Hub (Verified 2026-11-18 21:21 PST)`,
+    `Frontier LLM Inference Economics on Azure — Azure AI Playbooks (Verified 2026-11-18 21:21 PST)`,
     `• How it complements Learn & Azure Architecture Center: Microsoft Learn is the authoritative single-service specification and Azure Architecture Center provides broad, evergreen reference architectures; this hub adds the enterprise architecture industrialization & last-mile solutioning layer (interactive sizing tools, regulated profiles, CI/KQL release gates & 3-week scopes) while graduating matured patterns upstream via Stage 4B.`,
     `• What Playbook 01 solves: Prevents 2.56× PTU capacity spikes, cache-miss latency, and 429 throttling when migrating stateless agents to GPT-5.6, GPT-6, and GPT-6.1.`,
     `• Proven outcomes: 2.56× capacity spike avoided · 71% peak-season TCO saved · turnkey 3-week customer readiness scope.`,
@@ -221,12 +221,12 @@ const playbookOneBox = [
       <div class="ms-container eo-hero-inner">
         <div class="ms-eyebrow">
           <span class="ms-eyebrow-dot"></span>
-          <span>MICROSOFT FOUNDRY &amp; AZURE AI &middot; SOLUTION INDUSTRIALIZATION HUB</span>
+          <span>MICROSOFT FOUNDRY &amp; AZURE AI &middot; CUSTOMER-ZERO PLAYBOOKS</span>
         </div>
 
         <h1 class="eo-title">
-          Enterprise Azure AI
-          <span class="ms-hero-accent">Solution Industrialization Hub</span>
+          Frontier LLM
+          <span class="ms-hero-accent">Inference Economics on Azure</span>
         </h1>
 
         <p class="eo-lead">

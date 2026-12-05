@@ -1,12 +1,12 @@
 <div align="center">
 
 <a href="https://jluocsa.github.io/azure-ai-playbooks/">
-  <img src="./docs/public/og-card.png" alt="Enterprise Azure AI & Microsoft Foundry Architecture Playbooks — Solution Industrialization Hub" width="100%" />
+  <img src="./docs/public/og-card.png" alt="Frontier LLM Inference Economics on Azure — Prompt Caching, PTU Sizing & CI Gates" width="100%" />
 </a>
 
-# Enterprise Azure AI & Microsoft Foundry Architecture Playbooks
+# Frontier LLM Inference Economics on Azure
 
-**Production-proven architecture playbooks, interactive PTU & FinOps sizing calculators, regulated ethical-wall profiles, and zero-dependency MIT CI/KQL release gates for Azure OpenAI in Microsoft Foundry Models (`GPT-5.6`, `GPT-6`, `GPT-6.1`), Azure API Management AI Gateways, and Multi-Region BCP.**
+**Production-proven prompt caching playbooks, interactive two-regime PTU & FinOps sizing calculator, APIM `429` spillover, regulated ethical-wall profiles, customer-repo ADRs, and zero-dependency MIT CI/KQL release gates for Azure OpenAI in Microsoft Foundry Models (`GPT-5.6`, `GPT-6`, `GPT-6.1`).**
 
 [![Live Playbook Hub](https://img.shields.io/badge/Live_Hub-jluocsa.github.io-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)](https://jluocsa.github.io/azure-ai-playbooks/)
 [![Playbook 01 Live](https://img.shields.io/badge/Playbook_01-Live_v1.0_(15_Chapters)-0F766E?style=for-the-badge)](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/start/01-executive-thesis)
@@ -32,7 +32,7 @@
 
 > **Follow updates without commit noise:** Click **Star** to bookmark and **Watch &rarr; Custom &rarr; Releases** at the top right of GitHub to get notified only when new playbooks, model-wave verifications, or MIT gate updates ship. Have a PTU sizing question or Playbook 02/03 vote? Join [**GitHub Discussions**](https://github.com/jluocsa/azure-ai-playbooks/discussions).
 >
-> **Which hub should you use?** This repository (**`azure-ai-playbooks` v1.0**) is the focused, lightweight **Prompt Caching &amp; PTU Cutover Guide + ADR Pilot** for `GPT-5.6 / 6 / 6.1` migrations. Looking for all **5 live full-stack playbooks** (Prompt Caching, APIM AI Gateway, Multi-Region BCP, Sandboxed Agentic RAG &amp; Fabric/Purview/Cosmos AI Data Strategy), the **6-tool Decision Studio**, and **64 release gates**? Visit our flagship full-stack workbench: [**`jluocsa/enterprise-azure-ai-hub`**](https://github.com/jluocsa/enterprise-azure-ai-hub) ([Live Site](https://jluocsa.github.io/enterprise-azure-ai-hub/)).
+> **Which hub should you use?** This repository (**`azure-ai-playbooks` v1.0 — Frontier LLM Inference Economics on Azure**) is the focused, lightweight **Prompt Caching, PTU Cutover & ADR Pilot** kit for `GPT-5.6 / 6 / 6.1` migrations. Looking for all **5 live full-stack playbooks** (Prompt Caching, APIM AI Gateway, Multi-Region BCP, Sandboxed Agentic RAG &amp; Fabric/Purview/Cosmos AI Data Strategy), the **6-tool Decision Studio**, and **64 release gates**? Visit our flagship full-stack workbench: [**`jluocsa/enterprise-azure-ai-hub`**](https://github.com/jluocsa/enterprise-azure-ai-hub) ([Live Site](https://jluocsa.github.io/enterprise-azure-ai-hub/)).
 
 ---
 
