@@ -15,7 +15,6 @@
 [![PRs Welcome](https://img.shields.io/badge/Co--Authors-PRs_Welcome-10B981?style=for-the-badge)](./CONTRIBUTING.md)
 
 [![GitHub Release](https://img.shields.io/github/v/release/jluocsa/azure-ai-playbooks?style=flat-square&color=0078D4)](https://github.com/jluocsa/azure-ai-playbooks/releases)
-[![GitHub Stars](https://img.shields.io/github/stars/jluocsa/azure-ai-playbooks?style=flat-square&color=D97706)](https://github.com/jluocsa/azure-ai-playbooks/stargazers)
 [![GitHub Discussions](https://img.shields.io/github/discussions/jluocsa/azure-ai-playbooks?style=flat-square&color=0F766E)](https://github.com/jluocsa/azure-ai-playbooks/discussions)
 [![Last Commit](https://img.shields.io/github/last-commit/jluocsa/azure-ai-playbooks?style=flat-square&color=6D28D9)](https://github.com/jluocsa/azure-ai-playbooks/commits/main)
 [![License: MIT & CC BY 4.0](https://img.shields.io/badge/License-MIT_%2F_CC_BY_4.0-1D4ED8?style=flat-square)](./LICENSE)
