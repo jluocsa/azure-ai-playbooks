@@ -1,68 +1,68 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Enterprise Azure AI Playbooks">
   <defs>
-    <!-- Deep Royal Plum-to-Violet Jewel Base -->
+    <!-- Corporate Deep Blue Navy Base -->
     <linearGradient id="pb-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#190536"/>
-      <stop offset="52%" stop-color="#310b60"/>
-      <stop offset="100%" stop-color="#4e1063"/>
+      <stop offset="0%" stop-color="#031026"/>
+      <stop offset="52%" stop-color="#08214a"/>
+      <stop offset="100%" stop-color="#0d336e"/>
     </linearGradient>
 
-    <!-- Magenta & Orchid Frontier Key-Light -->
-    <radialGradient id="pb-aura-tl" cx="30%" cy="18%" r="74%">
-      <stop offset="0%" stop-color="#e879f9" stop-opacity="0.46"/>
-      <stop offset="55%" stop-color="#9333ea" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#190536" stop-opacity="0"/>
+    <!-- Corporate Azure Key-Light Glow -->
+    <radialGradient id="pb-aura-tl" cx="28%" cy="18%" r="74%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.44"/>
+      <stop offset="55%" stop-color="#0078d4" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#031026" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="pb-aura-br" cx="80%" cy="84%" r="64%">
-      <stop offset="0%" stop-color="#f472b6" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#190536" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#1d4ed8" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#031026" stop-opacity="0"/>
     </radialGradient>
 
-    <!-- Luminous Lavender-to-Rose Jewel Rim -->
+    <!-- Crisp Corporate Ice-Blue to Azure Bezel -->
     <linearGradient id="pb-rim" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f5d0fe" stop-opacity="0.98"/>
-      <stop offset="50%" stop-color="#c084fc" stop-opacity="0.90"/>
-      <stop offset="100%" stop-color="#f472b6" stop-opacity="0.96"/>
+      <stop offset="0%" stop-color="#bfdbfe" stop-opacity="0.96"/>
+      <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#0078d4" stop-opacity="0.96"/>
     </linearGradient>
 
-    <!-- 3 Stacked Frontier Isometric Blueprint Planes (Pos 1-6 / Multi-Layer Architecture Stack) -->
+    <!-- 3 Stacked Isometric Blueprint Planes in Corporate Deep Blue -->
     <linearGradient id="pb-plane-top" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="42%" stop-color="#f5d0fe"/>
-      <stop offset="100%" stop-color="#d946ef"/>
+      <stop offset="44%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
     </linearGradient>
     <linearGradient id="pb-plane-mid" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#c084fc"/>
-      <stop offset="52%" stop-color="#e879f9"/>
-      <stop offset="100%" stop-color="#a21caf"/>
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="52%" stop-color="#0078d4"/>
+      <stop offset="100%" stop-color="#0b4a99"/>
     </linearGradient>
     <linearGradient id="pb-plane-bot" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#a855f7"/>
-      <stop offset="50%" stop-color="#ec4899"/>
-      <stop offset="100%" stop-color="#be185d"/>
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="50%" stop-color="#0f3a7d"/>
+      <stop offset="100%" stop-color="#07234d"/>
     </linearGradient>
   </defs>
 
-  <!-- Edge-to-Edge Royal Violet Jewel Squircle -->
+  <!-- Edge-to-Edge Corporate Deep Blue Squircle -->
   <rect width="64" height="64" rx="14.5" fill="url(#pb-bg)"/>
   <rect width="64" height="64" rx="14.5" fill="url(#pb-aura-tl)"/>
   <rect width="64" height="64" rx="14.5" fill="url(#pb-aura-br)"/>
   <rect x="1" y="1" width="62" height="62" rx="13.5" fill="none" stroke="url(#pb-rim)" stroke-width="2"/>
 
-  <!-- Bottom Floating Frontier Plane (Magenta-Rose) -->
+  <!-- Bottom Floating Blueprint Plane -->
   <path d="M9.5 40.2 L32 51.4 L54.5 40.2 L54.5 46.2 L32 57.4 L9.5 46.2 Z" fill="url(#pb-plane-bot)"/>
 
-  <!-- Middle Floating Frontier Plane (Electric Orchid) -->
+  <!-- Middle Floating Blueprint Plane -->
   <path d="M9.5 28.8 L32 40.0 L54.5 28.8 L54.5 34.8 L32 46.0 L9.5 34.8 Z" fill="url(#pb-plane-mid)"/>
 
   <!-- Top Crystalline Isometric Plane + Front Bevel -->
-  <path d="M9.5 18.8 L32 30.0 L54.5 18.8 L54.5 22.2 L32 33.4 L9.5 22.2 Z" fill="#a21caf"/>
+  <path d="M9.5 18.8 L32 30.0 L54.5 18.8 L54.5 22.2 L32 33.4 L9.5 22.2 Z" fill="#0b4a99"/>
   <path d="M32 7.6 L54.5 18.8 L32 30.0 L9.5 18.8 Z" fill="url(#pb-plane-top)"/>
 
   <!-- Specular Edge Highlight on Top Plane -->
-  <path d="M10.2 18.8 L32 7.9 L53.8 18.8" fill="none" stroke="#ffffff" stroke-opacity="0.80" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M10.2 18.8 L32 7.9 L53.8 18.8" fill="none" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- Radiant Magenta-Core Diamond Crest on Top Plane -->
-  <path d="M32 13.0 C33.2 16.8 34.8 17.8 39.2 18.8 C34.8 19.8 33.2 20.8 32 24.6 C30.8 20.8 29.2 19.8 24.8 18.8 C29.2 17.8 30.8 16.8 32 13.0 Z" fill="#701a75" fill-opacity="0.72"/>
+  <!-- Crisp Corporate Blue-Core Crest on Top Plane -->
+  <path d="M32 13.0 C33.2 16.8 34.8 17.8 39.2 18.8 C34.8 19.8 33.2 20.8 32 24.6 C30.8 20.8 29.2 19.8 24.8 18.8 C29.2 17.8 30.8 16.8 32 13.0 Z" fill="#08214a" fill-opacity="0.72"/>
   <path d="M32 14.4 C32.9 17.2 34.2 18.0 37.4 18.8 C34.2 19.6 32.9 20.4 32 23.2 C31.1 20.4 29.8 19.6 26.6 18.8 C29.8 18.0 31.1 17.2 32 14.4 Z" fill="#ffffff"/>
 </svg>
