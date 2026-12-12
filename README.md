@@ -9,6 +9,7 @@
 **Production-proven architecture playbooks, interactive PTU & FinOps sizing calculators, regulated ethical-wall profiles, and zero-dependency MIT CI/KQL release gates for Azure OpenAI in Microsoft Foundry Models (`GPT-5.6`, `GPT-6`, `GPT-6.1`), Azure API Management AI Gateways, and Multi-Region BCP.**
 
 [![Live Playbook Hub](https://img.shields.io/badge/Live_Hub-jluocsa.github.io-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)](https://jluocsa.github.io/azure-ai-playbooks/)
+[![Status: Experimenting](https://img.shields.io/badge/Status-Experimenting-F59E0B?style=for-the-badge)](./.github/workflows/pr-agent-review-merge.yml)
 [![Playbook 01 Live](https://img.shields.io/badge/Playbook_01-Live_v1.0_(15_Chapters)-0F766E?style=for-the-badge)](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/start/01-executive-thesis)
 [![PTU Calculator](https://img.shields.io/badge/Interactive-PTU_%26_Shard_Calculator-6D28D9?style=for-the-badge)](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/qualify/04-ptu-sizing-math)
 [![MIT Kits](https://img.shields.io/badge/MIT_Kits-pcr__lint.py_%2B_KQL_Gate-D97706?style=for-the-badge)](https://jluocsa.github.io/azure-ai-playbooks/papers/engineering-kits)
@@ -29,6 +30,14 @@
 [**Releases**](./CHANGELOG.md)
 
 </div>
+
+> [!NOTE]
+> **Experimenting / Pilot Status:** This repository is actively **experimenting** as a founding `v1.0` playground and pilot testbed for automated PR ARB review/approval/merge (`hub-arb-reviewer`) and bounded `docs/**` auto-fix (`hub-pr-fixer`) workflows. Content and automation scripts may evolve rapidly.
+>
+> For the curated, latest **`GPT-6.2`** reference suite (**Companion Trilogy**), see:
+> - **Inference Economics &amp; ADRs (Latest `GPT-5.6`–`6.2`):** [**`jluocsa/azure-llm-inference-economics`**](https://github.com/jluocsa/azure-llm-inference-economics) ([Live](https://jluocsa.github.io/azure-llm-inference-economics/))
+> - **Full-Stack Architecture Workbench:** [**`jluocsa/enterprise-ai-frontier-studio`**](https://github.com/jluocsa/enterprise-ai-frontier-studio) ([Live](https://jluocsa.github.io/enterprise-ai-frontier-studio/))
+> - **Deployable APIM Routing Lab:** [**`jluocsa/heterogeneous-model-routing`**](https://github.com/jluocsa/heterogeneous-model-routing) ([Live](https://jluocsa.github.io/heterogeneous-model-routing/))
 
 > **Follow updates without commit noise:** Click **Star** to bookmark and **Watch &rarr; Custom &rarr; Releases** at the top right of GitHub to get notified only when new playbooks, model-wave verifications, or MIT gate updates ship. Have a PTU sizing question or Playbook 02/03 vote? Join [**GitHub Discussions**](https://github.com/jluocsa/azure-ai-playbooks/discussions).
 >
