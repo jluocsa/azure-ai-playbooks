@@ -69,6 +69,7 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+          persist-credentials: false
           token: ${{ secrets.HUB_AUTOMATION_PAT || secrets.GITHUB_TOKEN }}
 
       - name: Set up Node.js 22

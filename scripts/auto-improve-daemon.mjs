@@ -771,8 +771,9 @@ export async function runImprovementCycle() {
   await withWorktree(
     wtDir => ['-b', branchName, wtDir, 'origin/main'],
     async wtDir => {
-      // Confirm clean baseline BEFORE LLM invocation (then remove transient denylist before LLM sees worktree)
+      // Confirm clean baseline BEFORE LLM invocation, then unlink node_modules so LLM has zero access to shared dependencies
       runTrustedVerifySuite(wtDir)
+      unlinkWorktreeNodeModules(path.join(wtDir, 'node_modules'))
 
       const prompt = [
         `Execute one complete governed self-improvement cycle inside this worktree (branch: ${branchName}).`,

@@ -410,6 +410,7 @@ function main() {
     return
   }
   if (cmd === '--stop') {
+    fs.writeFileSync(paths.pausePath, `${new Date().toISOString()}\n`, 'utf8')
     const res = stopRunningDaemon(paths)
     printStatus(paths, { action: 'stopped', ...res })
     return
