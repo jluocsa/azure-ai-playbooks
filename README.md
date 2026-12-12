@@ -219,11 +219,13 @@ azure-ai-playbooks/
 
 ```bash
 npm install
-npm run verify            # Gate 1 (Sanitization check) + VitePress production build
-npm run check:pr-agent    # PR ARB reviewer, bounded docs/** auto-fixer, ship CLI & git pre-push hook self-tests
+npm run verify            # Gate 1 (Sanitization) + VitePress build + HTML link integrity (`check-links.py`)
+npm run check:daemon      # Self-tests for Python resolver, autonomous daemon, watchdog service, PR ARB & auto-fix
 npm run docs:dev          # Launch local VitePress dev server with hot reload
 npm run video:build       # Re-synthesize neural voiceover, ambient score, VTT & 1080p MP4/WebM
-npm run deploy:pages      # Verify sanitization, build static site, and publish to origin/gh-pages
+npm run deploy:pages      # Verify sanitization + build + links and publish to origin/gh-pages
+npm run agent:once        # Run 1 docs/**-sandboxed self-improvement cycle (propose -> verify -> ARB review -> merge -> Pages)
+npm run agent:status      # Check continuous daemon status, 24h merge cap (default 2/day), & queued backlog
 npm run ship -- "feat(scope): short summary" --watch   # Branch -> PR -> ARB Review -> Approve -> Merge -> Pages
 ```
 

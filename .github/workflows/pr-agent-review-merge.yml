@@ -180,6 +180,11 @@ jobs:
           node-version: 22
           cache: 'npm'
 
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
 
       - name: Install Dependencies & Verify (Zero Secrets)
         run: |
@@ -233,6 +238,11 @@ jobs:
         with:
           node-version: 22
           cache: 'npm'
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
 
       - name: Install Dependencies
@@ -353,7 +363,7 @@ jobs:
             fi
 
             # 3. PR agent & governance self-tests
-            npm run check:pr-agent
+            npm run check:daemon
 
             # 4. Read-only ARB review, commit-bound approval & atomic squash-merge
             REVIEW_LOG="$RUNNER_TEMP/review-round-$ROUND.log"
@@ -413,6 +423,11 @@ jobs:
         with:
           node-version: 22
           cache: 'npm'
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
 
       - name: Install Dependencies
