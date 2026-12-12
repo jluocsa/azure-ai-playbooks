@@ -24,7 +24,7 @@ Enterprise production workloads commonly pair **Provisioned Throughput (PTU-M)**
     <text x="20" y="48" font-size="8.3" fill="#334e68">&bull; Cached input tokens: 0% PTU draw (100% deducted)</text>
     <text x="20" y="62" font-size="8.3" fill="#334e68">&bull; Uncached input: 1.0x &middot; Output tokens: 6.0x</text>
     <text x="20" y="76" font-size="8.3" fill="#334e68">&bull; PTU-M breakpoints: Not supported (use prefix + key)</text>
-    <text x="20" y="96" font-size="8.0" font-weight="700" fill="#1d4ed8">[80% Hit = 170 PTUs vs. 0% Hit = 435 PTUs (2.56&times;)]</text>
+    <text x="20" y="96" font-size="8.0" font-weight="700" fill="#1d4ed8">[80% Cached Input = 170 PTUs vs. 0% = 435 PTUs (2.56&times;)]</text>
     <rect x="390" y="12" width="360" height="98" rx="6" fill="#eaf4f5" stroke="#0f766e" stroke-width="1.5"/>
     <text x="400" y="31" font-size="9.5" font-weight="700" fill="#115e59">Regime 2 · GPT-6 &amp; GPT-6.1 Normalized PTU-M</text>
     <text x="400" y="48" font-size="8.3" fill="#334e68">&bull; Cached read: 0.10x (GPT-6) or 0.05x (GPT-6.1 Sol)</text>
@@ -63,14 +63,35 @@ Enterprise production workloads commonly pair **Provisioned Throughput (PTU-M)**
 ## 3. Two-Regime PTU Sizing Math & Worked Example
 
 - **Regime 1 — Pre-GPT-6 (including GPT-5.6):**
-  - `Normalized TPM = Input TPM × (1 − Cache Rate) + (6 × Output TPM)`
+  - `Normalized TPM = Input TPM × (1 − Cached Input Share) + (6 × Output TPM)`
   - `Raw PTUs = Normalized TPM ÷ Input TPM per PTU` &rarr; **round up to the 5-PTU scale increment**
   - At `100 RPM`, `10,000` input tokens, and `500` output tokens on `gpt-5.6-terra` (`3,000` Input TPM/PTU):
-    - **80% cache hit rate:** `500,000 Normalized TPM` &rarr; `166.7` raw &rarr; **170 PTUs** (at the 5-PTU increment).
-    - **0% cache hit rate:** `1,300,000 Normalized TPM` &rarr; `433.3` raw &rarr; **435 PTUs** (**2.56× deployed PTU spike**; `2.60×` raw TPM).
+    - **80% cached input share:** `500,000 Normalized TPM` &rarr; `166.7` raw &rarr; **170 PTUs** (at the 5-PTU increment).
+    - **0% cached input share:** `1,300,000 Normalized TPM` &rarr; `433.3` raw &rarr; **435 PTUs** (**2.56× deployed PTU spike**; `2.60×` raw TPM).
 - **Regime 2 — GPT-6 & GPT-6.1 Normalized Tokens (`<=272K`):**
   - `Normalized TPM = (Uncached × 1.0) + (Cached Read × w_read) + (Cache Write × 1.25) + (Output × 5.0)`
   - Where `w_read = 0.10` on GPT-6 and `0.05` on `gpt-6.1-sol`. Size base PTUs so steady peak demand stays below queuing saturation (`~60–70%` utilization).
+
+### Use token-weighted cached input share, not request-hit rate
+
+[Microsoft Learn's prompt caching guidance](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching) reports cached input through `usage.prompt_tokens_details.cached_tokens` for Chat Completions <span class="ev-badge ev-m">[M]</span>. A request can reuse only part of its input; a nonzero cached-token count does not mean the whole prompt was cached.
+
+For the same deployment and measurement window, calculate these separately <span class="ev-badge ev-arch">[Arch]</span>:
+
+```text
+Cached input share = sum(cached_tokens) / sum(prompt_tokens)
+Request-hit rate   = count(requests with cached_tokens > 0) / count(requests)
+```
+
+Use **cached input share** in the Regime 1 formula; do not substitute request-hit rate or an unweighted average of per-request cached percentages. Include both hits and misses in the totals. A zero-input window has no defined cached input share, and missing usage telemetry must be flagged as incomplete rather than silently counted as zero.
+
+**Partial-prefix counterexample** <span class="ev-badge ev-arch">[Arch]</span>: retain the worked example's `100 RPM`, `10,000` input tokens and `500` output tokens per request. Suppose `80` requests each reuse `2,048` tokens and the other `20` reuse none:
+
+- Request-hit rate is `80 / 100 = 80%`, but cached input share is only `(80 × 2,048) / 1,000,000 = 16.384%`.
+- Regime 1 demand is `(1,000,000 − 163,840) + (6 × 50,000) = 1,136,160 Normalized TPM`.
+- At the example's `3,000` Input TPM/PTU and `5`-PTU increment, this is `378.72` raw PTUs, rounded up to **380 PTUs**, not `170`.
+
+These are arithmetic capacity estimates before utilization headroom, not load-test results. Confirm observed cached input share and peak utilization on the target deployment before reservation sign-off <span class="ev-badge ev-val">[Validate]</span>.
 
 ## 4. Live PTU & Cache-Shard Estimator
 
