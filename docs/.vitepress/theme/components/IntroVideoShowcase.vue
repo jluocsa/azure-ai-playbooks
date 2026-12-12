@@ -130,9 +130,9 @@ defineExpose({ playFromStart })
           <div>
             <span class="ivs-kicker">
               <span class="ivs-rec-dot" aria-hidden="true"></span>
-              <span>STUDIO BRIEFING &middot; CSA FORUM EDITION (2:56 &middot; 1080p HD &middot; STUDIO VOICEOVER + SCORE)</span>
+              <span>STUDIO BRIEFING &middot; FIELD ARCHITECTURE EDITION (2:56 &middot; 1080p HD &middot; STUDIO VOICEOVER + SCORE)</span>
             </span>
-            <h2 class="ivs-title">Executive &amp; CSA Forum Introduction Film</h2>
+            <h2 class="ivs-title">Executive &amp; Field Architecture Introduction Film</h2>
             <p class="ivs-sub">
               Walk through the 1:N Solution Industrialization Factory, Playbook 01&rsquo;s GPT-5.6+ prompt-caching &amp;
               two-regime PTU math, runnable CI/KQL kits, and repeatable 3-week delivery scope in under three minutes.
