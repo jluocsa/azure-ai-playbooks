@@ -140,16 +140,12 @@ function runSanitizeCheck(commitSha = '') {
     runCmd('git', ['worktree', 'add', '--detach', tmpDir, commitSha])
     const localSan = path.join(ROOT, '.sanitize-local.txt')
     if (fs.existsSync(localSan)) fs.copyFileSync(localSan, path.join(tmpDir, '.sanitize-local.txt'))
-    // Copy trusted sanitizer into tmpDir/scripts so import.meta.url scans tmpDir (exact immutable commit) using trusted rules.
+    // Overwrite ephemeral tmpDir/scripts/check-sanitized.mjs with trusted ROOT sanitizer so import.meta.url scans tmpDir and skips SELF cleanly.
     const tmpScripts = path.join(tmpDir, 'scripts')
     fs.mkdirSync(tmpScripts, { recursive: true })
-    const trustedCopy = path.join(tmpScripts, '.check-sanitized-trusted.mjs')
-    fs.copyFileSync(path.join(ROOT, 'scripts', 'check-sanitized.mjs'), trustedCopy)
-    try {
-      runCmd(process.execPath, [trustedCopy], { cwd: tmpDir, inherit: true })
-    } finally {
-      fs.rmSync(trustedCopy, { force: true })
-    }
+    const trustedTarget = path.join(tmpScripts, 'check-sanitized.mjs')
+    fs.copyFileSync(path.join(ROOT, 'scripts', 'check-sanitized.mjs'), trustedTarget)
+    runCmd(process.execPath, [trustedTarget], { cwd: tmpDir, inherit: true })
   } finally {
     runCmd('git', ['worktree', 'remove', '--force', tmpDir], { allowFail: true })
     fs.rmSync(tmpDir, { recursive: true, force: true })
