@@ -32,7 +32,7 @@
 </div>
 
 > [!NOTE]
-> **Experimenting / Pilot Status:** This repository is actively **experimenting** as a founding `v1.0` playground and pilot testbed for automated PR ARB review/approval/merge (`hub-arb-reviewer`) and bounded `docs/**` auto-fix (`hub-pr-fixer`) workflows. Content and automation scripts may evolve rapidly.
+> **Experimenting / Pilot Status:** This repository is actively **experimenting** as a founding `v1.0` playground and pilot testbed for automated PR ARB review/approval/merge (`hub-arb-reviewer`) and bounded `docs/**` auto-fix (`hub-pr-fixer`) workflows ([view the Autonomous Agent Running Flow](#autonomous-agent-running-flow)). Content and automation scripts may evolve rapidly.
 >
 > For the curated, latest **`GPT-6.2`** reference suite (**Companion Trilogy**), see:
 > - **Inference Economics &amp; ADRs (Latest `GPT-5.6`–`6.2`):** [**`jluocsa/azure-llm-inference-economics`**](https://github.com/jluocsa/azure-llm-inference-economics) ([Live](https://jluocsa.github.io/azure-llm-inference-economics/))
@@ -180,6 +180,23 @@ Microsoft Learn owns single-service API specs (`[M]`); Azure Architecture Center
 
 ---
 
+## Autonomous Agent Running Flow
+
+This repository pilots a **dual-pipeline governed agent architecture** separating content authoring, independent read-only Architecture Review Board (ARB) auditing, and bounded recovery—enforcing a strict `docs/**` sandbox, immutable commit SHA binding, fail-closed 3-gate verdicts, and zero-leak sanitization before any commit merges to `main` or deploys to GitHub Pages.
+
+<a href="./docs/public/diagrams/auto-agent-flow.svg" title="Open full-resolution Autonomous Agent Running Flow SVG diagram">
+  <img src="./docs/public/diagrams/auto-agent-flow.svg" alt="Autonomous Agent Running Flow — Closed-Loop Self-Improvement Daemon (Phase A, Phase B hub-improver, Phase A hub-arb-reviewer) and Privilege-Separated PR Verification, Bounded Auto-Fix (hub-pr-fixer) & ARB Merge Pipeline" width="100%" />
+</a>
+
+| Component | Entrypoints &amp; Specs | Sandbox &amp; Guardrails | Responsibility |
+| :--- | :--- | :--- | :--- |
+| **Self-Improvement Daemon** | [`auto-improve-daemon.mjs`](./scripts/auto-improve-daemon.mjs) · [`auto-improve-service.mjs`](./scripts/auto-improve-service.mjs) · [`autonomous-improvement-loop.yml`](./.github/workflows/autonomous-improvement-loop.yml) | Atomic `.git/auto-improve.lock`, `PAUSE_AUTO_IMPROVE` kill switch, fail-closed `2/24h` merge cap | Orchestrates **Phase A → Phase B → Phase A**, balances 7 Playbook tracks via `.git/auto-improve-ledger.json`, and publishes merged `origin/main` to `origin/gh-pages` |
+| **Improver Agent** | [`hub-improver.agent.md`](./.github/agents/hub-improver.agent.md) | Isolated git worktree, **no shell tool**, zero `.sanitize-local.txt` exposure, non-executable `docs/**` allowlist only | Implements one surgical, high-ROI docs/kit improvement per cycle and emits `.auto-improve-proposal.json` for Draft PR creation |
+| **ARB Reviewer &amp; Merge Gate** | [`hub-arb-reviewer.agent.md`](./.github/agents/hub-arb-reviewer.agent.md) · [`pr-agent-review.mjs`](./scripts/pr-agent-review.mjs) · [`pr-agent-review-merge.yml`](./.github/workflows/pr-agent-review-merge.yml) | Strict read-only (`view`/`grep`/`glob`) loaded from trusted base; complete file-based diff chunking (`≤10 × 20 KB`) | Audits 3 mandatory gates (`Sanitization & Governance`, `Architecture & [M]/[Arch]/[Agree]`, `IP Safety`); issues commit-bound `APPROVE` + atomic `--match-head-commit` squash-merge |
+| **Bounded PR Auto-Fixer** | [`hub-pr-fixer.agent.md`](./.github/agents/hub-pr-fixer.agent.md) · [`pr-auto-fix.mjs`](./scripts/pr-auto-fix.mjs) | **No shell tool**, `docs/**` only, max `2` `Auto-Fix-Attempt` trailers; hard-stops on sanitization leaks &amp; external forks | Repairs verifiable build, link, or ARB findings on `ship/*`, `improve/auto-*`, or `auto-fix`-labeled PRs, verifies merged tree, fast-forward pushes, or escalates with `needs-human` |
+
+---
+
 ## Repository Structure
 
 ```text
@@ -194,9 +211,15 @@ azure-ai-playbooks/
 │  │  └─ series-charters/            # Playbooks 02 & 03: Scoped charters open for co-author leads
 │  ├─ papers/                        # Printable white paper, inline kits, C1–C15 checklist & ADR pilot
 │  └─ public/
+│     ├─ diagrams/                   # Vector architecture diagrams (auto-agent-flow.svg)
 │     ├─ kits/                       # MIT pcr_lint.py, KQL gate, adr-template.md & sanitized ADR-001
 │     └─ video/                      # 1080p 8-chapter intro MP4, WebM, poster PNG, card & WebVTT
 ├─ scripts/
+│  ├─ auto-improve-daemon.mjs        # Closed-loop Phase A/B/A self-improvement orchestrator
+│  ├─ auto-improve-service.mjs       # Cross-platform background service & 15m OS watchdog controller
+│  ├─ pr-agent-review.mjs            # Chunked 3-gate ARB audit, commit-bound approve & atomic squash-merge
+│  ├─ pr-auto-fix.mjs                # Bounded docs/** PR auto-fixer (max 2 attempts, sanitization hard-stop)
+│  ├─ ship-pr.mjs                    # One-command PR shipper (`npm run ship`) + pre-push hook companion
 │  ├─ build-intro-video.mjs          # Deterministic 1080p studio film, neural VO, score & VTT builder
 │  ├─ check-sanitized.mjs            # Automated confidentiality, email, org-acronym & GUID gate
 │  └─ deploy-gh-pages.mjs            # Runs sanitization + VitePress build & publishes to gh-pages
@@ -211,8 +234,9 @@ azure-ai-playbooks/
 └─ .github/
    ├─ CODEOWNERS                     # Per-playbook track ownership & attribution
    ├─ ISSUE_TEMPLATE/                # Structured forms: playbook request, Learn drift & patterns
+   ├─ agents/                        # Custom agent specs: hub-improver, hub-arb-reviewer, hub-pr-fixer
    ├─ pull_request_template.md       # Sanitization, Peer ARB & IP disposition attestation
-   └─ workflows/deploy.yml           # Sanitization gate -> VitePress build -> GitHub Pages
+   └─ workflows/                     # autonomous-improvement-loop.yml, pr-agent-review-merge.yml, deploy.yml
 ```
 
 ## Local Development & Verification
