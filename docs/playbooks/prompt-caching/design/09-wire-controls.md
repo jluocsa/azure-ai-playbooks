@@ -7,9 +7,9 @@ description: Wire-level configuration for Responses API and Chat Completions API
 
 <PageBrief
   stage="design"
-  readTime="4 min read"
+  readTime="5 min read"
   problem="High-traffic prompts (>15 RPM) overflow a single cache bucket, while putting user_id or cost_center in prompt_cache_key destroys reuse."
-  takeaway="Use {app}:{node}:{ver}:shard-{0..N-1} where N = ceil(Peak_RPM / 12), route by hash(thread_id) % N, and copy the exact JSON payloads below."
+  takeaway="Use {app}:{node}:{ver}:shard-{0..N-1} where N = ceil(Peak_RPM / 12), route by stable_hash(thread_id) % N, and copy the exact JSON payloads below."
   csaUse="Apply the JSON payload templates and sharding formula below directly in Responses API and Chat Completions client wrappers."
 />
 
@@ -18,7 +18,7 @@ Enterprise agent workloads on Azure OpenAI in Microsoft Foundry call both the **
 <div class="arch-diagram">
   <svg viewBox="0 0 760 144" role="img" aria-labelledby="shd-title shd-desc" font-family="Segoe UI, Inter, -apple-system, sans-serif">
     <title id="shd-title">Deterministic Prompt Cache Key Sharding Above 15 RPM</title>
-    <desc id="shd-desc">Shows 90 RPM peak traffic routed by hash(thread_id) mod 8 across shard-0 through shard-7 (~11.2 RPM per shard), keeping each partition safely below the ~15 RPM threshold while preserving multi-turn session affinity.</desc>
+    <desc id="shd-desc">Shows 90 RPM peak traffic routed by stable_hash(thread_id) mod 8 across shard-0 through shard-7 (~11.2 RPM per shard on average), targeting headroom below the ~15 RPM threshold while preserving multi-turn session affinity.</desc>
     <defs><marker id="shd-arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#0f766e"/></marker></defs>
     <rect x="8" y="24" width="164" height="76" rx="6" fill="#fff7eb" stroke="#d97706" stroke-width="1.4"/>
     <text x="18" y="44" font-size="9.2" font-weight="700" fill="#92400e">1. Peak Node Traffic</text>
@@ -29,7 +29,7 @@ Enterprise agent workloads on Azure OpenAI in Microsoft Foundry call both the **
     <rect x="200" y="24" width="194" height="76" rx="6" fill="#edf3fb" stroke="#5b87b2" stroke-width="1.4"/>
     <text x="210" y="44" font-size="9.2" font-weight="700" fill="#183e62">2. Deterministic Router</text>
     <text x="210" y="59" font-size="8.2" fill="#334e68">N = &lceil;90 &divide; 12&rceil; = 8 shards</text>
-    <text x="210" y="72" font-size="8.2" fill="#334e68">idx = hash(thread_id) % 8</text>
+    <text x="210" y="72" font-size="8.2" fill="#334e68">idx = stable_hash(thread_id) % 8</text>
     <text x="210" y="90" font-size="7.8" font-weight="700" fill="#1d4ed8">[Same Thread &rarr; Same Shard]</text>
     <path d="M394 42 H422 V24 H438" stroke="#0f766e" stroke-width="1.6" fill="none" marker-end="url(#shd-arr)"/>
     <path d="M394 62 H438" stroke="#0f766e" stroke-width="1.6" fill="none" marker-end="url(#shd-arr)"/>
@@ -46,7 +46,7 @@ Enterprise agent workloads on Azure OpenAI in Microsoft Foundry call both the **
 
 ## 1. `prompt_cache_key` Taxonomy & `>15 RPM` Sharding `[M]`
 
-Azure OpenAI routes requests sharing a `prompt_cache_key` to the same cache partition. Per Microsoft Learn, if traffic for one prefix + key combination exceeds **~15 requests per minute (RPM)**, overflow requests can miss the cache <span class="ev-badge ev-m">[M]</span>.
+Azure OpenAI uses `prompt_cache_key` together with the prompt prefix to influence routing. Per [Microsoft Learn's prompt caching guidance](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching), if traffic for one prefix + key combination exceeds **~15 requests per minute (RPM)**, overflow requests can miss the cache <span class="ev-badge ev-m">[M]</span>.
 
 Use a deterministic four-part key format <span class="ev-badge ev-arch">[Arch]</span>:
 
@@ -55,8 +55,34 @@ Use a deterministic four-part key format <span class="ev-badge ev-arch">[Arch]</
 ```
 
 - Compute `N = max(1, ceil(Peak_RPM / 12))` (for example, `8` shards for a `90 RPM` node: `doc-review:summarizer:v12:shard-0` through `shard-7`).
-- Route deterministically by `shard = hash(thread_id) % N` so all turns of a conversation hit the same shard.
+- Route deterministically by `shard = stable_hash(thread_id) % N`, using the same hash definition and shard count across replicas so all turns of a conversation select the same key.
 - **Never** embed `user_id`, `request_id`, `uuid4()`, or internal chargeback IDs (`engagement_id`, `matter_id`, `client_id`, `cost_center`) in `prompt_cache_key`—pass chargeback metadata out-of-band via APIM headers and OpenTelemetry spans ([see Chargeback-vs-Cache-Key Separation](/playbooks/prompt-caching/profiles/regulated-multi-engagement#2-chargeback-vs-cache-key-separation-preventing-cardinality-collapse)).
+
+### Replica-Stable Shard Selection
+
+<span class="ev-badge ev-arch">[Arch]</span> Treat `stable_hash` as an explicit wire contract, not a language's built-in `hash()`. Python randomizes string hashes between processes by default; using `hash(thread_id)` can therefore split one conversation across shards after a restart or replica hop. This reference mapping hashes the exact UTF-8 bytes of a nonempty thread ID with SHA-256, interprets the first eight digest bytes as an unsigned big-endian integer, then takes modulo `N`:
+
+```python
+import hashlib
+
+
+def cache_shard(thread_id: str, shard_count: int) -> int:
+    if not thread_id:
+        raise ValueError("thread_id must be nonempty")
+    if shard_count < 1:
+        raise ValueError("shard_count must be positive")
+    digest = hashlib.sha256(thread_id.encode("utf-8")).digest()
+    return int.from_bytes(digest[:8], byteorder="big", signed=False) % shard_count
+
+
+assert cache_shard("abc", 8) == 2
+assert cache_shard("abc", 16) == 10
+assert cache_shard("abc", 1) == 0
+```
+
+<span class="ev-badge ev-arch">[Arch]</span> Construct the key as `f"{app}:{node}:{prompt_ver}:shard-{cache_shard(thread_id, shard_count)}"`; neither the thread ID nor its digest belongs in the emitted key. Keep the hash algorithm, byte encoding, and `N` fixed for active conversations. Changing `N` remaps threads (as the vectors show); either retain the previous mapping configuration for those conversations until they end or plan a coordinated migration with cold-cache headroom. Do not independently recompute `N` from each replica's local request rate.
+
+<span class="ev-badge ev-val">[Validate]</span> Run the vectors in every router implementation and in separate processes, then verify the same synthetic thread selects the same key across replicas and restarts. Measure per-shard RPM and cached tokens under representative traffic: `90 / 8 = 11.25 RPM` is an average, not a per-shard ceiling; uneven thread activity can still overflow a shard. This mapping preserves application key affinity, not guaranteed server-side cache residency.
 
 ## 2. Breakpoint Budgets & Minimum TTL Rules `[M]`
 
