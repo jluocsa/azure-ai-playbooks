@@ -187,9 +187,12 @@ const signals = [
       <div class="ms-container ms-hero-grid">
         <div class="ms-hero-copy">
           <a :href="withBase('/')" class="th-back-link no-print">&larr; Back to Hub Overview</a>
-          <div class="ms-eyebrow">
-            <span class="ms-eyebrow-dot"></span>
-            <span>ARCHITECTURE CATALOG &middot; FULL TECHNICAL HUB</span>
+          <div class="ms-eyebrow-row">
+            <div class="ms-eyebrow">
+              <span class="ms-eyebrow-dot"></span>
+              <span>ARCHITECTURE CATALOG &middot; FULL TECHNICAL HUB</span>
+            </div>
+            <span class="ms-eyebrow-oss">OPEN-SOURCE &middot; COMMUNITY</span>
           </div>
           <h1 class="ms-hero-title">
             Architecture Catalog &amp;

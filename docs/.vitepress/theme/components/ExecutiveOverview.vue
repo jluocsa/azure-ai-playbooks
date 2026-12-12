@@ -219,9 +219,12 @@ const playbookOneBox = [
     <section class="eo-hero">
       <div class="eo-hero-bg" aria-hidden="true"></div>
       <div class="ms-container eo-hero-inner">
-        <div class="ms-eyebrow">
-          <span class="ms-eyebrow-dot"></span>
-          <span>MICROSOFT FOUNDRY &amp; AZURE AI &middot; SOLUTION INDUSTRIALIZATION HUB</span>
+        <div class="ms-eyebrow-row">
+          <div class="ms-eyebrow">
+            <span class="ms-eyebrow-dot"></span>
+            <span>MICROSOFT FOUNDRY &amp; AZURE AI &middot; SOLUTION INDUSTRIALIZATION HUB</span>
+          </div>
+          <span class="ms-eyebrow-oss">OPEN-SOURCE &middot; COMMUNITY</span>
         </div>
 
         <h1 class="eo-title">
