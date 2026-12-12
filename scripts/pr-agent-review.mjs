@@ -41,6 +41,7 @@ const PROTECTED_EXACT = new Set([
   'scripts/auto-pr-hook.mjs',
   'scripts/install-hooks.mjs',
   'scripts/run-python.mjs',
+  'scripts/check-links.py',
   'scripts/deploy-gh-pages.mjs',
   'LICENSE',
   '.github/CODEOWNERS',

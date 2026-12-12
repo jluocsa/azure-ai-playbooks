@@ -6,12 +6,15 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const DIST = path.join(ROOT, 'docs', '.vitepress', 'dist')
+const RUN_PY = path.join(ROOT, 'scripts', 'run-python.mjs')
 
-execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'check-sanitized.mjs')], { cwd: ROOT, stdio: 'inherit' })
+execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'check-sanitized.mjs')], { cwd: ROOT, stdio: 'inherit', windowsHide: true })
 execFileSync(process.execPath, [path.join(ROOT, 'node_modules', 'vitepress', 'bin', 'vitepress.js'), 'build', 'docs'], {
   cwd: ROOT,
   stdio: 'inherit',
+  windowsHide: true,
 })
+execFileSync(process.execPath, [RUN_PY, path.join(ROOT, 'scripts', 'check-links.py')], { cwd: ROOT, stdio: 'inherit', windowsHide: true })
 
 fs.writeFileSync(path.join(DIST, '.nojekyll'), '')
 
