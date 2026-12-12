@@ -252,100 +252,213 @@ function spawnDetachedWorker(args) {
   child.unref()
 }
 
-function runLocalFallbackReviewAndMerge(prNumber, branch) {
-  const repoSlug = resolveRepoSlug()
-  hookLog(`Running local fallback verify + ARB review + squash-merge + Pages deploy for PR #${prNumber} (${branch})...`)
+function tryBoundedAutoFix({ prNumber, repoSlug, headSha, baseSha, stage, reasonText, tmpBase }) {
+  const autoFixScript = path.join(ROOT, 'scripts', 'pr-auto-fix.mjs')
+  if (!fs.existsSync(autoFixScript)) return { fixed: false }
 
-  const prMetaRes = runCmd(
-    'gh',
-    ['pr', 'view', String(prNumber), '-R', repoSlug, '--json', 'state,headRefOid,baseRefName'],
-    { allowFail: true }
+  const reasonFile = path.join(tmpBase, `autofix-reason-${Date.now()}.txt`)
+  const resultFile = path.join(tmpBase, `autofix-result-${Date.now()}.json`)
+  fs.writeFileSync(reasonFile, String(reasonText || ''), 'utf8')
+
+  const res = runCmd(
+    process.execPath,
+    [
+      autoFixScript,
+      '--pr',
+      String(prNumber),
+      '--expected-head',
+      headSha,
+      '--expected-base-sha',
+      baseSha,
+      '--failure-stage',
+      stage,
+      '--reason-file',
+      reasonFile,
+      '--repo-dir',
+      ROOT,
+      '--rubric-dir',
+      ROOT,
+      '--result-file',
+      resultFile,
+    ],
+    {
+      cwd: ROOT,
+      env: { ...process.env, GITHUB_REPOSITORY: repoSlug, BYPASS_PR_HOOK: '1' },
+      timeout: 600000,
+      allowFail: true,
+    }
   )
-  if (prMetaRes.status !== 0 || !prMetaRes.stdout.trim()) {
-    hookLog(`Could not read PR #${prNumber} metadata for local fallback.`)
-    return
-  }
-  const prMeta = JSON.parse(prMetaRes.stdout)
-  if (String(prMeta.state || '').toUpperCase() !== 'OPEN' || !prMeta.headRefOid) {
-    hookLog(`PR #${prNumber} is ${prMeta.state} or missing headRefOid; aborting fallback.`)
-    return
-  }
-
-  const headSha = String(prMeta.headRefOid).trim()
-  const baseRef = String(prMeta.baseRefName || 'main').trim()
-  const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), 'pr-fallback-'))
-  const wtDir = path.join(tmpBase, 'wt')
-  const wtModules = path.join(wtDir, 'node_modules')
-  const rootModules = path.join(ROOT, 'node_modules')
+  hookLog(`Local pr-auto-fix (${stage}) exit=${res.status}: ${`${res.stdout || ''}\n${res.stderr || ''}`.trim().slice(-500)}`)
 
   try {
-    runCmd('git', ['fetch', 'origin', baseRef, branch], { allowFail: true })
-    const baseSha = runCmd('git', ['rev-parse', `origin/${baseRef}`]).stdout.trim()
-    // Pin BOTH immutable PR headSha and exact baseSha so verification, ARB review, and merge audit the same tree.
-    runCmd('git', ['worktree', 'add', '--detach', wtDir, headSha])
-    const mergeBase = runCmd('git', ['merge', '--no-edit', baseSha], { cwd: wtDir, allowFail: true })
-    if (mergeBase.status !== 0) {
-      runCmd('git', ['merge', '--abort'], { cwd: wtDir, allowFail: true })
-      hookLog(`Local fallback aborted: PR #${prNumber} @ ${headSha.slice(0, 12)} has a merge conflict with ${baseSha.slice(0, 12)}.`)
-      return
+    if (fs.existsSync(resultFile)) {
+      return JSON.parse(fs.readFileSync(resultFile, 'utf8'))
     }
-    if (fs.existsSync(rootModules) && !fs.existsSync(wtModules)) {
-      fs.symlinkSync(rootModules, wtModules, process.platform === 'win32' ? 'junction' : 'dir')
-    }
-    const localSan = path.join(ROOT, '.sanitize-local.txt')
-    if (fs.existsSync(localSan)) {
-      fs.copyFileSync(localSan, path.join(wtDir, '.sanitize-local.txt'))
-    }
+  } catch {}
+  return { fixed: false }
+}
 
-    const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm'
-    const verifyRes = spawnSync(npmCmd, ['run', 'verify'], {
-      cwd: wtDir,
-      encoding: 'utf8',
-      timeout: 360000,
-      windowsHide: true,
-      shell: process.platform === 'win32',
-    })
-    if (verifyRes.status !== 0) {
-      hookLog(`Local fallback verify FAILED for PR #${prNumber} @ ${headSha.slice(0, 12)}: ${(verifyRes.stderr || verifyRes.stdout || '').slice(-500)}`)
-      return
-    }
-    const daemonRes = spawnSync(npmCmd, ['run', 'check:pr-agent'], {
-      cwd: wtDir,
-      encoding: 'utf8',
-      timeout: 180000,
-      windowsHide: true,
-      shell: process.platform === 'win32',
-    })
-    if (daemonRes.status !== 0) {
-      hookLog(`Local fallback check:pr-agent FAILED for PR #${prNumber} @ ${headSha.slice(0, 12)}: ${(daemonRes.stderr || daemonRes.stdout || '').slice(-500)}`)
-      return
-    }
+function runLocalFallbackReviewAndMerge(prNumber, branch) {
+  const repoSlug = resolveRepoSlug()
+  const maxFixRounds = 2
+  hookLog(`Running local fallback verify + bounded auto-fix + ARB review + squash-merge + Pages deploy for PR #${prNumber} (${branch})...`)
 
-    // Run reviewer script & rubric from trusted local ROOT (outside candidate wtDir), bound to exact headSha + baseSha.
-    const reviewRes = runCmd(
-      process.execPath,
-      [
-        path.join(ROOT, 'scripts', 'pr-agent-review.mjs'),
-        '--pr',
-        String(prNumber),
-        '--expected-head',
-        headSha,
-        '--expected-base-sha',
-        baseSha,
-        '--candidate-dir',
-        wtDir,
-        '--rubric-dir',
-        ROOT,
-      ],
-      {
-        cwd: ROOT,
-        env: { ...process.env, GITHUB_REPOSITORY: repoSlug, BYPASS_PR_HOOK: '1' },
-        timeout: 600000,
-        allowFail: true,
+  const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), 'pr-fallback-'))
+  const rootModules = path.join(ROOT, 'node_modules')
+  const localSan = path.join(ROOT, '.sanitize-local.txt')
+  const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm'
+  let readyForPagesDeploy = false
+
+  try {
+    for (let round = 0; round <= maxFixRounds; round++) {
+      const prMetaRes = runCmd(
+        'gh',
+        ['pr', 'view', String(prNumber), '-R', repoSlug, '--json', 'state,headRefOid,baseRefName'],
+        { allowFail: true }
+      )
+      if (prMetaRes.status !== 0 || !prMetaRes.stdout.trim()) {
+        hookLog(`Could not read PR #${prNumber} metadata for local fallback.`)
+        return
       }
-    )
-    hookLog(`Local pr-agent-review exit=${reviewRes.status}: ${`${reviewRes.stdout || ''}\n${reviewRes.stderr || ''}`.trim().slice(-600)}`)
-    if (reviewRes.status !== 0) return
+      const prMeta = JSON.parse(prMetaRes.stdout)
+      if (String(prMeta.state || '').toUpperCase() !== 'OPEN' || !prMeta.headRefOid) {
+        hookLog(`PR #${prNumber} is ${prMeta.state} or missing headRefOid; aborting fallback.`)
+        return
+      }
+
+      const headSha = String(prMeta.headRefOid).trim()
+      const baseRef = String(prMeta.baseRefName || 'main').trim()
+      const wtDir = path.join(tmpBase, `wt-${round}`)
+      const wtModules = path.join(wtDir, 'node_modules')
+
+      try {
+        runCmd('git', ['fetch', 'origin', baseRef, branch], { allowFail: true })
+        const baseSha = runCmd('git', ['rev-parse', `origin/${baseRef}`]).stdout.trim()
+        // Pin BOTH immutable PR headSha and exact baseSha so verification, ARB review, and merge audit the same tree.
+        runCmd('git', ['worktree', 'add', '--detach', wtDir, headSha])
+        const mergeBase = runCmd('git', ['merge', '--no-edit', baseSha], { cwd: wtDir, allowFail: true })
+        if (mergeBase.status !== 0) {
+          runCmd('git', ['merge', '--abort'], { cwd: wtDir, allowFail: true })
+          hookLog(`Local fallback aborted: PR #${prNumber} @ ${headSha.slice(0, 12)} has a merge conflict with ${baseSha.slice(0, 12)}.`)
+          return
+        }
+        if (fs.existsSync(rootModules) && !fs.existsSync(wtModules)) {
+          fs.symlinkSync(rootModules, wtModules, process.platform === 'win32' ? 'junction' : 'dir')
+        }
+        if (fs.existsSync(localSan)) {
+          fs.copyFileSync(localSan, path.join(wtDir, '.sanitize-local.txt'))
+        }
+
+        // Run trusted sanitizer FIRST; never auto-fix sanitization leaks (history rewrite required).
+        const wtSanTarget = path.join(wtDir, 'scripts', 'check-sanitized.mjs')
+        fs.copyFileSync(path.join(ROOT, 'scripts', 'check-sanitized.mjs'), wtSanTarget)
+        const sanRes = runCmd(process.execPath, [wtSanTarget], { cwd: wtDir, allowFail: true })
+        runCmd('git', ['checkout', '--', 'scripts/check-sanitized.mjs'], { cwd: wtDir, allowFail: true })
+        if (sanRes.status !== 0) {
+          const sanErr = `${sanRes.stdout || ''}\n${sanRes.stderr || ''}`.trim()
+          hookLog(`Local fallback sanitization FAILED for PR #${prNumber} @ ${headSha.slice(0, 12)}: ${sanErr.slice(-400)}`)
+          tryBoundedAutoFix({
+            prNumber,
+            repoSlug,
+            headSha,
+            baseSha,
+            stage: 'sanitization',
+            reasonText: sanErr,
+            tmpBase,
+          })
+          return
+        }
+
+        const verifyRes = spawnSync(npmCmd, ['run', 'verify'], {
+          cwd: wtDir,
+          encoding: 'utf8',
+          timeout: 360000,
+          windowsHide: true,
+          shell: process.platform === 'win32',
+        })
+        if (verifyRes.status !== 0) {
+          const errOut = `${verifyRes.stdout || ''}\n${verifyRes.stderr || ''}`.trim()
+          hookLog(`Local fallback verify FAILED (round ${round}) for PR #${prNumber} @ ${headSha.slice(0, 12)}: ${errOut.slice(-500)}`)
+          const fixResult = tryBoundedAutoFix({
+            prNumber,
+            repoSlug,
+            headSha,
+            baseSha,
+            stage: 'verify',
+            reasonText: errOut,
+            tmpBase,
+          })
+          if (fixResult.fixed && fixResult.newHeadSha) continue
+          return
+        }
+
+        const daemonRes = spawnSync(npmCmd, ['run', 'check:pr-agent'], {
+          cwd: wtDir,
+          encoding: 'utf8',
+          timeout: 180000,
+          windowsHide: true,
+          shell: process.platform === 'win32',
+        })
+        if (daemonRes.status !== 0) {
+          const errOut = `${daemonRes.stdout || ''}\n${daemonRes.stderr || ''}`.trim()
+          hookLog(`Local fallback check:pr-agent FAILED for PR #${prNumber} @ ${headSha.slice(0, 12)}: ${errOut.slice(-500)}`)
+          return
+        }
+
+        // Run reviewer script & rubric from trusted local ROOT (outside candidate wtDir), bound to exact headSha + baseSha.
+        const reviewRes = runCmd(
+          process.execPath,
+          [
+            path.join(ROOT, 'scripts', 'pr-agent-review.mjs'),
+            '--pr',
+            String(prNumber),
+            '--expected-head',
+            headSha,
+            '--expected-base-sha',
+            baseSha,
+            '--candidate-dir',
+            wtDir,
+            '--rubric-dir',
+            ROOT,
+          ],
+          {
+            cwd: ROOT,
+            env: { ...process.env, GITHUB_REPOSITORY: repoSlug, BYPASS_PR_HOOK: '1' },
+            timeout: 600000,
+            allowFail: true,
+          }
+        )
+        hookLog(`Local pr-agent-review (round ${round}) exit=${reviewRes.status}: ${`${reviewRes.stdout || ''}\n${reviewRes.stderr || ''}`.trim().slice(-600)}`)
+        if (reviewRes.status !== 0) {
+          const latestComment = runCmd(
+            'gh',
+            ['pr', 'view', String(prNumber), '-R', repoSlug, '--json', 'comments', '--jq', '.comments[-1].body // ""'],
+            { allowFail: true }
+          ).stdout
+          const fixResult = tryBoundedAutoFix({
+            prNumber,
+            repoSlug,
+            headSha,
+            baseSha,
+            stage: 'arb-review',
+            reasonText: latestComment || `${reviewRes.stdout || ''}\n${reviewRes.stderr || ''}`,
+            tmpBase,
+          })
+          if (fixResult.fixed && fixResult.newHeadSha) continue
+          return
+        }
+
+        readyForPagesDeploy = true
+        break
+      } finally {
+        try {
+          if (fs.lstatSync(wtModules).isSymbolicLink()) fs.unlinkSync(wtModules)
+        } catch {}
+        runCmd('git', ['worktree', 'remove', '--force', wtDir], { allowFail: true })
+      }
+    }
+
+    if (!readyForPagesDeploy) return
 
     // Confirm PR merged, then publish freshly merged origin/main to gh-pages.
     const prState = runCmd('gh', ['pr', 'view', String(prNumber), '-R', repoSlug, '--json', 'state', '--jq', '.state'], {
@@ -385,10 +498,6 @@ function runLocalFallbackReviewAndMerge(prNumber, branch) {
       }
     }
   } finally {
-    try {
-      if (fs.lstatSync(wtModules).isSymbolicLink()) fs.unlinkSync(wtModules)
-    } catch {}
-    runCmd('git', ['worktree', 'remove', '--force', wtDir], { allowFail: true })
     fs.rmSync(tmpBase, { recursive: true, force: true })
   }
 }

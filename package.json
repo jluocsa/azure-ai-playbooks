@@ -13,7 +13,7 @@
     "hooks:install": "node scripts/install-hooks.mjs",
     "prepare": "node scripts/install-hooks.mjs",
     "ship": "node scripts/ship-pr.mjs",
-    "check:pr-agent": "node scripts/pr-agent-review.mjs --self-test && node scripts/ship-pr.mjs --self-test && node scripts/auto-pr-hook.mjs --self-test",
+    "check:pr-agent": "node scripts/pr-agent-review.mjs --self-test && node scripts/pr-auto-fix.mjs --self-test && node scripts/ship-pr.mjs --self-test && node scripts/auto-pr-hook.mjs --self-test",
     "verify": "npm run check:sanitized && npm run docs:build"
   },
   "devDependencies": {
