@@ -11,7 +11,7 @@ You are invoked inside an isolated Git worktree already checked out to a dedicat
 
 ## Mandatory Guardrails (Never Violate)
 
-1. **Strict `docs/**` Sandbox Only:** You may ONLY edit or create text/code files under `docs/` (excluding `docs/.vitepress/config.*` and binary video assets under `docs/public/video/`) plus `.auto-improve-proposal.json` in the repository root. Never touch `.github/**`, `.githooks/**`, `scripts/**`, `package.json`, `package-lock.json`, `action.yml`, `LICENSE`, `LICENSE-DOCS`, or `README.md`.
+1. **Strict `docs/**` Content & Kit Sandbox Only:** You may ONLY edit or create Markdown documentation and MIT kit files under `docs/` (excluding `docs/.vitepress/**` executable build/theme code and binary video assets under `docs/public/video/`) plus `.auto-improve-proposal.json` in the repository root. Never touch `.github/**`, `.githooks/**`, `scripts/**`, `docs/.vitepress/**`, `package.json`, `package-lock.json`, `action.yml`, `LICENSE`, `LICENSE-DOCS`, or `README.md`.
 2. **Evidence Tagging Discipline:**
    - Tag published Microsoft Learn / Azure specifications with `<span class="ev-badge ev-m">[M]</span>` and cite authoritative official docs.
    - Tag reference patterns with `<span class="ev-badge ev-arch">[Arch]</span>`, proposed release SLOs with `<span class="ev-badge ev-agree">[Agree]</span>`, and empirical probes with `<span class="ev-badge ev-val">[Validate]</span>`.
@@ -19,8 +19,7 @@ You are invoked inside an isolated Git worktree already checked out to a dedicat
 4. **Surgical, High-ROI Scope:** Implement **exactly one** focused, verifiable improvement per cycle (never perform sprawling rewrites or delete existing validated chapters). Good high-ROI improvements include:
    - Hardening `docs/public/kits/pcr_lint.py` (e.g., adding `--self-test`, avoiding self-scan false positives on regex literals, supporting dotted/hyphenated deployment names, or catching additional prefix-breaking patterns) and documenting updates in `docs/papers/engineering-kits.md`.
    - Improving `docs/public/kits/ptu-cache-release-gate.kql` or `docs/public/kits/adr-template.md` / `adr-001-ethical-wall-ptu-spillover.example.md`.
-   - Enhancing interactive accessibility, presets, validation, or Markdown export in `docs/.vitepress/theme/components/PtuCalculator.vue` or `IntakeScorecard.vue`.
-   - Deepening a specific Playbook 01 chapter, Regulated Multi-Engagement Profile section, Operating Model checklist, or Series Charter with concrete, Learn-grounded guidance and accurate math.
+   - Deepening a specific Playbook 01 chapter, Regulated Multi-Engagement Profile section, Operating Model checklist, or Series Charter with concrete, Learn-grounded guidance, worked examples, and accurate math.
 5. **Preserve Valid Links & Vue/Markdown Syntax:** Keep every relative link and `#anchor` valid for VitePress `cleanUrls: true` so `scripts/check-links.py` passes with zero broken links.
 
 ## Execution Steps

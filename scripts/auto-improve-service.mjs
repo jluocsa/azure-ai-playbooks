@@ -84,10 +84,19 @@ export function getProcessCommandLine(pid) {
   return res.status === 0 ? (res.stdout || '').trim() : ''
 }
 
-export function isDaemonPidMatch(cmdLine, daemonScriptPath = DAEMON_SCRIPT) {
+export function isDaemonPidMatch(cmdLine, daemonScriptPath = DAEMON_SCRIPT, { watchOnly = true } = {}) {
   const normCmd = String(cmdLine || '').replace(/\\/g, '/').toLowerCase()
   const normScript = String(daemonScriptPath || '').replace(/\\/g, '/').toLowerCase()
-  return Boolean(normCmd && normScript && normCmd.includes(normScript) && normCmd.includes('--watch'))
+  if (!normCmd || !normScript || !normCmd.includes(normScript)) return false
+  return watchOnly ? normCmd.includes('--watch') : true
+}
+
+function getLockOwnerPid(paths) {
+  if (!fs.existsSync(paths.lockPath)) return null
+  const lockPid = Number(fs.readFileSync(paths.lockPath, 'utf8').trim())
+  if (!isPidAlive(lockPid)) return null
+  const cmdLine = getProcessCommandLine(lockPid)
+  return isDaemonPidMatch(cmdLine, DAEMON_SCRIPT, { watchOnly: false }) ? lockPid : null
 }
 
 function getRunningDaemonPid(paths) {
@@ -103,7 +112,7 @@ function getRunningDaemonPid(paths) {
   for (const pid of candidates) {
     if (!isPidAlive(pid)) continue
     const cmdLine = getProcessCommandLine(pid)
-    if (isDaemonPidMatch(cmdLine, DAEMON_SCRIPT)) return pid
+    if (isDaemonPidMatch(cmdLine, DAEMON_SCRIPT, { watchOnly: true })) return pid
   }
   return null
 }
@@ -148,10 +157,12 @@ function startDetachedDaemon(paths) {
 function stopRunningDaemon(paths) {
   const pid = getRunningDaemonPid(paths)
   if (!pid) {
-    if (fs.existsSync(paths.lockPath)) {
+    // Only remove a stale lockfile when no live daemon invocation (--once / --review-only / --improve-only) owns it.
+    const activeLockOwner = getLockOwnerPid(paths)
+    if (!activeLockOwner && fs.existsSync(paths.lockPath)) {
       try { fs.unlinkSync(paths.lockPath) } catch {}
     }
-    return { stopped: false, pid: null }
+    return { stopped: false, pid: null, activeNonWatchPid: activeLockOwner }
   }
   try { process.kill(pid, 'SIGTERM') } catch {}
   for (let i = 0; i < 20; i++) {
@@ -161,7 +172,7 @@ function stopRunningDaemon(paths) {
   if (isPidAlive(pid) && process.platform === 'win32') {
     spawnSync('taskkill', ['/PID', String(pid), '/T', '/F'], { windowsHide: true })
   }
-  if (fs.existsSync(paths.lockPath)) {
+  if (!getLockOwnerPid(paths) && fs.existsSync(paths.lockPath)) {
     try { fs.unlinkSync(paths.lockPath) } catch {}
   }
   return { stopped: !isPidAlive(pid), pid }
@@ -272,9 +283,15 @@ function installOsWatchdog(paths) {
   fs.writeFileSync(paths.linuxUnitPath, unitText, 'utf8')
   const sysReload = spawnSync('systemctl', ['--user', 'daemon-reload'], { encoding: 'utf8' })
   if (sysReload.status === 0) {
-    spawnSync('systemctl', ['--user', 'enable', '--now', LINUX_UNIT], { encoding: 'utf8' })
-    sleepMs(400)
-    return { started: true, pid: getRunningDaemonPid(paths), reason: 'systemd' }
+    const enableRes = spawnSync('systemctl', ['--user', 'enable', '--now', LINUX_UNIT], { encoding: 'utf8' })
+    if (enableRes.status === 0) {
+      for (let i = 0; i < 15; i++) {
+        sleepMs(200)
+        const activePid = getRunningDaemonPid(paths)
+        if (activePid) return { started: true, pid: activePid, reason: 'systemd' }
+      }
+      return { started: false, pid: null, reason: 'systemd-enabled-no-pid' }
+    }
   }
   return startDetachedDaemon(paths)
 }
@@ -331,6 +348,9 @@ function runSelfTest() {
   if (isPidAlive(-99)) throw new Error('Expected negative PID to report not alive')
   if (!isDaemonPidMatch('node C:\\repo\\scripts\\auto-improve-daemon.mjs --watch', 'C:\\repo\\scripts\\auto-improve-daemon.mjs')) {
     throw new Error('Expected matching daemon command line to pass PID identity check')
+  }
+  if (!isDaemonPidMatch('node C:\\repo\\scripts\\auto-improve-daemon.mjs --once', 'C:\\repo\\scripts\\auto-improve-daemon.mjs', { watchOnly: false })) {
+    throw new Error('Expected --once daemon to be recognized as an active lock owner')
   }
   if (isDaemonPidMatch('node C:\\other\\server.mjs', 'C:\\repo\\scripts\\auto-improve-daemon.mjs')) {
     throw new Error('Expected unrelated PID command line to be rejected')

@@ -74,8 +74,9 @@ export function validateImproverChangedFiles(changedPaths) {
   const disallowed = []
   for (const rel of changedPaths || []) {
     const norm = String(rel || '').replace(/\\/g, '/').replace(/^\.\//, '')
-    if (!isAllowedFixPath(norm) || norm === 'docs/.vitepress/config.mts' || norm.startsWith('docs/.vitepress/config.')) {
-      disallowed.push(`Disallowed path outside strict docs/** content sandbox: ${rel}`)
+    // Disallow docs/.vitepress/** so autonomous edits can never execute custom JS/Vue code during VitePress builds.
+    if (!isAllowedFixPath(norm) || norm.startsWith('docs/.vitepress/')) {
+      disallowed.push(`Disallowed path outside strict docs/** content/kit sandbox: ${rel}`)
     }
   }
   return disallowed
@@ -520,8 +521,9 @@ export async function reviewAndPromoteOpenPrs() {
 
           const verifyRes = runTrustedVerifySuite(wtDir, { allowFail: true })
           if (verifyRes.status !== 0) {
+            const isSanFailure = String(verifyRes.failedStep || '').includes('sanitized')
             const errOut = `${verifyRes.stdout || ''}\n${verifyRes.stderr || ''}`.trim()
-            if (round === 0 && !String(verifyRes.failedStep || '').includes('sanitized')) {
+            if (round === 0 && !isSanFailure) {
               const reasonFile = path.join(os.tmpdir(), `improve-fix-reason-${pr.number}-${Date.now()}.txt`)
               const resultFile = path.join(os.tmpdir(), `improve-fix-result-${pr.number}-${Date.now()}.json`)
               fs.writeFileSync(reasonFile, errOut, 'utf8')
@@ -561,11 +563,17 @@ export async function reviewAndPromoteOpenPrs() {
                 fs.rmSync(resultFile, { force: true })
               }
             }
-            const msg = `❌ **Autonomous ARB Reviewer — REJECTED (Verify Failed: ${verifyRes.failedStep})**\n\n\`\`\`text\n${errOut.slice(-1200)}\n\`\`\``
+            // Never echo raw sanitization diagnostics into public PR comments or persistent ledgers.
+            const msg = isSanFailure
+              ? '❌ **Autonomous ARB Reviewer — REJECTED (Sanitization Gate Failed)**\n\nRaw diagnostic details are intentionally withheld from public PR comments to avoid echoing matched identifiers. Run `npm run check:sanitized` locally to inspect and remediate.'
+              : `❌ **Autonomous ARB Reviewer — REJECTED (Verify Failed: ${verifyRes.failedStep})**\n\n\`\`\`text\n${errOut.slice(-1200)}\n\`\`\``
+            const ledgerReason = isSanFailure
+              ? 'Trusted sanitization gate failed (details redacted).'
+              : errOut.slice(-240)
             runCmd('gh', ['pr', 'comment', String(pr.number), '-R', REPO_SLUG, '--body', msg], { allowFail: true })
             runCmd('gh', ['pr', 'close', String(pr.number), '-R', REPO_SLUG, '--delete-branch'], { allowFail: true })
-            recordLedgerUpdate({ rejectedLesson: { prNumber: pr.number, title: pr.title, reason: errOut.slice(-240) } })
-            log(`PR #${pr.number} failed deterministic verify; closed.`)
+            recordLedgerUpdate({ rejectedLesson: { prNumber: pr.number, title: pr.title, reason: ledgerReason } })
+            log(`PR #${pr.number} failed deterministic verify (${verifyRes.failedStep}); closed.`)
             return
           }
 
@@ -763,8 +771,8 @@ export async function runImprovementCycle() {
             ]
           : []),
         `=== STRICT EXECUTION INSTRUCTIONS ===`,
-        `1. STRICT SANDBOX: Edit or create files ONLY under \`docs/\` (excluding \`docs/public/video/\`) plus \`.auto-improve-proposal.json\`. Never modify \`.github/\`, \`.githooks/\`, \`scripts/\`, \`package.json\`, \`action.yml\`, \`LICENSE*\`, or \`README.md\`.`,
-        `2. Select ONE surgical, high-ROI, verifiable improvement (for example: harden docs/public/kits/pcr_lint.py with --self-test and self-scan safety, add a concrete ADR/KQL improvement, improve PtuCalculator.vue / IntakeScorecard.vue accessibility or edge-case validation, or sharpen a Playbook 01 / Regulated Profile section with accurate Learn-grounded detail).`,
+        `1. STRICT SANDBOX: Edit or create Markdown or MIT kit files ONLY under \`docs/\` (excluding \`docs/.vitepress/**\` and \`docs/public/video/\`) plus \`.auto-improve-proposal.json\`. Never modify \`.github/\`, \`.githooks/\`, \`scripts/\`, \`docs/.vitepress/\`, \`package.json\`, \`action.yml\`, \`LICENSE*\`, or \`README.md\`.`,
+        `2. Select ONE surgical, high-ROI, verifiable improvement (for example: harden docs/public/kits/pcr_lint.py with --self-test and self-scan safety, add a concrete ADR/KQL improvement, or sharpen a Playbook 01 / Regulated Profile / Operating Model section with accurate Learn-grounded detail).`,
         `3. Preserve all [M]/[Arch]/[Agree]/[Validate] evidence badges, 100% sanitization, and valid VitePress cleanUrls links.`,
         `4. Write \`.auto-improve-proposal.json\` with pr_title, commit_message, track, what_changed, why_high_roi, sources_cited, self_reflection, and next_backlog (2-3 concrete next-cycle candidates).`,
       ].join('\n')
@@ -797,7 +805,7 @@ export async function runImprovementCycle() {
           '--deny-tool',
           'write(LICENSE*)',
           '--deny-tool',
-          'write(docs/.vitepress/config*)',
+          'write(docs/.vitepress/*)',
           '--deny-tool',
           'write(README.md)',
           '--disable-builtin-mcps',
@@ -836,15 +844,43 @@ export async function runImprovementCycle() {
         } catch {}
       }
 
-      // Independent outer verification (trusted sanitizer + VitePress build + HTML link check)
-      const outerVerify = runTrustedVerifySuite(wtDir, { allowFail: true })
-      if (outerVerify.status !== 0) {
-        log(`Outer deterministic verify failed on ${branchName} (${outerVerify.failedStep}): ${(outerVerify.stderr || outerVerify.stdout || '').slice(-400)}`)
+      // Unlink junction before inspecting changed files so node_modules is never scanned or staged
+      unlinkWorktreeNodeModules(path.join(wtDir, 'node_modules'))
+
+      // Enforce strict docs/** content/kit sandbox BEFORE running VitePress build (zero untrusted code execution)
+      const statusLines = runCmd('git', ['status', '--porcelain'], { cwd: wtDir })
+        .stdout.split(/\r?\n/)
+        .map(s => s.trimEnd())
+        .filter(Boolean)
+      const candidatePaths = statusLines
+        .map(line => line.slice(3).trim().replace(/^"|"$/g, ''))
+        .filter(p => p && p !== '.auto-improve-proposal.json')
+
+      if (candidatePaths.length === 0) {
+        log(`No content/kit changes produced on ${branchName}; skipping PR.`)
         return
       }
 
-      // Unlink junction before git add so node_modules is never staged
-      unlinkWorktreeNodeModules(path.join(wtDir, 'node_modules'))
+      const preBuildSandboxErrs = validateImproverChangedFiles(candidatePaths)
+      if (preBuildSandboxErrs.length > 0) {
+        log(`Aborting before build: strict docs/** content/kit sandbox violation (${preBuildSandboxErrs.join(', ')})`)
+        return
+      }
+
+      // Restore node_modules junction solely for VitePress build & link verification (trusted base theme only)
+      const rootModules = path.join(ROOT, 'node_modules')
+      const wtModules = path.join(wtDir, 'node_modules')
+      if (fs.existsSync(rootModules) && !fs.existsSync(wtModules)) {
+        fs.symlinkSync(rootModules, wtModules, process.platform === 'win32' ? 'junction' : 'dir')
+      }
+
+      // Independent outer verification (trusted sanitizer -> scrub denylist -> unprivileged VitePress build + HTML links)
+      const outerVerify = runTrustedVerifySuite(wtDir, { allowFail: true })
+      unlinkWorktreeNodeModules(wtModules)
+      if (outerVerify.status !== 0) {
+        log(`Outer deterministic verify failed on ${branchName} (${outerVerify.failedStep}); discarding cycle changes.`)
+        return
+      }
 
       const statusOut = runCmd('git', ['status', '--porcelain'], { cwd: wtDir }).stdout.trim()
       if (!statusOut) {
@@ -948,8 +984,8 @@ function runSelfTest() {
   if (validateImproverChangedFiles(['docs/playbooks/prompt-caching/start/01-executive-thesis.md', 'docs/public/kits/pcr_lint.py']).length !== 0) {
     throw new Error('Expected valid docs/** paths to pass improver sandbox')
   }
-  if (validateImproverChangedFiles(['scripts/auto-improve-daemon.mjs', 'README.md', 'docs/public/video/intro.mp4', 'docs/.vitepress/config.mts']).length !== 4) {
-    throw new Error('Expected non-docs, vitepress config, and video paths to fail improver sandbox')
+  if (validateImproverChangedFiles(['scripts/auto-improve-daemon.mjs', 'README.md', 'docs/public/video/intro.mp4', 'docs/.vitepress/config.mts', 'docs/.vitepress/theme/components/PtuCalculator.vue']).length !== 5) {
+    throw new Error('Expected non-docs, docs/.vitepress/**, and video paths to fail improver sandbox')
   }
   const unpriv = buildUnprivilegedBuildEnv({ ...process.env, GH_TOKEN: 'secret-tok', COPILOT_GITHUB_TOKEN: 'secret-pat' })
   if (unpriv.GH_TOKEN || unpriv.COPILOT_GITHUB_TOKEN) {
