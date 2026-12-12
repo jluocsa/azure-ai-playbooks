@@ -1,7 +1,9 @@
 import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
 import ExecutiveOverview from './components/ExecutiveOverview.vue'
+import ExecutiveStoryDiagrams from './components/ExecutiveStoryDiagrams.vue'
 import HomeShowcase from './components/HomeShowcase.vue'
+import IndustrializationFactoryDiagram from './components/IndustrializationFactoryDiagram.vue'
 import IntakeScorecard from './components/IntakeScorecard.vue'
 import IntroVideoShowcase from './components/IntroVideoShowcase.vue'
 import PageBrief from './components/PageBrief.vue'
@@ -13,7 +15,9 @@ export default {
   extends: DefaultTheme,
   enhanceApp({ app, router }) {
     app.component('ExecutiveOverview', ExecutiveOverview)
+    app.component('ExecutiveStoryDiagrams', ExecutiveStoryDiagrams)
     app.component('HomeShowcase', HomeShowcase)
+    app.component('IndustrializationFactoryDiagram', IndustrializationFactoryDiagram)
     app.component('IntakeScorecard', IntakeScorecard)
     app.component('IntroVideoShowcase', IntroVideoShowcase)
     app.component('PageBrief', PageBrief)

@@ -19,58 +19,7 @@ This hub provides the **Solution Industrialization mechanism** that converts bes
 
 ## The Five-Stage Industrialization Factory
 
-<div class="arch-diagram">
-  <svg viewBox="0 0 760 186" role="img" aria-labelledby="ind-title ind-desc" font-family="Segoe UI, Inter, -apple-system, sans-serif">
-    <title id="ind-title">Five-Stage Solution Industrialization Factory</title>
-    <desc id="ind-desc">Shows Stage 1 Customer-Zero Validation flowing to Stage 2 Automated Sanitization Gate, Stage 3 Peer Architecture Review, branching via a clean tri-path distribution hub into Path A Patent Hold, Path B Product Group and Learn PR, and Path C Industrialized Playbook and Delivery Kit, with 4B and 4C converging smoothly into Stage 5 Multi-Account Reuse and Outcome Tracking.</desc>
-    <defs>
-      <marker id="arr-ind" viewBox="0 0 10 10" markerWidth="7.5" markerHeight="7.5" refX="7.5" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 L8.8 5 L1 8.5 L2.9 5 Z" fill="#0f766e"/></marker>
-      <marker id="arr-ind-amber" viewBox="0 0 10 10" markerWidth="7.5" markerHeight="7.5" refX="7.5" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 L8.8 5 L1 8.5 L2.9 5 Z" fill="#d97706"/></marker>
-      <marker id="arr-ind-blue" viewBox="0 0 10 10" markerWidth="7.5" markerHeight="7.5" refX="7.5" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 L8.8 5 L1 8.5 L2.9 5 Z" fill="#1d4ed8"/></marker>
-    </defs>
-    <rect x="8" y="42" width="116" height="80" rx="6" fill="#eaf4f5" stroke="#0f766e" stroke-width="1.4"/>
-    <text x="16" y="60" font-size="9.3" font-weight="700" fill="#115e59">1. Customer-Zero</text>
-    <text x="16" y="75" font-size="8.2" fill="#334e68">Real production</text>
-    <text x="16" y="88" font-size="8.2" fill="#334e68">workload &amp; metrics</text>
-    <text x="16" y="108" font-size="7.8" font-weight="700" fill="#0f766e">[Proven Baseline]</text>
-    <path d="M124 82 H146" stroke="#0f766e" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arr-ind)"/>
-    <rect x="150" y="42" width="116" height="80" rx="6" fill="#edf3fb" stroke="#5b87b2" stroke-width="1.4"/>
-    <text x="158" y="60" font-size="9.3" font-weight="700" fill="#183e62">2. Sanitization</text>
-    <text x="158" y="75" font-size="8.2" fill="#334e68">Strip customer IDs,</text>
-    <text x="158" y="88" font-size="8.2" fill="#334e68">emails &amp; GUIDs</text>
-    <text x="158" y="108" font-size="7.8" font-weight="700" fill="#1d4ed8">[Automated CI Gate]</text>
-    <path d="M266 82 H288" stroke="#0f766e" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arr-ind)"/>
-    <rect x="292" y="42" width="118" height="80" rx="6" fill="#edf3fb" stroke="#5b87b2" stroke-width="1.4"/>
-    <text x="300" y="60" font-size="9.3" font-weight="700" fill="#183e62">3. Arch Review</text>
-    <text x="300" y="75" font-size="8.2" fill="#334e68">Verify [M] Learn</text>
-    <text x="300" y="88" font-size="8.2" fill="#334e68">&amp; [Arch] boundaries</text>
-    <text x="300" y="108" font-size="7.8" font-weight="700" fill="#1d4ed8">[Peer ARB Check]</text>
-    <path d="M410 82 H432" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-    <path d="M432 82 V36 Q432 28 440 28 H458" stroke="#d97706" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr-ind-amber)"/>
-    <path d="M432 82 H458" stroke="#1d4ed8" stroke-width="1.7" stroke-linecap="round" fill="none" marker-end="url(#arr-ind-blue)"/>
-    <path d="M432 82 V129 Q432 137 440 137 H458" stroke="#0f766e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr-ind)"/>
-    <circle cx="432" cy="82" r="2.8" fill="#0f766e"/>
-    <rect x="462" y="6" width="140" height="44" rx="5" fill="#fff7eb" stroke="#d97706" stroke-width="1.35"/>
-    <text x="470" y="23" font-size="8.9" font-weight="700" fill="#92400e">4A. Patent / IDF Hold</text>
-    <text x="470" y="37" font-size="8.0" fill="#92400e">Confidential IP review</text>
-    <rect x="462" y="60" width="140" height="44" rx="5" fill="#edf3fb" stroke="#5b87b2" stroke-width="1.35"/>
-    <text x="470" y="77" font-size="8.9" font-weight="700" fill="#183e62">4B. PG &amp; Learn PR</text>
-    <text x="470" y="91" font-size="8.0" fill="#334e68">Upstream doc/product</text>
-    <rect x="462" y="114" width="140" height="46" rx="5" fill="#eaf7f5" stroke="#0f766e" stroke-width="1.5"/>
-    <text x="470" y="131" font-size="8.9" font-weight="700" fill="#115e59">4C. Field Playbook</text>
-    <text x="470" y="145" font-size="8.0" fill="#334e68">Web + White Paper + Kits</text>
-    <path d="M602 82 H622" stroke="#1d4ed8" stroke-width="1.7" stroke-linecap="round" fill="none"/>
-    <path d="M602 137 H614 Q622 137 622 129 V82" stroke="#0f766e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <path d="M622 82 H640" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round" fill="none" marker-end="url(#arr-ind)"/>
-    <circle cx="622" cy="82" r="2.8" fill="#0f766e"/>
-    <rect x="644" y="42" width="108" height="80" rx="6" fill="#eaf4f5" stroke="#0f766e" stroke-width="1.45"/>
-    <text x="652" y="60" font-size="9.3" font-weight="700" fill="#115e59">5. 1:N Reuse</text>
-    <text x="652" y="75" font-size="8.2" fill="#334e68">ADS, 3-wk scopes</text>
-    <text x="652" y="88" font-size="8.2" fill="#334e68">&amp; outcome metrics</text>
-    <text x="652" y="108" font-size="7.8" font-weight="700" fill="#0f766e">[Field Impact]</text>
-    <text x="10" y="177" font-size="8.5" fill="#526c80">Governed five-stage factory converting 1:1 Customer-Zero engagements into sanitized, peer-reviewed 1:N assets.</text>
-  </svg>
-</div>
+<IndustrializationFactoryDiagram />
 
 ## Five Strategic Value Pillars
 

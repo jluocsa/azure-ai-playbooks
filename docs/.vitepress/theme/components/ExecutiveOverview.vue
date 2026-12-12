@@ -334,90 +334,7 @@ const playbookOneBox = [
           </p>
         </div>
 
-        <div class="arch-diagram eo-diagram">
-          <svg
-            viewBox="0 0 760 186"
-            role="img"
-            aria-labelledby="eo-d2-title eo-d2-desc"
-            font-family="Segoe UI, Inter, -apple-system, sans-serif"
-          >
-            <title id="eo-d2-title">The Five-Stage Solution Industrialization Factory</title>
-            <desc id="eo-d2-desc">Stage 1 Customer-Zero flows to Stage 2 Sanitization, Stage 3 Architecture Review, then branches via a clean tri-path distribution hub to 4A Patent or IP Hold, 4B Product and Learn PR, and 4C Field Playbook, with 4B and 4C converging smoothly into Stage 5 1:N Reuse.</desc>
-            <defs>
-              <marker id="eo-arr-ind" viewBox="0 0 10 10" markerWidth="7.5" markerHeight="7.5" refX="7.5" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-                <path d="M1 1.5 L8.8 5 L1 8.5 L2.9 5 Z" fill="#0f766e" />
-              </marker>
-              <marker id="eo-arr-ind-amber" viewBox="0 0 10 10" markerWidth="7.5" markerHeight="7.5" refX="7.5" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-                <path d="M1 1.5 L8.8 5 L1 8.5 L2.9 5 Z" fill="#d97706" />
-              </marker>
-              <marker id="eo-arr-ind-blue" viewBox="0 0 10 10" markerWidth="7.5" markerHeight="7.5" refX="7.5" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-                <path d="M1 1.5 L8.8 5 L1 8.5 L2.9 5 Z" fill="#1d4ed8" />
-              </marker>
-            </defs>
-
-            <!-- Stage 1 -->
-            <rect x="8" y="42" width="116" height="80" rx="6" fill="#eaf4f5" stroke="#0f766e" stroke-width="1.4" />
-            <text x="16" y="60" font-size="9.3" font-weight="700" fill="#115e59">1. Customer-Zero</text>
-            <text x="16" y="75" font-size="8.2" fill="#334e68">Real production</text>
-            <text x="16" y="88" font-size="8.2" fill="#334e68">workload &amp; metrics</text>
-            <text x="16" y="108" font-size="7.8" font-weight="700" fill="#0f766e">[Proven Baseline]</text>
-
-            <path d="M124 82 H146" stroke="#0f766e" stroke-width="1.75" stroke-linecap="round" marker-end="url(#eo-arr-ind)" />
-
-            <!-- Stage 2 -->
-            <rect x="150" y="42" width="116" height="80" rx="6" fill="#edf3fb" stroke="#5b87b2" stroke-width="1.4" />
-            <text x="158" y="60" font-size="9.3" font-weight="700" fill="#183e62">2. Sanitization</text>
-            <text x="158" y="75" font-size="8.2" fill="#334e68">Strip customer IDs,</text>
-            <text x="158" y="88" font-size="8.2" fill="#334e68">emails &amp; GUIDs</text>
-            <text x="158" y="108" font-size="7.8" font-weight="700" fill="#1d4ed8">[Automated CI Gate]</text>
-
-            <path d="M266 82 H288" stroke="#0f766e" stroke-width="1.75" stroke-linecap="round" marker-end="url(#eo-arr-ind)" />
-
-            <!-- Stage 3 -->
-            <rect x="292" y="42" width="118" height="80" rx="6" fill="#edf3fb" stroke="#5b87b2" stroke-width="1.4" />
-            <text x="300" y="60" font-size="9.3" font-weight="700" fill="#183e62">3. Arch Review</text>
-            <text x="300" y="75" font-size="8.2" fill="#334e68">Verify MS Learn facts</text>
-            <text x="300" y="88" font-size="8.2" fill="#334e68">&amp; design boundaries</text>
-            <text x="300" y="108" font-size="7.8" font-weight="700" fill="#1d4ed8">[Peer Review Check]</text>
-
-            <!-- Stage 3 -> Stage 4 Tri-Path Distribution Bus -->
-            <path d="M410 82 H432" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round" fill="none" />
-            <path d="M432 82 V36 Q432 28 440 28 H458" stroke="#d97706" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#eo-arr-ind-amber)" />
-            <path d="M432 82 H458" stroke="#1d4ed8" stroke-width="1.7" stroke-linecap="round" fill="none" marker-end="url(#eo-arr-ind-blue)" />
-            <path d="M432 82 V129 Q432 137 440 137 H458" stroke="#0f766e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#eo-arr-ind)" />
-            <circle cx="432" cy="82" r="2.8" fill="#0f766e" />
-
-            <!-- Stage 4A / 4B / 4C -->
-            <rect x="462" y="6" width="140" height="44" rx="5" fill="#fff7eb" stroke="#d97706" stroke-width="1.35" />
-            <text x="470" y="23" font-size="8.9" font-weight="700" fill="#92400e">4A. Patent / IP Hold</text>
-            <text x="470" y="37" font-size="8.0" fill="#92400e">Confidential IP review</text>
-
-            <rect x="462" y="60" width="140" height="44" rx="5" fill="#edf3fb" stroke="#5b87b2" stroke-width="1.35" />
-            <text x="470" y="77" font-size="8.9" font-weight="700" fill="#183e62">4B. Product &amp; Learn PR</text>
-            <text x="470" y="91" font-size="8.0" fill="#334e68">Upstream doc &amp; product</text>
-
-            <rect x="462" y="114" width="140" height="46" rx="5" fill="#eaf7f5" stroke="#0f766e" stroke-width="1.5" />
-            <text x="470" y="131" font-size="8.9" font-weight="700" fill="#115e59">4C. Field Playbook</text>
-            <text x="470" y="145" font-size="8.0" fill="#334e68">Web + White Paper + Kits</text>
-
-            <!-- Stage 4B & 4C -> Stage 5 Clean Merge Bus -->
-            <path d="M602 82 H622" stroke="#1d4ed8" stroke-width="1.7" stroke-linecap="round" fill="none" />
-            <path d="M602 137 H614 Q622 137 622 129 V82" stroke="#0f766e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-            <path d="M622 82 H640" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round" fill="none" marker-end="url(#eo-arr-ind)" />
-            <circle cx="622" cy="82" r="2.8" fill="#0f766e" />
-
-            <!-- Stage 5 -->
-            <rect x="644" y="42" width="108" height="80" rx="6" fill="#eaf4f5" stroke="#0f766e" stroke-width="1.45" />
-            <text x="652" y="60" font-size="9.3" font-weight="700" fill="#115e59">5. 1:N Reuse</text>
-            <text x="652" y="75" font-size="8.2" fill="#334e68">Design sessions,</text>
-            <text x="652" y="88" font-size="8.2" fill="#334e68">3-wk scopes &amp; KPIs</text>
-            <text x="652" y="108" font-size="7.8" font-weight="700" fill="#0f766e">[Field Impact]</text>
-
-            <text x="10" y="177" font-size="8.5" fill="#526c80">
-              Governed five-stage factory converting 1:1 Customer-Zero engagements into sanitized, peer-reviewed 1:N assets.
-            </text>
-          </svg>
-        </div>
+        <IndustrializationFactoryDiagram />
 
         <div class="eo-stage-strip">
           <div v-for="s in factoryStages" :key="s.num" class="eo-stage-item">
@@ -444,61 +361,7 @@ const playbookOneBox = [
           </p>
         </div>
 
-        <div class="arch-diagram eo-diagram">
-          <svg
-            viewBox="0 0 760 184"
-            role="img"
-            aria-labelledby="eo-eco-title eo-eco-desc"
-            font-family="Segoe UI, Inter, -apple-system, sans-serif"
-          >
-            <title id="eo-eco-title">Three Complementary Layers: Microsoft Learn, Azure Architecture Center, and Field Industrialization Playbooks</title>
-            <desc id="eo-eco-desc">Shows Microsoft Learn as the single-service API and pricing source of truth, Azure Architecture Center as the evergreen reference architecture catalog, and this Hub as the Customer-Zero cross-service delivery layer shipping calculators, regulated profiles, CI linters, KQL gates, and 3-week scopes while feeding matured patterns upstream via Stage 4B.</desc>
-            <defs>
-              <marker id="eo-arr-eco" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                <path d="M0 0 L8 4 L0 8Z" fill="#0f766e" />
-              </marker>
-              <marker id="eo-arr-up" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                <path d="M0 0 L8 4 L0 8Z" fill="#1d4ed8" />
-              </marker>
-            </defs>
-
-            <rect x="10" y="14" width="224" height="114" rx="6" fill="#edf3fb" stroke="#5b87b2" stroke-width="1.4" />
-            <text x="20" y="33" font-size="9.4" font-weight="700" fill="#183e62">1. Microsoft Learn</text>
-            <text x="20" y="48" font-size="8.2" fill="#334e68">&bull; Single-service API &amp; SDK specs</text>
-            <text x="20" y="61" font-size="8.2" fill="#334e68">&bull; Parameter limits &amp; pricing tables</text>
-            <text x="20" y="74" font-size="8.2" fill="#334e68">&bull; e.g., Prompt Caching how-to</text>
-            <text x="20" y="92" font-size="7.9" fill="#526c80">Never forked; cited as [M] truth</text>
-            <text x="20" y="114" font-size="7.9" font-weight="700" fill="#1d4ed8">[System of Record]</text>
-
-            <path d="M234 71 H260" stroke="#0f766e" stroke-width="1.8" marker-end="url(#eo-arr-eco)" />
-
-            <rect x="264" y="14" width="226" height="114" rx="6" fill="#edf3fb" stroke="#5b87b2" stroke-width="1.4" />
-            <text x="274" y="33" font-size="9.4" font-weight="700" fill="#183e62">2. Azure Architecture Center</text>
-            <text x="274" y="48" font-size="8.2" fill="#334e68">&bull; Evergreen reference architectures</text>
-            <text x="274" y="61" font-size="8.2" fill="#334e68">&bull; WAF / CAF design principles</text>
-            <text x="274" y="74" font-size="8.2" fill="#334e68">&bull; Service-choice decision guides</text>
-            <text x="274" y="92" font-size="7.9" fill="#526c80">Broad &amp; conceptual; slow release cycle</text>
-            <text x="274" y="114" font-size="7.9" font-weight="700" fill="#1d4ed8">[Upstream Target · Stage 4B]</text>
-
-            <path d="M490 71 H516" stroke="#0f766e" stroke-width="1.8" marker-end="url(#eo-arr-eco)" />
-
-            <rect x="520" y="14" width="230" height="114" rx="6" fill="#eaf7f5" stroke="#0f766e" stroke-width="1.6" />
-            <text x="530" y="33" font-size="9.4" font-weight="700" fill="#115e59">3. This Hub (Field Playbooks)</text>
-            <text x="530" y="48" font-size="8.2" fill="#334e68">&bull; Cross-service cutover middleware</text>
-            <text x="530" y="61" font-size="8.2" fill="#334e68">&bull; Live PTU/TCO &amp; filing-cliff math</text>
-            <text x="530" y="74" font-size="8.2" fill="#334e68">&bull; Regulated ethical-wall postures</text>
-            <text x="530" y="87" font-size="8.2" fill="#334e68">&bull; MIT CI linter, KQL &amp; 3-wk scope</text>
-            <text x="530" y="114" font-size="7.9" font-weight="700" fill="#0f766e">[Last-Mile Execution &amp; Incubator]</text>
-
-            <path d="M635 128 V149 H377 V132" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="4 3" fill="none" marker-end="url(#eo-arr-up)" />
-            <text x="506" y="162" text-anchor="middle" font-size="8.0" font-weight="700" fill="#1d4ed8">
-              Stage 4B Feedback Loop: Matured patterns graduate upstream to AAC &amp; Learn PRs (playbook links back, never forks)
-            </text>
-            <text x="10" y="177" font-size="8.3" fill="#526c80">
-              Use Learn for API syntax, AAC for evergreen architecture foundations, and this hub for repeatable Customer-Zero delivery &amp; CI gates.
-            </text>
-          </svg>
-        </div>
+        <ExecutiveStoryDiagrams variant="ecosystem" />
 
         <div class="eo-eco-grid">
           <div v-for="layer in ecosystemLayers" :key="layer.title" :class="['eo-eco-card', `tone-${layer.tone}`]">
@@ -577,83 +440,7 @@ const playbookOneBox = [
           </p>
         </div>
 
-        <div class="arch-diagram eo-diagram">
-          <svg
-            viewBox="0 0 760 198"
-            role="img"
-            aria-labelledby="eo-d1-title eo-d1-desc"
-            font-family="Segoe UI, Inter, -apple-system, sans-serif"
-          >
-            <title id="eo-d1-title">Comparison of Ad-Hoc 1:1 Delivery versus 1:N Solution Industrialization</title>
-            <desc id="eo-d1-desc">Top row shows ad-hoc 1:1 delivery trapping work in customer silos and forcing repeated effort. Bottom row shows 1:N industrialization proving once on Customer-Zero, sanitizing and reviewing, and scaling repeatable 3-week kits across accounts.</desc>
-            <defs>
-              <marker id="eo-arr-warn" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                <path d="M0 0 L8 4 L0 8Z" fill="#b45309" />
-              </marker>
-              <marker id="eo-arr-ok" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                <path d="M0 0 L8 4 L0 8Z" fill="#0f766e" />
-              </marker>
-            </defs>
-
-            <text x="10" y="20" font-size="9.2" font-weight="700" fill="#92400e">WITHOUT INDUSTRIALIZATION (1:1 SILOS)</text>
-
-            <rect x="10" y="28" width="166" height="58" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.3" />
-            <text x="20" y="45" font-size="9.4" font-weight="700" fill="#92400e">1. Bespoke Fire-Drill</text>
-            <text x="20" y="59" font-size="8.3" fill="#475569">Hard cutover bottleneck solved</text>
-            <text x="20" y="71" font-size="8.3" fill="#475569">once for a flagship account</text>
-
-            <path d="M176 57 H198" stroke="#b45309" stroke-width="1.7" marker-end="url(#eo-arr-warn)" />
-
-            <rect x="202" y="28" width="166" height="58" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.3" />
-            <text x="212" y="45" font-size="9.4" font-weight="700" fill="#92400e">2. Trapped in Silos</text>
-            <text x="212" y="59" font-size="8.3" fill="#475569">IP locked in customer-specific</text>
-            <text x="212" y="71" font-size="8.3" fill="#475569">decks &amp; private repos</text>
-
-            <path d="M368 57 H390" stroke="#b45309" stroke-width="1.7" marker-end="url(#eo-arr-warn)" />
-
-            <rect x="394" y="28" width="166" height="58" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.3" />
-            <text x="404" y="45" font-size="9.4" font-weight="700" fill="#92400e">3. Re-Solved Again</text>
-            <text x="404" y="59" font-size="8.3" fill="#475569">Next account hits the exact</text>
-            <text x="404" y="71" font-size="8.3" fill="#475569">same bottleneck weeks later</text>
-
-            <path d="M560 57 H582" stroke="#b45309" stroke-width="1.7" marker-end="url(#eo-arr-warn)" />
-
-            <rect x="586" y="28" width="164" height="58" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3" />
-            <text x="596" y="45" font-size="9.4" font-weight="700" fill="#991b1b">Result: Bottlenecked</text>
-            <text x="596" y="59" font-size="8.3" fill="#475569">High delivery cost &amp; delayed</text>
-            <text x="596" y="72" font-size="8.0" font-weight="700" fill="#b91c1c">[Does Not Scale]</text>
-
-            <line x1="10" y1="98" x2="750" y2="98" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1" />
-
-            <text x="10" y="115" font-size="9.2" font-weight="700" fill="#0f766e">WITH THIS HUB (1:N SOLUTION INDUSTRIALIZATION)</text>
-
-            <rect x="10" y="123" width="166" height="58" rx="6" fill="#eaf4f5" stroke="#0f766e" stroke-width="1.4" />
-            <text x="20" y="140" font-size="9.4" font-weight="700" fill="#115e59">1. Proven Once</text>
-            <text x="20" y="154" font-size="8.3" fill="#334e68">Validated &amp; measured in live</text>
-            <text x="20" y="166" font-size="8.3" fill="#334e68">Customer-Zero production</text>
-
-            <path d="M176 152 H198" stroke="#0f766e" stroke-width="1.7" marker-end="url(#eo-arr-ok)" />
-
-            <rect x="202" y="123" width="166" height="58" rx="6" fill="#edf3fb" stroke="#5b87b2" stroke-width="1.4" />
-            <text x="212" y="140" font-size="9.4" font-weight="700" fill="#183e62">2. Cleaned &amp; Vetted</text>
-            <text x="212" y="154" font-size="8.3" fill="#334e68">Automated data strip + peer</text>
-            <text x="212" y="166" font-size="8.3" fill="#334e68">check against MS Learn</text>
-
-            <path d="M368 152 H390" stroke="#0f766e" stroke-width="1.7" marker-end="url(#eo-arr-ok)" />
-
-            <rect x="394" y="123" width="166" height="58" rx="6" fill="#edf3fb" stroke="#5b87b2" stroke-width="1.4" />
-            <text x="404" y="140" font-size="9.4" font-weight="700" fill="#183e62">3. Turnkey Package</text>
-            <text x="404" y="154" font-size="8.3" fill="#334e68">Playbook + White Paper +</text>
-            <text x="404" y="166" font-size="8.3" fill="#334e68">3-Week Scope + Code Kits</text>
-
-            <path d="M560 152 H582" stroke="#0f766e" stroke-width="1.7" marker-end="url(#eo-arr-ok)" />
-
-            <rect x="586" y="123" width="164" height="58" rx="6" fill="#eaf4f5" stroke="#0f766e" stroke-width="1.5" />
-            <text x="596" y="140" font-size="9.4" font-weight="700" fill="#115e59">Result: 1:N Leverage</text>
-            <text x="596" y="154" font-size="8.3" fill="#334e68">Any field team delivers fast</text>
-            <text x="596" y="167" font-size="8.0" font-weight="700" fill="#0f766e">[Repeatable Impact]</text>
-          </svg>
-        </div>
+        <ExecutiveStoryDiagrams variant="silos-vs-scale" />
       </div>
     </section>
 
@@ -671,74 +458,7 @@ const playbookOneBox = [
           </p>
         </div>
 
-        <div class="arch-diagram eo-diagram">
-          <svg
-            viewBox="0 0 760 156"
-            role="img"
-            aria-labelledby="eo-d3-title eo-d3-desc"
-            font-family="Segoe UI, Inter, -apple-system, sans-serif"
-          >
-            <title id="eo-d3-title">Playbook 01 Architecture Summary Flow</title>
-            <desc id="eo-d3-desc">Shows 1 Upgrade Trigger to GPT-5.6 and GPT-6, 2 Hidden Cost Trap where changing early text causes a 2.56x capacity spike, 3 Prompt and Gateway Fix placing stable instructions first with overflow routing, 4 Automated Guardrails scanning code and live telemetry, and 5 Verified Result saving 2.56x capacity and 71 percent seasonal cost.</desc>
-            <defs>
-              <marker id="eo-arr-p1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                <path d="M0 0 L8 4 L0 8Z" fill="#0f766e" />
-              </marker>
-            </defs>
-
-            <!-- Box 1 -->
-            <rect x="8" y="20" width="132" height="96" rx="6" fill="#edf3fb" stroke="#5b87b2" stroke-width="1.4" />
-            <text x="16" y="39" font-size="9.2" font-weight="700" fill="#183e62">1. Upgrade Trigger</text>
-            <text x="16" y="55" font-size="8.2" fill="#334e68">Apps migrate from</text>
-            <text x="16" y="68" font-size="8.2" fill="#334e68">GPT-4 / o3-mini to</text>
-            <text x="16" y="81" font-size="8.2" fill="#334e68">GPT-5.6, 6 &amp; 6.1</text>
-            <text x="16" y="102" font-size="7.8" font-weight="700" fill="#1d4ed8">[Model Retirement]</text>
-
-            <path d="M140 68 H158" stroke="#0f766e" stroke-width="1.7" marker-end="url(#eo-arr-p1)" />
-
-            <!-- Box 2 -->
-            <rect x="162" y="20" width="134" height="96" rx="6" fill="#fff7eb" stroke="#d97706" stroke-width="1.4" />
-            <text x="170" y="39" font-size="9.2" font-weight="700" fill="#92400e">2. Hidden Trap</text>
-            <text x="170" y="55" font-size="8.2" fill="#334e68">Timestamps or user IDs</text>
-            <text x="170" y="68" font-size="8.2" fill="#334e68">at top of prompt zero</text>
-            <text x="170" y="81" font-size="8.2" fill="#334e68">out Azure memory reuse</text>
-            <text x="170" y="102" font-size="7.8" font-weight="700" fill="#b45309">[2.56× Capacity Spike]</text>
-
-            <path d="M296 68 H314" stroke="#0f766e" stroke-width="1.7" marker-end="url(#eo-arr-p1)" />
-
-            <!-- Box 3 -->
-            <rect x="318" y="20" width="136" height="96" rx="6" fill="#edf3fb" stroke="#5b87b2" stroke-width="1.4" />
-            <text x="326" y="39" font-size="9.2" font-weight="700" fill="#183e62">3. Architecture Fix</text>
-            <text x="326" y="55" font-size="8.2" fill="#334e68">Put stable rules &amp; tools</text>
-            <text x="326" y="68" font-size="8.2" fill="#334e68">first; route burst traffic</text>
-            <text x="326" y="81" font-size="8.2" fill="#334e68">safely to pay-as-you-go</text>
-            <text x="326" y="102" font-size="7.8" font-weight="700" fill="#1d4ed8">[80%+ Cache Reuse]</text>
-
-            <path d="M454 68 H472" stroke="#0f766e" stroke-width="1.7" marker-end="url(#eo-arr-p1)" />
-
-            <!-- Box 4 -->
-            <rect x="476" y="20" width="132" height="96" rx="6" fill="#edf3fb" stroke="#5b87b2" stroke-width="1.4" />
-            <text x="484" y="39" font-size="9.2" font-weight="700" fill="#183e62">4. CI &amp; Live Gates</text>
-            <text x="484" y="55" font-size="8.2" fill="#334e68">Automated code check</text>
-            <text x="484" y="68" font-size="8.2" fill="#334e68">+ live dashboard query</text>
-            <text x="484" y="81" font-size="8.2" fill="#334e68">block bad changes</text>
-            <text x="484" y="102" font-size="7.8" font-weight="700" fill="#1d4ed8">[15-Point Check]</text>
-
-            <path d="M608 68 H626" stroke="#0f766e" stroke-width="1.7" marker-end="url(#eo-arr-p1)" />
-
-            <!-- Box 5 -->
-            <rect x="630" y="20" width="122" height="96" rx="6" fill="#eaf4f5" stroke="#0f766e" stroke-width="1.5" />
-            <text x="638" y="39" font-size="9.2" font-weight="700" fill="#115e59">5. Proven Result</text>
-            <text x="638" y="55" font-size="8.2" fill="#334e68">2.56× spike avoided</text>
-            <text x="638" y="68" font-size="8.2" fill="#334e68">&amp; 71% peak-season</text>
-            <text x="638" y="81" font-size="8.2" fill="#334e68">cost saved</text>
-            <text x="638" y="102" font-size="7.8" font-weight="700" fill="#0f766e">[Cutover Ready]</text>
-
-            <text x="10" y="142" font-size="8.5" fill="#526c80">
-              Playbook 01 packages the complete architecture fix, interactive capacity calculator, regulated-industry profile, and automation scripts.
-            </text>
-          </svg>
-        </div>
+        <ExecutiveStoryDiagrams variant="playbook-flow" />
 
         <div class="eo-box-grid">
           <a
@@ -768,72 +488,7 @@ const playbookOneBox = [
           </p>
         </div>
 
-        <div class="arch-diagram eo-diagram">
-          <svg
-            viewBox="0 0 760 186"
-            role="img"
-            aria-labelledby="eo-d4-title eo-d4-desc"
-            font-family="Segoe UI, Inter, -apple-system, sans-serif"
-          >
-            <title id="eo-d4-title">Connected Three-Playbook Enterprise AI Architecture Series</title>
-            <desc id="eo-d4-desc">Playbook 01 Model Efficiency and Capacity (Live), Playbook 02 API Gateway and Overflow Routing (Chartered), and Playbook 03 Multi-Region Continuity and Failover (Chartered) combine into one Production-Ready Enterprise AI Foundation.</desc>
-            <defs>
-              <marker id="eo-arr-ser" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                <path d="M0 0 L8 4 L0 8Z" fill="#0f766e" />
-              </marker>
-            </defs>
-
-            <!-- Playbook 01 -->
-            <rect x="10" y="12" width="462" height="44" rx="6" fill="#eaf7f5" stroke="#0f766e" stroke-width="1.5" />
-            <text x="20" y="30" font-size="9.4" font-weight="700" fill="#115e59">
-              Playbook 01 · Model Speed, Prompt Reuse &amp; Capacity Sizing
-            </text>
-            <text x="20" y="45" font-size="8.2" fill="#334e68">
-              Keep latency low and reserved capacity predictable during GPT-5.6 / 6 / 6.1 upgrades
-            </text>
-            <rect x="386" y="18" width="76" height="18" rx="9" fill="#0f766e" />
-            <text x="424" y="30" text-anchor="middle" font-size="7.6" font-weight="700" fill="#ffffff">LIVE v1.0</text>
-
-            <!-- Playbook 02 -->
-            <rect x="10" y="66" width="462" height="44" rx="6" fill="#edf3fb" stroke="#5b87b2" stroke-width="1.4" />
-            <text x="20" y="84" font-size="9.4" font-weight="700" fill="#183e62">
-              Playbook 02 · API Gateway Traffic Control &amp; Overflow Routing
-            </text>
-            <text x="20" y="99" font-size="8.2" fill="#334e68">
-              Route bursts across Azure AI pools &amp; spill over cleanly when reserved quota fills
-            </text>
-            <rect x="374" y="72" width="88" height="18" rx="9" fill="#dbeafe" />
-            <text x="418" y="84" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1e40af">CHARTERED</text>
-
-            <!-- Playbook 03 -->
-            <rect x="10" y="120" width="462" height="44" rx="6" fill="#fff7eb" stroke="#d97706" stroke-width="1.4" />
-            <text x="20" y="138" font-size="9.4" font-weight="700" fill="#92400e">
-              Playbook 03 · Multi-Region Continuity, Residency &amp; Failover Drills
-            </text>
-            <text x="20" y="153" font-size="8.2" fill="#334e68">
-              Keep regulated AI apps running across regions within agreed recovery targets
-            </text>
-            <rect x="374" y="126" width="88" height="18" rx="9" fill="#fef3c7" />
-            <text x="418" y="138" text-anchor="middle" font-size="7.5" font-weight="700" fill="#92400e">CHARTERED</text>
-
-            <!-- Converging arrows -->
-            <path d="M472 34 H504 V72 H524" stroke="#0f766e" stroke-width="1.6" fill="none" marker-end="url(#eo-arr-ser)" />
-            <path d="M472 88 H524" stroke="#0f766e" stroke-width="1.8" fill="none" marker-end="url(#eo-arr-ser)" />
-            <path d="M472 142 H504 V104 H524" stroke="#0f766e" stroke-width="1.6" fill="none" marker-end="url(#eo-arr-ser)" />
-
-            <!-- Unified Outcome -->
-            <rect x="528" y="34" width="222" height="108" rx="7" fill="#eaf4f5" stroke="#0f766e" stroke-width="1.6" />
-            <text x="540" y="56" font-size="9.8" font-weight="700" fill="#115e59">One Production Foundation</text>
-            <text x="540" y="74" font-size="8.3" fill="#334e68">&bull; Predictable capacity &amp; TCO</text>
-            <text x="540" y="89" font-size="8.3" fill="#334e68">&bull; Zero-throttle burst handling</text>
-            <text x="540" y="104" font-size="8.3" fill="#334e68">&bull; Verified regional resilience</text>
-            <text x="540" y="126" font-size="8.0" font-weight="700" fill="#0f766e">[Multi-Author Field Standard]</text>
-
-            <text x="10" y="179" font-size="8.5" fill="#526c80">
-              Each playbook owns one layer of enterprise AI readiness and pairs with the same repeatable 3-week delivery motion.
-            </text>
-          </svg>
-        </div>
+        <ExecutiveStoryDiagrams variant="series-roadmap" />
       </div>
     </section>
 
@@ -849,69 +504,7 @@ const playbookOneBox = [
           </p>
         </div>
 
-        <div class="arch-diagram eo-diagram">
-          <svg
-            viewBox="0 0 760 152"
-            role="img"
-            aria-labelledby="eo-d5-title eo-d5-desc"
-            font-family="Segoe UI, Inter, -apple-system, sans-serif"
-          >
-            <title id="eo-d5-title">Repeatable Three-Week Customer Readiness Engagement Flow</title>
-            <desc id="eo-d5-desc">Shows 1 30-Minute Triage, 2 Week 1 Baseline Audit, 3 Week 2 Prompt and Gateway Refactor, 4 Week 3 Load Test and Sign-Off, and 5 Standing Production Guardrail.</desc>
-            <defs>
-              <marker id="eo-arr-del" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                <path d="M0 0 L8 4 L0 8Z" fill="#0f766e" />
-              </marker>
-            </defs>
-
-            <rect x="8" y="18" width="132" height="94" rx="6" fill="#edf3fb" stroke="#5b87b2" stroke-width="1.4" />
-            <text x="16" y="37" font-size="9.2" font-weight="700" fill="#183e62">1. 30-Min Triage</text>
-            <text x="16" y="53" font-size="8.2" fill="#334e68">6 intake questions</text>
-            <text x="16" y="66" font-size="8.2" fill="#334e68">score model timeline,</text>
-            <text x="16" y="79" font-size="8.2" fill="#334e68">traffic &amp; isolation</text>
-            <text x="16" y="99" font-size="7.8" font-weight="700" fill="#1d4ed8">[Intake Scorecard]</text>
-
-            <path d="M140 65 H158" stroke="#0f766e" stroke-width="1.7" marker-end="url(#eo-arr-del)" />
-
-            <rect x="162" y="18" width="134" height="94" rx="6" fill="#edf3fb" stroke="#5b87b2" stroke-width="1.4" />
-            <text x="170" y="37" font-size="9.2" font-weight="700" fill="#183e62">2. Week 1: Baseline</text>
-            <text x="170" y="53" font-size="8.2" fill="#334e68">Scan code &amp; measure</text>
-            <text x="170" y="66" font-size="8.2" fill="#334e68">current cache misses,</text>
-            <text x="170" y="79" font-size="8.2" fill="#334e68">latency &amp; capacity</text>
-            <text x="170" y="99" font-size="7.8" font-weight="700" fill="#1d4ed8">[Baseline Report]</text>
-
-            <path d="M296 65 H314" stroke="#0f766e" stroke-width="1.7" marker-end="url(#eo-arr-del)" />
-
-            <rect x="318" y="18" width="134" height="94" rx="6" fill="#edf3fb" stroke="#5b87b2" stroke-width="1.4" />
-            <text x="326" y="37" font-size="9.2" font-weight="700" fill="#183e62">3. Week 2: Refactor</text>
-            <text x="326" y="53" font-size="8.2" fill="#334e68">Reorder prompts &amp;</text>
-            <text x="326" y="66" font-size="8.2" fill="#334e68">configure gateway</text>
-            <text x="326" y="79" font-size="8.2" fill="#334e68">overflow in staging</text>
-            <text x="326" y="99" font-size="7.8" font-weight="700" fill="#1d4ed8">[Staging Verified]</text>
-
-            <path d="M452 65 H470" stroke="#0f766e" stroke-width="1.7" marker-end="url(#eo-arr-del)" />
-
-            <rect x="474" y="18" width="134" height="94" rx="6" fill="#eaf4f5" stroke="#0f766e" stroke-width="1.4" />
-            <text x="482" y="37" font-size="9.2" font-weight="700" fill="#115e59">4. Week 3: Sign-Off</text>
-            <text x="482" y="53" font-size="8.2" fill="#334e68">Load-test peak traffic,</text>
-            <text x="482" y="66" font-size="8.2" fill="#334e68">right-size capacity &amp;</text>
-            <text x="482" y="79" font-size="8.2" fill="#334e68">sign 15-point checklist</text>
-            <text x="482" y="99" font-size="7.8" font-weight="700" fill="#0f766e">[Cutover Ready]</text>
-
-            <path d="M608 65 H626" stroke="#0f766e" stroke-width="1.7" marker-end="url(#eo-arr-del)" />
-
-            <rect x="630" y="18" width="122" height="94" rx="6" fill="#eaf4f5" stroke="#0f766e" stroke-width="1.5" />
-            <text x="638" y="37" font-size="9.2" font-weight="700" fill="#115e59">5. Ongoing Guard</text>
-            <text x="638" y="53" font-size="8.2" fill="#334e68">Automated CI &amp; live</text>
-            <text x="638" y="66" font-size="8.2" fill="#334e68">alerts stay active for</text>
-            <text x="638" y="79" font-size="8.2" fill="#334e68">every future release</text>
-            <text x="638" y="99" font-size="7.8" font-weight="700" fill="#0f766e">[Protected in Prod]</text>
-
-            <text x="10" y="138" font-size="8.5" fill="#526c80">
-              Defined workstreams across architecture, application, gateway, and capacity planning keep engagements bounded to 3 weeks.
-            </text>
-          </svg>
-        </div>
+        <ExecutiveStoryDiagrams variant="three-week-delivery" />
 
         <div class="eo-kit-grid">
           <div v-for="item in deliveryKitSteps" :key="item.step" class="eo-kit-card">
