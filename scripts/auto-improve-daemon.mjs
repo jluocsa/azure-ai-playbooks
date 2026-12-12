@@ -73,8 +73,9 @@ export function countRecentAutoMerges(mergedPrs, nowMs = Date.now(), windowHours
 export function validateImproverChangedFiles(changedPaths) {
   const disallowed = []
   for (const rel of changedPaths || []) {
-    if (!isAllowedFixPath(rel)) {
-      disallowed.push(`Disallowed path outside strict docs/** sandbox: ${rel}`)
+    const norm = String(rel || '').replace(/\\/g, '/').replace(/^\.\//, '')
+    if (!isAllowedFixPath(norm) || norm === 'docs/.vitepress/config.mts' || norm.startsWith('docs/.vitepress/config.')) {
+      disallowed.push(`Disallowed path outside strict docs/** content sandbox: ${rel}`)
     }
   }
   return disallowed
@@ -252,11 +253,34 @@ function isRemotelyPaused() {
   return res.status === 0 && res.stdout.trim().toLowerCase() === 'true'
 }
 
+function buildUnprivilegedBuildEnv(baseEnv = process.env) {
+  const envCopy = buildChildEnv(baseEnv)
+  for (const key of Object.keys(envCopy)) {
+    if (/^(GH_TOKEN|GITHUB_TOKEN|COPILOT_GITHUB_TOKEN|HUB_AUTOMATION_PAT|AUTO_REVIEWER_GH_TOKEN|MODELS_TOKEN|SANITIZE_LOCAL_DENYLIST)$/i.test(key)) {
+      delete envCopy[key]
+    }
+  }
+  return envCopy
+}
+
 function isDailyMergeCapReached() {
   if (MAX_DAILY_MERGES <= 0) return { capped: false, count: 0 }
   const res = runCmd(
     'gh',
-    ['pr', 'list', '-R', REPO_SLUG, '--state', 'merged', '--limit', '20', '--json', 'number,headRefName,mergedAt'],
+    [
+      'pr',
+      'list',
+      '-R',
+      REPO_SLUG,
+      '--state',
+      'merged',
+      '--search',
+      'head:improve/auto-',
+      '--limit',
+      '50',
+      '--json',
+      'number,headRefName,mergedAt',
+    ],
     { allowFail: true, timeout: 30000 }
   )
   if (res.status !== 0) {
@@ -315,36 +339,50 @@ function cleanTransientFiles(wtDir) {
 }
 
 function runTrustedVerifySuite(wtDir, { allowFail = false } = {}) {
+  const stdoutParts = []
+  const stderrParts = []
+
+  // Step 1: Run trusted sanitizer FIRST with ephemeral `.sanitize-local.txt`, then IMMEDIATELY scrub
+  // `.sanitize-local.txt` and restore `scripts/check-sanitized.mjs` BEFORE any candidate build code executes.
   copyLocalSanitizeList(wtDir)
-  // Run trusted sanitizer from ROOT copied into ephemeral wtDir/scripts/check-sanitized.mjs
   const wtSan = path.join(wtDir, 'scripts', 'check-sanitized.mjs')
   fs.copyFileSync(path.join(ROOT, 'scripts', 'check-sanitized.mjs'), wtSan)
+  let sanRes
+  try {
+    sanRes = runCmd(process.execPath, [wtSan], { cwd: wtDir, timeout: 120000, allowFail: true })
+  } finally {
+    runCmd('git', ['checkout', '--', 'scripts/check-sanitized.mjs'], { cwd: wtDir, allowFail: true })
+    cleanTransientFiles(wtDir)
+  }
 
-  const steps = [
-    { name: 'check:sanitized (trusted)', cmd: process.execPath, args: [wtSan] },
+  if (sanRes.stdout) stdoutParts.push(`[check:sanitized (trusted)] ${sanRes.stdout.trim()}`)
+  if (sanRes.stderr) stderrParts.push(`[check:sanitized (trusted)] ${sanRes.stderr.trim()}`)
+  if (sanRes.status !== 0) {
+    const failure = { status: sanRes.status || 1, failedStep: 'check:sanitized (trusted)', stdout: stdoutParts.join('\n'), stderr: stderrParts.join('\n') }
+    if (!allowFail) throw new Error(`Verify step "${failure.failedStep}" failed:\n${failure.stderr || failure.stdout}`)
+    return failure
+  }
+
+  // Step 2: Run VitePress build + HTML link check with ALL GitHub/Copilot secret tokens stripped from env
+  // and with zero `.sanitize-local.txt` present on disk.
+  const unprivEnv = buildUnprivilegedBuildEnv(process.env)
+  const buildSteps = [
     { name: 'docs:build', cmd: process.execPath, args: [path.join(ROOT, 'node_modules', 'vitepress', 'bin', 'vitepress.js'), 'build', 'docs'] },
     { name: 'check:links (self-test)', cmd: process.execPath, args: [path.join(ROOT, 'scripts', 'run-python.mjs'), path.join(ROOT, 'scripts', 'check-links.py'), '--self-test'] },
     { name: 'check:links (site)', cmd: process.execPath, args: [path.join(ROOT, 'scripts', 'run-python.mjs'), path.join(ROOT, 'scripts', 'check-links.py')] },
   ]
 
-  const stdoutParts = []
-  const stderrParts = []
-  try {
-    for (const step of steps) {
-      const res = runCmd(step.cmd, step.args, { cwd: wtDir, timeout: 240000, allowFail: true })
-      if (res.stdout) stdoutParts.push(`[${step.name}] ${res.stdout.trim()}`)
-      if (res.stderr) stderrParts.push(`[${step.name}] ${res.stderr.trim()}`)
-      if (res.status !== 0) {
-        const failure = { status: res.status || 1, failedStep: step.name, stdout: stdoutParts.join('\n'), stderr: stderrParts.join('\n') }
-        if (!allowFail) throw new Error(`Verify step "${step.name}" failed:\n${failure.stderr || failure.stdout}`)
-        return failure
-      }
+  for (const step of buildSteps) {
+    const res = runCmd(step.cmd, step.args, { cwd: wtDir, env: unprivEnv, timeout: 240000, allowFail: true })
+    if (res.stdout) stdoutParts.push(`[${step.name}] ${res.stdout.trim()}`)
+    if (res.stderr) stderrParts.push(`[${step.name}] ${res.stderr.trim()}`)
+    if (res.status !== 0) {
+      const failure = { status: res.status || 1, failedStep: step.name, stdout: stdoutParts.join('\n'), stderr: stderrParts.join('\n') }
+      if (!allowFail) throw new Error(`Verify step "${step.name}" failed:\n${failure.stderr || failure.stdout}`)
+      return failure
     }
-    return { status: 0, stdout: stdoutParts.join('\n'), stderr: stderrParts.join('\n') }
-  } finally {
-    runCmd('git', ['checkout', '--', 'scripts/check-sanitized.mjs'], { cwd: wtDir, allowFail: true })
-    cleanTransientFiles(wtDir)
   }
+  return { status: 0, stdout: stdoutParts.join('\n'), stderr: stderrParts.join('\n') }
 }
 
 function syncRootMainIfClean() {
@@ -382,7 +420,20 @@ async function deployLatestMainToPages() {
 }
 
 export async function reviewAndPromoteOpenPrs() {
-  updateState({ status: 'reviewing' })
+  if (isRemotelyPaused()) {
+    log('Phase A skipped: PAUSE_AUTO_IMPROVE=true set on GitHub repository variables.')
+    updateState({ status: 'paused-remote' })
+    return 0
+  }
+
+  const initialCap = isDailyMergeCapReached()
+  if (initialCap.capped) {
+    log(`Phase A skipped: ${initialCap.reason}`)
+    updateState({ status: 'daily-cap-reached', dailyMerges24h: initialCap.count, dailyMergeCap: MAX_DAILY_MERGES })
+    return 0
+  }
+
+  updateState({ status: 'reviewing', dailyMerges24h: initialCap.count, dailyMergeCap: MAX_DAILY_MERGES })
   const listRes = runCmd('gh', [
     'pr',
     'list',
@@ -421,6 +472,16 @@ export async function reviewAndPromoteOpenPrs() {
     : process.env
 
   for (const pr of openPrs) {
+    if (isRemotelyPaused()) {
+      log('Phase A halted mid-batch: PAUSE_AUTO_IMPROVE=true.')
+      break
+    }
+    const curCap = isDailyMergeCapReached()
+    if (curCap.capped) {
+      log(`Phase A halted mid-batch: ${curCap.reason}`)
+      break
+    }
+
     let currentHead = String(pr.headRefOid).trim()
     const baseRef = String(pr.baseRefName || 'main').trim()
     log(`Phase A: Auditing PR #${pr.number} (${pr.headRefName} @ ${currentHead.slice(0, 12)}) — "${pr.title}"`)
@@ -736,6 +797,8 @@ export async function runImprovementCycle() {
           '--deny-tool',
           'write(LICENSE*)',
           '--deny-tool',
+          'write(docs/.vitepress/config*)',
+          '--deny-tool',
           'write(README.md)',
           '--disable-builtin-mcps',
           '-s',
@@ -885,8 +948,12 @@ function runSelfTest() {
   if (validateImproverChangedFiles(['docs/playbooks/prompt-caching/start/01-executive-thesis.md', 'docs/public/kits/pcr_lint.py']).length !== 0) {
     throw new Error('Expected valid docs/** paths to pass improver sandbox')
   }
-  if (validateImproverChangedFiles(['scripts/auto-improve-daemon.mjs', 'README.md', 'docs/public/video/intro.mp4']).length !== 3) {
-    throw new Error('Expected non-docs and video paths to fail improver sandbox')
+  if (validateImproverChangedFiles(['scripts/auto-improve-daemon.mjs', 'README.md', 'docs/public/video/intro.mp4', 'docs/.vitepress/config.mts']).length !== 4) {
+    throw new Error('Expected non-docs, vitepress config, and video paths to fail improver sandbox')
+  }
+  const unpriv = buildUnprivilegedBuildEnv({ ...process.env, GH_TOKEN: 'secret-tok', COPILOT_GITHUB_TOKEN: 'secret-pat' })
+  if (unpriv.GH_TOKEN || unpriv.COPILOT_GITHUB_TOKEN) {
+    throw new Error('Expected buildUnprivilegedBuildEnv to strip secret tokens')
   }
 
   const now = Date.parse('2026-12-12T06:00:00Z')

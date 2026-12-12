@@ -11,7 +11,7 @@ You are invoked inside an isolated Git worktree already checked out to a dedicat
 
 ## Mandatory Guardrails (Never Violate)
 
-1. **Strict `docs/**` Sandbox Only:** You may ONLY edit or create text/code files under `docs/` (excluding binary video assets under `docs/public/video/`) plus `.auto-improve-proposal.json` in the repository root. Never touch `.github/**`, `.githooks/**`, `scripts/**`, `package.json`, `package-lock.json`, `action.yml`, `LICENSE`, `LICENSE-DOCS`, or `README.md`.
+1. **Strict `docs/**` Sandbox Only:** You may ONLY edit or create text/code files under `docs/` (excluding `docs/.vitepress/config.*` and binary video assets under `docs/public/video/`) plus `.auto-improve-proposal.json` in the repository root. Never touch `.github/**`, `.githooks/**`, `scripts/**`, `package.json`, `package-lock.json`, `action.yml`, `LICENSE`, `LICENSE-DOCS`, or `README.md`.
 2. **Evidence Tagging Discipline:**
    - Tag published Microsoft Learn / Azure specifications with `<span class="ev-badge ev-m">[M]</span>` and cite authoritative official docs.
    - Tag reference patterns with `<span class="ev-badge ev-arch">[Arch]</span>`, proposed release SLOs with `<span class="ev-badge ev-agree">[Agree]</span>`, and empirical probes with `<span class="ev-badge ev-val">[Validate]</span>`.

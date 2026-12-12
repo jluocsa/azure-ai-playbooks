@@ -69,13 +69,42 @@ function readJsonSafe(filePath, fallback = {}) {
   return fallback
 }
 
+export function getProcessCommandLine(pid) {
+  const num = Number(pid)
+  if (!Number.isInteger(num) || num <= 0) return ''
+  if (process.platform === 'win32') {
+    const res = spawnSync(
+      'powershell',
+      ['-NoProfile', '-NoLogo', '-NonInteractive', '-Command', `(Get-CimInstance Win32_Process -Filter "ProcessId=${num}" -ErrorAction SilentlyContinue).CommandLine`],
+      { encoding: 'utf8', timeout: 10000, windowsHide: true }
+    )
+    return res.status === 0 ? (res.stdout || '').trim() : ''
+  }
+  const res = spawnSync('ps', ['-p', String(num), '-o', 'command='], { encoding: 'utf8', timeout: 5000 })
+  return res.status === 0 ? (res.stdout || '').trim() : ''
+}
+
+export function isDaemonPidMatch(cmdLine, daemonScriptPath = DAEMON_SCRIPT) {
+  const normCmd = String(cmdLine || '').replace(/\\/g, '/').toLowerCase()
+  const normScript = String(daemonScriptPath || '').replace(/\\/g, '/').toLowerCase()
+  return Boolean(normCmd && normScript && normCmd.includes(normScript) && normCmd.includes('--watch'))
+}
+
 function getRunningDaemonPid(paths) {
+  const candidates = []
   if (fs.existsSync(paths.lockPath)) {
     const lockPid = Number(fs.readFileSync(paths.lockPath, 'utf8').trim())
-    if (isPidAlive(lockPid)) return lockPid
+    if (lockPid > 0) candidates.push(lockPid)
   }
   const state = readJsonSafe(paths.statePath)
-  if (state.mode === '--watch' && isPidAlive(state.pid)) return Number(state.pid)
+  if (state.mode === '--watch' && Number(state.pid) > 0 && !candidates.includes(Number(state.pid))) {
+    candidates.push(Number(state.pid))
+  }
+  for (const pid of candidates) {
+    if (!isPidAlive(pid)) continue
+    const cmdLine = getProcessCommandLine(pid)
+    if (isDaemonPidMatch(cmdLine, DAEMON_SCRIPT)) return pid
+  }
   return null
 }
 
@@ -189,6 +218,64 @@ function installOsWatchdog(paths) {
     }
     return startDetachedDaemon(paths)
   }
+
+  if (process.platform === 'darwin') {
+    const uid = process.getuid()
+    const plistObj = {
+      Label: MAC_LABEL,
+      ProgramArguments: [process.execPath, DAEMON_SCRIPT, '--watch'],
+      WorkingDirectory: ROOT,
+      RunAtLoad: true,
+      KeepAlive: true,
+      ThrottleInterval: 60,
+      ProcessType: 'Background',
+      EnvironmentVariables: {
+        HOME: os.homedir(),
+        PATH: [path.dirname(process.execPath), '/opt/homebrew/bin', '/usr/local/bin', '/usr/bin', '/bin'].join(':'),
+        GIT_TERMINAL_PROMPT: '0',
+        GCM_INTERACTIVE: 'never',
+      },
+      StandardOutPath: paths.logPath,
+      StandardErrorPath: paths.logPath,
+    }
+    const xml = execFileSync('/usr/bin/plutil', ['-convert', 'xml1', '-o', '-', '-'], {
+      input: JSON.stringify(plistObj),
+      encoding: 'utf8',
+    })
+    fs.mkdirSync(path.dirname(paths.macPlistPath), { recursive: true })
+    spawnSync('/bin/launchctl', ['bootout', `gui/${uid}/${MAC_LABEL}`], { encoding: 'utf8' })
+    fs.writeFileSync(paths.macPlistPath, xml, { mode: 0o600 })
+    execFileSync('/bin/launchctl', ['bootstrap', `gui/${uid}`, paths.macPlistPath])
+    sleepMs(400)
+    return { started: true, pid: getRunningDaemonPid(paths), reason: 'launchd' }
+  }
+
+  fs.mkdirSync(path.dirname(paths.linuxUnitPath), { recursive: true })
+  const unitText = [
+    '[Unit]',
+    'Description=Azure AI Playbooks Continuous Self-Recursive Agent',
+    'After=network-online.target',
+    '',
+    '[Service]',
+    'Type=simple',
+    `WorkingDirectory=${ROOT}`,
+    `ExecStart="${process.execPath}" "${DAEMON_SCRIPT}" --watch`,
+    'Restart=always',
+    'RestartSec=30',
+    'Environment=GIT_TERMINAL_PROMPT=0',
+    'Environment=GCM_INTERACTIVE=never',
+    '',
+    '[Install]',
+    'WantedBy=default.target',
+    '',
+  ].join('\n')
+  fs.writeFileSync(paths.linuxUnitPath, unitText, 'utf8')
+  const sysReload = spawnSync('systemctl', ['--user', 'daemon-reload'], { encoding: 'utf8' })
+  if (sysReload.status === 0) {
+    spawnSync('systemctl', ['--user', 'enable', '--now', LINUX_UNIT], { encoding: 'utf8' })
+    sleepMs(400)
+    return { started: true, pid: getRunningDaemonPid(paths), reason: 'systemd' }
+  }
   return startDetachedDaemon(paths)
 }
 
@@ -196,7 +283,18 @@ function uninstallOsWatchdog(paths) {
   if (process.platform === 'win32') {
     spawnSync('schtasks', ['/Delete', '/TN', WIN_TASK_NAME, '/F'], { encoding: 'utf8', windowsHide: true })
     if (fs.existsSync(paths.winVbsPath)) fs.rmSync(paths.winVbsPath, { force: true })
+    return stopRunningDaemon(paths)
   }
+
+  if (process.platform === 'darwin') {
+    const uid = process.getuid()
+    spawnSync('/bin/launchctl', ['bootout', `gui/${uid}/${MAC_LABEL}`], { encoding: 'utf8' })
+    if (fs.existsSync(paths.macPlistPath)) fs.rmSync(paths.macPlistPath, { force: true })
+    return stopRunningDaemon(paths)
+  }
+
+  spawnSync('systemctl', ['--user', 'disable', '--now', LINUX_UNIT], { encoding: 'utf8' })
+  if (fs.existsSync(paths.linuxUnitPath)) fs.rmSync(paths.linuxUnitPath, { force: true })
   return stopRunningDaemon(paths)
 }
 
@@ -231,11 +329,17 @@ function printStatus(paths, extra = {}) {
 function runSelfTest() {
   if (!isPidAlive(process.pid)) throw new Error('Expected current process.pid to report alive')
   if (isPidAlive(-99)) throw new Error('Expected negative PID to report not alive')
+  if (!isDaemonPidMatch('node C:\\repo\\scripts\\auto-improve-daemon.mjs --watch', 'C:\\repo\\scripts\\auto-improve-daemon.mjs')) {
+    throw new Error('Expected matching daemon command line to pass PID identity check')
+  }
+  if (isDaemonPidMatch('node C:\\other\\server.mjs', 'C:\\repo\\scripts\\auto-improve-daemon.mjs')) {
+    throw new Error('Expected unrelated PID command line to be rejected')
+  }
   const vbs = buildWindowsWatchdogVbs('C:\\Program Files\\nodejs\\node.exe', 'C:\\repo\\scripts\\auto-improve-service.mjs')
   if (!vbs.includes('--ensure-running') || !vbs.includes(', 0, False')) {
     throw new Error('Expected hidden window style 0 and --ensure-running in Windows watchdog VBScript')
   }
-  console.log('✅ auto-improve-service.mjs self-test PASSED (PID liveness + hidden watchdog builder verified).')
+  console.log('✅ auto-improve-service.mjs self-test PASSED (PID liveness, command-line identity & hidden watchdog builder verified).')
 }
 
 function main() {
