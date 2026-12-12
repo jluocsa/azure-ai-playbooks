@@ -16,7 +16,6 @@
 [![PRs Welcome](https://img.shields.io/badge/Co--Authors-PRs_Welcome-10B981?style=for-the-badge)](./CONTRIBUTING.md)
 
 [![GitHub Release](https://img.shields.io/github/v/release/jluocsa/azure-ai-playbooks?style=flat-square&color=0078D4)](https://github.com/jluocsa/azure-ai-playbooks/releases)
-[![GitHub Discussions](https://img.shields.io/github/discussions/jluocsa/azure-ai-playbooks?style=flat-square&color=0F766E)](https://github.com/jluocsa/azure-ai-playbooks/discussions)
 [![Last Commit](https://img.shields.io/github/last-commit/jluocsa/azure-ai-playbooks?style=flat-square&color=6D28D9)](https://github.com/jluocsa/azure-ai-playbooks/commits/main)
 [![License: MIT & CC BY 4.0](https://img.shields.io/badge/License-MIT_%2F_CC_BY_4.0-1D4ED8?style=flat-square)](./LICENSE)
 
@@ -26,7 +25,6 @@
 [**30-Min Intake Triage**](https://jluocsa.github.io/azure-ai-playbooks/operating-model/delivery-scoping) &middot;
 [**Regulated Ethical Walls**](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/profiles/regulated-multi-engagement) &middot;
 [**CI Linter & KQL Kits**](https://jluocsa.github.io/azure-ai-playbooks/papers/engineering-kits) &middot;
-[**Discussions & Q&A**](https://github.com/jluocsa/azure-ai-playbooks/discussions) &middot;
 [**Releases**](./CHANGELOG.md)
 
 </div>
@@ -39,7 +37,7 @@
 > - **Full-Stack Architecture Workbench:** [**`jluocsa/enterprise-ai-frontier-studio`**](https://github.com/jluocsa/enterprise-ai-frontier-studio) ([Live](https://jluocsa.github.io/enterprise-ai-frontier-studio/))
 > - **Deployable APIM Routing Lab:** [**`jluocsa/heterogeneous-model-routing`**](https://github.com/jluocsa/heterogeneous-model-routing) ([Live](https://jluocsa.github.io/heterogeneous-model-routing/))
 
-> **Follow updates without commit noise:** Click **Star** to bookmark and **Watch &rarr; Custom &rarr; Releases** at the top right of GitHub to get notified only when new playbooks, model-wave verifications, or MIT gate updates ship. Have a PTU sizing question or Playbook 02/03 vote? Join [**GitHub Discussions**](https://github.com/jluocsa/azure-ai-playbooks/discussions).
+> **Follow updates without commit noise:** Click **Star** to bookmark and **Watch &rarr; Custom &rarr; Releases** at the top right of GitHub to get notified only when new playbooks, model-wave verifications, or MIT gate updates ship. Have a PTU sizing question or Playbook 02/03 feedback? Open an [**Issue**](https://github.com/jluocsa/azure-ai-playbooks/issues).
 >
 > **Which hub should you use?** This repository (**`azure-ai-playbooks` v1.0**) is the focused, lightweight **Prompt Caching &amp; PTU Cutover Guide + ADR Pilot** for `GPT-5.6 / 6 / 6.1` migrations. Looking for all **5 live full-stack playbooks** (Prompt Caching, APIM AI Gateway, Multi-Region BCP, Sandboxed Agentic RAG &amp; Fabric/Purview/Cosmos AI Data Strategy), the **6-tool Decision Studio**, and **64 release gates**? Visit our flagship full-stack workbench: [**`jluocsa/enterprise-azure-ai-hub`**](https://github.com/jluocsa/enterprise-azure-ai-hub) ([Live Site](https://jluocsa.github.io/enterprise-azure-ai-hub/)).
 
@@ -257,7 +255,7 @@ npm run ship -- "feat(scope): short summary" --watch   # Branch -> PR -> ARB Rev
 
 Contributions are welcome from cloud architects, AI engineers, platform teams, and FinOps leads:
 
-- **Use Playbook 01** on your next `GPT-5.6` / `GPT-6` / `GPT-6.1` migration and share feedback via [Issues](https://github.com/jluocsa/azure-ai-playbooks/issues) or [GitHub Discussions](https://github.com/jluocsa/azure-ai-playbooks/discussions).
+- **Use Playbook 01** on your next `GPT-5.6` / `GPT-6` / `GPT-6.1` migration and share feedback via [Issues](https://github.com/jluocsa/azure-ai-playbooks/issues).
 - **Claim a Track Lead or Co-Author Charter** on [Playbook 02 (APIM AI Gateway)](https://jluocsa.github.io/azure-ai-playbooks/playbooks/series-charters/#playbook-02-multi-backend-foundry-apim-gateway-spillover) or [Playbook 03 (Multi-Region Foundry BCP)](https://jluocsa.github.io/azure-ai-playbooks/playbooks/series-charters/#playbook-03-multi-region-foundry-bcp-failover-drills) with full byline and `.github/CODEOWNERS` ownership.
 - **Contribute a Pattern, Anti-Pattern, KQL Query, or Lint Rule** following the 3-gate pre-publication checklist in [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
