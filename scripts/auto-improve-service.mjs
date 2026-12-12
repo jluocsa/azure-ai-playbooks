@@ -164,13 +164,18 @@ function stopRunningDaemon(paths) {
     }
     return { stopped: false, pid: null, activeNonWatchPid: activeLockOwner }
   }
-  try { process.kill(pid, 'SIGTERM') } catch {}
+  if (process.platform === 'win32') {
+    // On Windows, terminate the entire daemon process tree (/T /F) first so child agent/build subprocesses never survive.
+    spawnSync('taskkill', ['/PID', String(pid), '/T', '/F'], { windowsHide: true })
+  } else {
+    try { process.kill(pid, 'SIGTERM') } catch {}
+  }
   for (let i = 0; i < 20; i++) {
     if (!isPidAlive(pid)) break
     sleepMs(200)
   }
-  if (isPidAlive(pid) && process.platform === 'win32') {
-    spawnSync('taskkill', ['/PID', String(pid), '/T', '/F'], { windowsHide: true })
+  if (isPidAlive(pid) && process.platform !== 'win32') {
+    try { process.kill(pid, 'SIGKILL') } catch {}
   }
   if (!getLockOwnerPid(paths) && fs.existsSync(paths.lockPath)) {
     try { fs.unlinkSync(paths.lockPath) } catch {}

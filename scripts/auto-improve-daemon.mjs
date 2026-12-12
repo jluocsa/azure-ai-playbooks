@@ -70,16 +70,40 @@ export function countRecentAutoMerges(mergedPrs, nowMs = Date.now(), windowHours
   return count
 }
 
+const ALLOWED_IMPROVER_EXTS = new Set(['.md', '.kql', '.py', '.json', '.txt', '.svg', '.css'])
+
 export function validateImproverChangedFiles(changedPaths) {
   const disallowed = []
   for (const rel of changedPaths || []) {
     const norm = String(rel || '').replace(/\\/g, '/').replace(/^\.\//, '')
-    // Disallow docs/.vitepress/** so autonomous edits can never execute custom JS/Vue code during VitePress builds.
-    if (!isAllowedFixPath(norm) || norm.startsWith('docs/.vitepress/')) {
-      disallowed.push(`Disallowed path outside strict docs/** content/kit sandbox: ${rel}`)
+    const ext = path.extname(norm).toLowerCase()
+    // Disallow docs/.vitepress/** and any JS/TS/Vue module extensions so VitePress SSR cannot execute untrusted code.
+    if (!isAllowedFixPath(norm) || norm.startsWith('docs/.vitepress/') || !ALLOWED_IMPROVER_EXTS.has(ext)) {
+      disallowed.push(`Disallowed path or extension outside strict non-executable docs/** content/kit sandbox: ${rel}`)
     }
   }
   return disallowed
+}
+
+export function checkMarkdownHasNoExecutableScripts(markdownText) {
+  // Strip fenced code blocks (``` or ~~~) so documentation examples showing HTML/Vue snippets are not flagged,
+  // then reject any top-level <script> or <style module> tag that VitePress SSR would compile and execute.
+  const withoutFences = String(markdownText || '').replace(/(^|\n)[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?\n[ \t]*\2[ \t]*(?=\n|$)/g, '\n')
+  return !/<script\b/i.test(withoutFences)
+}
+
+function validateCandidateWorktreeSafety(wtDir, changedPaths) {
+  const errs = validateImproverChangedFiles(changedPaths)
+  for (const rel of changedPaths || []) {
+    if (!String(rel).toLowerCase().endsWith('.md')) continue
+    const full = path.join(wtDir, rel)
+    if (!fs.existsSync(full)) continue
+    const content = fs.readFileSync(full, 'utf8')
+    if (!checkMarkdownHasNoExecutableScripts(content)) {
+      errs.push(`Executable <script> block detected in Markdown file (blocked prior to VitePress SSR build): ${rel}`)
+    }
+  }
+  return errs
 }
 
 function getGitDir() {
@@ -370,7 +394,11 @@ function runTrustedVerifySuite(wtDir, { allowFail = false } = {}) {
   const buildSteps = [
     { name: 'docs:build', cmd: process.execPath, args: [path.join(ROOT, 'node_modules', 'vitepress', 'bin', 'vitepress.js'), 'build', 'docs'] },
     { name: 'check:links (self-test)', cmd: process.execPath, args: [path.join(ROOT, 'scripts', 'run-python.mjs'), path.join(ROOT, 'scripts', 'check-links.py'), '--self-test'] },
-    { name: 'check:links (site)', cmd: process.execPath, args: [path.join(ROOT, 'scripts', 'run-python.mjs'), path.join(ROOT, 'scripts', 'check-links.py')] },
+    {
+      name: 'check:links (site)',
+      cmd: process.execPath,
+      args: [path.join(ROOT, 'scripts', 'run-python.mjs'), path.join(ROOT, 'scripts', 'check-links.py'), path.join(wtDir, 'docs', '.vitepress', 'dist')],
+    },
   ]
 
   for (const step of buildSteps) {
@@ -508,7 +536,7 @@ export async function reviewAndPromoteOpenPrs() {
             .map(s => s.trim())
             .filter(Boolean)
 
-          const sandboxViolations = validateImproverChangedFiles(changedFiles)
+          const sandboxViolations = validateCandidateWorktreeSafety(wtDir, changedFiles)
           if (changedFiles.length === 0 || sandboxViolations.length > 0) {
             const reason = changedFiles.length === 0 ? 'Zero net file changes.' : sandboxViolations.join('; ')
             const msg = `❌ **Autonomous ARB Reviewer — REJECTED (Strict \`docs/**\` Sandbox Boundary)**\n\n- ${reason}`
@@ -861,7 +889,7 @@ export async function runImprovementCycle() {
         return
       }
 
-      const preBuildSandboxErrs = validateImproverChangedFiles(candidatePaths)
+      const preBuildSandboxErrs = validateCandidateWorktreeSafety(wtDir, candidatePaths)
       if (preBuildSandboxErrs.length > 0) {
         log(`Aborting before build: strict docs/** content/kit sandbox violation (${preBuildSandboxErrs.join(', ')})`)
         return
@@ -948,18 +976,41 @@ export async function runImprovementCycle() {
 
 function acquireLock() {
   const { lockPath } = pathsConfig()
-  if (fs.existsSync(lockPath)) {
-    const existingPid = Number(fs.readFileSync(lockPath, 'utf8').trim())
-    if (existingPid && existingPid !== process.pid) {
-      try {
-        process.kill(existingPid, 0)
-        throw new Error(`Another auto-improve-daemon instance is already running (PID ${existingPid}).`)
-      } catch (err) {
-        if (err.code !== 'ESRCH') throw err
-      }
+  const tryAtomicCreate = () => {
+    const fd = fs.openSync(lockPath, 'wx')
+    try {
+      fs.writeFileSync(fd, `${process.pid}\n`, 'utf8')
+    } finally {
+      fs.closeSync(fd)
     }
   }
-  fs.writeFileSync(lockPath, `${process.pid}\n`, 'utf8')
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      tryAtomicCreate()
+      break
+    } catch (err) {
+      if (err.code !== 'EEXIST') throw err
+      const existingPid = Number((fs.existsSync(lockPath) ? fs.readFileSync(lockPath, 'utf8') : '').trim())
+      let alive = false
+      if (existingPid && existingPid !== process.pid) {
+        try {
+          process.kill(existingPid, 0)
+          alive = true
+        } catch (killErr) {
+          alive = Boolean(killErr && killErr.code === 'EPERM')
+        }
+      }
+      if (alive) {
+        throw new Error(`Another auto-improve-daemon instance is already running (PID ${existingPid}).`)
+      }
+      if (attempt === 1) {
+        throw new Error('Could not acquire atomic daemon lock after removing stale lockfile.')
+      }
+      try { fs.unlinkSync(lockPath) } catch {}
+    }
+  }
+
   const cleanup = () => {
     try {
       if (fs.existsSync(lockPath) && Number(fs.readFileSync(lockPath, 'utf8').trim()) === process.pid) {
@@ -986,6 +1037,12 @@ function runSelfTest() {
   }
   if (validateImproverChangedFiles(['scripts/auto-improve-daemon.mjs', 'README.md', 'docs/public/video/intro.mp4', 'docs/.vitepress/config.mts', 'docs/.vitepress/theme/components/PtuCalculator.vue']).length !== 5) {
     throw new Error('Expected non-docs, docs/.vitepress/**, and video paths to fail improver sandbox')
+  }
+  if (!checkMarkdownHasNoExecutableScripts('# Safe doc\n\n```html\n<script>console.log(1)</script>\n```\n')) {
+    throw new Error('Fenced code example should not be rejected by Markdown script guard')
+  }
+  if (checkMarkdownHasNoExecutableScripts('# Unsafe doc\n\n<script setup>\nimport fs from "fs"\n</script>\n')) {
+    throw new Error('Top-level <script setup> in Markdown must be rejected before VitePress SSR build')
   }
   const unpriv = buildUnprivilegedBuildEnv({ ...process.env, GH_TOKEN: 'secret-tok', COPILOT_GITHUB_TOKEN: 'secret-pat' })
   if (unpriv.GH_TOKEN || unpriv.COPILOT_GITHUB_TOKEN) {
