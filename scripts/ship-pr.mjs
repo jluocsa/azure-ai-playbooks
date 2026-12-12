@@ -59,6 +59,7 @@ export function parseShipArgs(argv) {
     dryRun: false,
     draft: false,
     noAutoMerge: false,
+    autoFix: false,
     watch: false,
     keepBranch: false,
     noCoAuthor: false,
@@ -74,6 +75,7 @@ export function parseShipArgs(argv) {
     else if (a === '--dry-run') opts.dryRun = true
     else if (a === '--draft') opts.draft = true
     else if (a === '--no-automerge') opts.noAutoMerge = true
+    else if (a === '--auto-fix') opts.autoFix = true
     else if (a === '--watch') opts.watch = true
     else if (a === '--keep-branch') opts.keepBranch = true
     else if (a === '--no-coauthor') opts.noCoAuthor = true
@@ -143,6 +145,7 @@ function runSelfTest() {
     branch: 'ship/add-preset-20261211-183000',
     changedFiles: ['docs/index.md'],
     noAutoMerge: false,
+    autoFix: false,
     draft: false,
   })
   if (!body.includes('Automated Verify -> ARB Approve -> Squash-Merge -> Pages Deploy')) {
@@ -234,6 +237,8 @@ function main() {
   if (openExisting) {
     if (opts.noAutoMerge) {
       runCmd('gh', ['pr', 'edit', String(openExisting.number), '--add-label', 'no-automerge'])
+    } else if (opts.autoFix && !opts.draft) {
+      runCmd('gh', ['pr', 'edit', String(openExisting.number), '--add-label', 'auto-fix'])
     }
     if (opts.draft && !openExisting.isDraft) {
       runCmd('gh', ['pr', 'ready', String(openExisting.number), '--undo'])
@@ -275,6 +280,7 @@ function main() {
     ]
     if (opts.draft) prArgs.push('--draft')
     if (opts.noAutoMerge) prArgs.push('--label', 'no-automerge')
+    if (opts.autoFix && !opts.noAutoMerge && !opts.draft) prArgs.push('--label', 'auto-fix')
     const createRes = runCmd('gh', prArgs, { allowFail: true })
     if (createRes.status === 0) {
       prUrl = createRes.stdout.trim()

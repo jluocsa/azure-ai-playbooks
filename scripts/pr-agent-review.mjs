@@ -36,6 +36,7 @@ const PROTECTED_EXACT = new Set([
   'scripts/auto-improve-daemon.mjs',
   'scripts/auto-improve-service.mjs',
   'scripts/pr-agent-review.mjs',
+  'scripts/pr-auto-fix.mjs',
   'scripts/ship-pr.mjs',
   'scripts/auto-pr-hook.mjs',
   'scripts/install-hooks.mjs',
@@ -709,7 +710,7 @@ async function runSelfTest() {
   if (checkProtectedFiles(['docs/index.md']).length !== 0) {
     throw new Error('Expected non-protected file to pass')
   }
-  if (checkProtectedFiles(['scripts/check-sanitized.mjs', 'scripts/auto-improve-daemon.mjs', 'scripts/auto-improve-service.mjs', '.githooks/pre-push', '.github/workflows/pr-agent-review-merge.yml']).length !== 5) {
+  if (checkProtectedFiles(['scripts/check-sanitized.mjs', 'scripts/auto-improve-daemon.mjs', 'scripts/auto-improve-service.mjs', 'scripts/pr-auto-fix.mjs', '.githooks/pre-push', '.github/workflows/pr-agent-review-merge.yml']).length !== 6) {
     throw new Error('Expected 3 protected path violations')
   }
 
