@@ -1,6 +1,6 @@
 ---
 title: 02 · Stateless Agents & Per-Turn Hydration Tax
-description: Why Model 2 stateless enterprise web backends depend on Azure OpenAI KV prefix caching as their cross-turn hydration memory.
+description: How stateless enterprise backends separate durable session state from Azure OpenAI KV prefix caching to reduce repeated model-input processing.
 ---
 
 # 02 · Stateless Agent Runtimes & the Hydration Tax
@@ -8,14 +8,14 @@ description: Why Model 2 stateless enterprise web backends depend on Azure OpenA
 <PageBrief
   stage="start"
   readTime="3 min read"
-  problem="Cloud container backends forget state between HTTP requests—resending 4,000–12,000 instruction and tool tokens on every single turn."
-  takeaway="In a stateless web service (Model 2), Azure OpenAI prompt caching is your cross-turn memory; breaking the prefix pays full cost 3–8× per user turn."
-  csaUse="Use the diagram below to illustrate why stateful local CLI prototypes behave differently from stateless production container services."
+  problem="Repeated model calls resend instruction and tool context; confusing a warm process or prompt cache with durable session state creates recovery gaps."
+  takeaway="Persist session state separately, reconstruct each request, and use matching prefixes to reduce model-side processing—not to store conversation memory."
+  csaUse="Use the diagram below to separate application context hydration from model-side prefix reuse, then check session continuity on a cache miss."
 />
 
-Production enterprise agent platforms follow a **Model 2 stateless web backend pattern** (constructed and torn down on every HTTP request) rather than a **Model 1 stateful local CLI process** (resident in memory across turns) <span class="ev-badge ev-arch">[Arch]</span>.
+This reference architecture contrasts a **Model 2 stateless web backend** with a **Model 1 stateful local CLI process**. Stateless means request handling must not depend on a particular worker's in-memory session state; a container can serve many requests without being torn down between turns <span class="ev-badge ev-arch">[Arch]</span>.
 
-Each turn hydrates three context tiers and transmits the full prompt over the wire:
+For client-managed conversation history, each model call assembles the required context and transmits it even when a prefix-cache hit is expected. In Model 2, the application hydrates three context tiers <span class="ev-badge ev-arch">[Arch]</span>:
 
 - **`T0` (Global Static Layer):** Read-only system policies, skill headers, sorted tool schemas, and domain methodology mounted in the container image.
 - **`L2` (Workspace / Case Context Card):** Shared engagement, project, or tenant scope facts loaded from the application database.
@@ -44,7 +44,7 @@ Each turn hydrates three context tiers and transmits the full prompt over the wi
     <path d="M138 98 H164" stroke="#16858a" stroke-width="1.8" marker-end="url(#arr02)"/>
     <path d="M138 141 H164" stroke="#16858a" stroke-width="1.8" marker-end="url(#arr02)"/>
     <rect x="168" y="10" width="246" height="156" rx="6" fill="#f8fafc" stroke="#93adc7"/>
-    <text x="178" y="29" font-size="10.2" font-weight="700" fill="#183e62">Stateless Agent Turn (Per-Request Lifecycle)</text>
+    <text x="178" y="29" font-size="10.2" font-weight="700" fill="#183e62">Stateless Turn (Worker May Be Reused)</text>
     <rect x="178" y="38" width="226" height="36" rx="4" fill="#eaf4f5" stroke="#6ca9a8"/>
     <text x="185" y="53" font-size="9.2" font-weight="700" fill="#115e63">Composite Context Loader</text>
     <text x="185" y="66" font-size="8.3" fill="#355d65">Loads static T0 rules, L2 scope, L1 persona</text>
@@ -73,11 +73,21 @@ Each turn hydrates three context tiers and transmits the full prompt over the wi
 
 | Runtime Property | Model 1 — Stateful Local Agent (CLI) | Model 2 — Stateless Enterprise Backend (Container Service) |
 | :--- | :--- | :--- |
-| **Process & state lifetime** | Long-lived process; local disk and in-memory state remain warm across the session. | **Constructed and destroyed per turn:** Each HTTP request executes one turn and tears down; no state survives in process memory between turns. |
+| **Process & state lifetime** | Long-lived process; local disk and in-memory state can remain warm across the session. | Workers may be reused, restarted, or scaled out; correctness must not depend on which worker handles the next turn. |
 | **Skills & domain rules** | Local skill files and prompt templates loaded once at startup. | **Container image & registry mounts (`T0`):** Static system policies, skill definitions, and domain rubrics assembled into the prompt on every turn. |
 | **Context hydration** | Cumulative transcript stays resident in local process memory. | Rehydrated per request from durable session checkpoints (by `thread_id`) + scoped **Workspace (`L2`)** and **User (`L1`)** context records. |
-| **Token & PTU cost model** | Static context reads amortize across the local process lifetime. | **Every LLM call pays a hydration tax over the wire** unless the assembled prompt prefix hits the **Azure OpenAI KV Prefix Cache**. |
+| **Token & PTU cost model** | Loading templates once saves local work, not repeated remote model-input processing. Matching prefixes can benefit from model-side caching. | Rehydration and request transmission still occur on a cache hit; model-side prefix reuse reduces repeated input processing, with SKU-specific billing and PTU effects. |
 
 ::: tip Core Architectural Insight
-Because a stateless backend rehydrates and resends system instructions, skill catalogs, tool schemas, domain methodology, and checkpointed history on *every single LLM call*—and a single user turn in a multi-node review graph invokes the LLM **3 to 8 times**—**Azure OpenAI prompt caching is the stateless backend's cross-turn memory**. Preserving byte-identical prefix ordering across turns is an architectural invariant, not a micro-optimization.
+**Durable stores preserve application memory; the KV cache reuses model computation.** A warm CLI process does not imply a warm Azure OpenAI prefix cache, and a cache hit does not eliminate application hydration or request transmission. Preserve stable prefix ordering for efficiency, but keep session recovery independent of cache residency <span class="ev-badge ev-arch">[Arch]</span>.
 :::
+
+## Cache-Miss Recovery Check
+
+[Microsoft Learn documents prompt caching](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching) as reuse of matching prompt prefixes, with cache-read usage reported through `cached_tokens` <span class="ev-badge ev-m">[M]</span>. It is not an application session store.
+
+In a non-production test, verify these application invariants <span class="ev-badge ev-val">[Validate]</span>:
+
+1. Persist a synthetic conversation checkpoint and scoped `L2`/`L1` records. Reconstruct the next request on a fresh worker without relying on the previous worker's memory.
+2. Exercise an observed cache miss (`cached_tokens = 0`), using a different leading test prefix if necessary. Confirm the request still contains the required authorized context and completes normally; do not require identical generated wording.
+3. Repeat with a matching prefix and record observed cache usage and TTFT. Compare performance separately from session continuity; never treat an expected cache hit as a correctness prerequisite.
