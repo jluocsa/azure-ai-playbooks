@@ -30,7 +30,7 @@ Repository maintainers are responsible for clarifying and enforcing our standard
 
 ## Scope
 
-This Code of Conduct applies within all repository spaces (Issues, Pull Requests, GitHub Discussions, and reviews), and also applies when an individual is officially representing the project in public spaces.
+This Code of Conduct applies within all repository spaces (Issues, Pull Requests, and reviews), and also applies when an individual is officially representing the project in public spaces.
 
 ## Reporting & Enforcement
 
