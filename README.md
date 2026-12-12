@@ -74,16 +74,9 @@ Enterprise AI projects rarely stall on a basic demo—they stall at production s
 | **[Azure Architecture Center (AAC)](https://learn.microsoft.com/en-us/azure/architecture/)** | Evergreen reference architectures &amp; WAF / CAF guidance | Broad conceptual diagrams, decision trees &amp; service-choice guides (e.g., [Multi-Backend AI Gateway Guide](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-multi-backend)) | **Upstream graduation target** (Stage 4B routes mature evergreen patterns into AAC &amp; Learn PRs) |
 | **This Hub (`azure-ai-playbooks`)** | High-velocity Customer-Zero cutover &amp; execution workbench | Cross-service middleware design (`Pos 1–6`, APIM SKU spillover), interactive PTU/TCO calculators, regulated ethical-wall profiles, `pcr_lint.py` CI linter, KQL release gates, `C1–C15` PR checklists &amp; 3-week scopes | **Field incubator + last-mile execution kits** AAC intentionally does not publish |
 
-```mermaid
-flowchart LR
-  S1["1. Customer-Zero<br/>Live Prod Telemetry"] --> S2["2. Sanitization Gate<br/>check-sanitized.mjs"]
-  S2 --> S3["3. Peer Arch Review<br/>[M] Learn vs [Arch]"]
-  S3 --> S4A["4A. Patent / IP Hold<br/>Prior-Art Screen"]
-  S3 --> S4B["4B. Learn & AAC PR<br/>Upstream Graduation"]
-  S3 --> S4C["4C. Field Playbook<br/>Web + PDF + MIT Kits"]
-  S4B --> S5["5. 1:N Field Reuse<br/>ADS, 3-Wk Scope & CI"]
-  S4C --> S5
-```
+<a href="./docs/public/diagrams/industrialization-pipeline.svg" title="Open full-resolution Five-Stage Solution Industrialization Factory SVG diagram">
+  <img src="./docs/public/diagrams/industrialization-pipeline.svg" alt="Five-Stage Solution Industrialization Factory — Stage 1 Customer-Zero Live Production Telemetry, Stage 2 Automated Sanitization Gate, Stage 3 Peer Architecture Review, Tri-Path Disposition (4A Patent/IP Hold, 4B Microsoft Learn & Azure Architecture Center PR, 4C Field Playbook), and Stage 5 1:N Field Reuse" width="100%" />
+</a>
 
 ---
 
@@ -209,7 +202,7 @@ azure-ai-playbooks/
 │  │  └─ series-charters/            # Playbooks 02 & 03: Scoped charters open for co-author leads
 │  ├─ papers/                        # Printable white paper, inline kits, C1–C15 checklist & ADR pilot
 │  └─ public/
-│     ├─ diagrams/                   # Vector architecture diagrams (auto-agent-flow.svg)
+│     ├─ diagrams/                   # Vector architecture diagrams (industrialization-pipeline.svg, auto-agent-flow.svg)
 │     ├─ kits/                       # MIT pcr_lint.py, KQL gate, adr-template.md & sanitized ADR-001
 │     └─ video/                      # 1080p 8-chapter intro MP4, WebM, poster PNG, card & WebVTT
 ├─ scripts/
