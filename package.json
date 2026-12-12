@@ -10,6 +10,10 @@
     "check:sanitized": "node scripts/check-sanitized.mjs",
     "video:build": "node scripts/build-intro-video.mjs",
     "deploy:pages": "node scripts/deploy-gh-pages.mjs",
+    "hooks:install": "node scripts/install-hooks.mjs",
+    "prepare": "node scripts/install-hooks.mjs",
+    "ship": "node scripts/ship-pr.mjs",
+    "check:pr-agent": "node scripts/pr-agent-review.mjs --self-test && node scripts/ship-pr.mjs --self-test && node scripts/auto-pr-hook.mjs --self-test",
     "verify": "npm run check:sanitized && npm run docs:build"
   },
   "devDependencies": {

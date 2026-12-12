@@ -1,51 +1,70 @@
-name: Verify & Deploy Playbook Hub
+name: Verify & Publish GitHub Pages
+
+# Publishes `gh-pages` automatically on manual merges / direct pushes to `main`
+# or on-demand via `workflow_dispatch`.
+# (Merges performed by `github-actions[bot]` inside `pr-agent-review-merge.yml` do not
+# re-trigger `on: push` and deploy via their chained `deploy-pages` job instead, avoiding duplicate runs.)
 
 on:
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
-  id-token: write
 
 concurrency:
-  group: pages-${{ github.ref }}
+  group: gh-pages-deploy
   cancel-in-progress: false
 
 jobs:
-  build:
+  verify-and-publish:
+    name: Verify & Publish to `gh-pages`
+    if: vars.PAUSE_DEPLOY != 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     env:
       VITEPRESS_BASE: ${{ endsWith(github.repository, '.github.io') && '/' || format('/{0}/', github.event.repository.name) }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Repository
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci
-      - name: Gate 1 — Automated Sanitization & Confidentiality Check
-        run: npm run check:sanitized
-      - name: Build VitePress Playbook Hub
-        run: npm run docs:build
-      - name: Upload Pages Artifact
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs/.vitepress/dist
+          cache: 'npm'
 
-  deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+
+      - name: Install Dependencies
+        run: npm ci --registry https://registry.npmjs.org
+
+      - name: Load Sanitization Denylist Secret (if configured)
+        env:
+          SANITIZE_LOCAL_DENYLIST: ${{ secrets.SANITIZE_LOCAL_DENYLIST }}
+        run: |
+          if [ -n "$SANITIZE_LOCAL_DENYLIST" ]; then
+            printf '%s\n' "$SANITIZE_LOCAL_DENYLIST" > .sanitize-local.txt
+          fi
+
+      - name: Run Full Verification Suite (`npm run verify`)
+        run: npm run verify
+
+      - name: Publish Static Build to `gh-pages` & Trigger GitHub Pages Build
+        env:
+          GH_TOKEN: ${{ secrets.HUB_AUTOMATION_PAT || secrets.GITHUB_TOKEN }}
+          USING_PAT: ${{ secrets.HUB_AUTOMATION_PAT != '' }}
+          PAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/deploy-gh-pages.mjs
+          if [ "$USING_PAT" != "true" ]; then
+            # Commits pushed via GITHUB_TOKEN do not auto-trigger legacy Pages builds; request one explicitly via Pages API.
+            GH_TOKEN="$PAGES_TOKEN" gh api -X POST "repos/${{ github.repository }}/pages/builds"
+          fi
+
+      - name: Clean Ephemeral Denylist
+        if: always()
+        run: rm -f .sanitize-local.txt
