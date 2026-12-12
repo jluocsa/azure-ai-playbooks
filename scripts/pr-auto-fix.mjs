@@ -479,6 +479,8 @@ async function main() {
         'glob',
         'edit',
         'create',
+        '--allow-tool',
+        'write',
         '--deny-tool',
         'write(.github/*)',
         '--deny-tool',
