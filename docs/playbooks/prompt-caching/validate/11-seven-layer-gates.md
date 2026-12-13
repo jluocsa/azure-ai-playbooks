@@ -78,3 +78,21 @@ Rather than creating a separate governance silo, prompt-caching and PTU readines
 | **5** | Compute steady-state cache metrics across the full 50–200 case replay suite. | **Hit rate `>=80%`**; **cached share `>=60%`**; **`R/W >=10:1`**; TTFT p95 `<=` baseline. |
 | **6** | Execute peak concurrency load test (`>15 RPM/family`) to validate shard bucket count and PTU headroom (`<60–70%` utilization). | Zero cache degradation at peak; zero unexpected HTTP `429`s. |
 | **7** | Attach benchmark & right-sized PTU model to the Migration Readiness Record before production cutover. | Release gate sign-off completed. |
+
+### Step 6 Probe: Shard Skew & Router Rollouts
+
+<span class="ev-badge ev-m">[M]</span> [Microsoft Learn's prompt caching guidance](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching) describes routing influenced by the prompt prefix and `prompt_cache_key`; traffic above approximately `15 RPM` for the same prefix/key can overflow to other machines and reduce cache effectiveness. This is not a guaranteed per-key throughput limit or cache-residency SLA.
+
+<span class="ev-badge ev-arch">[Arch]</span> Extend Step 6 with the following non-production probe, using [Chapter 09's replica-stable mapping](/playbooks/prompt-caching/design/09-wire-controls#replica-stable-shard-selection). Freeze the model deployment, prompt version, hash contract, shard count, request mix, and offered RPM. Replay synthetic multi-turn threads with representative differences in thread activity, not just uniformly distributed one-shot requests.
+
+| Phase | Controlled Action | Evidence to Capture |
+| :--- | :--- | :--- |
+| **Warm baseline** | Warm each exercised shard, then measure a fixed steady-state window at target load. | Per-shard request counts in aligned 1-minute bins, request-hit rate, token-weighted cached share, TTFT p95, and HTTP `429` counts. |
+| **Rolling restart** | Keep traffic running while replacing router replicas; send later turns of the same synthetic threads through different replicas. Keep mapping configuration unchanged. | Compare each thread's selected key before and after replacement; capture the same per-shard metrics separately for baseline, rollout, and recovery. A router restart alone does not establish a cold service cache. |
+| **Cold-prefix recovery** | In an isolated test run, change a fixed marker at the beginning of the synthetic static prefix once, then hold it constant across all replicas and replay the same load. Do not insert per-request randomness. | Verify initial `cached_tokens` observations before labeling the run cold; record warm-up duration, peak TTFT, `429`s, and time to recover the agreed steady-state gates. A new key alone is not proof of a cold cache. |
+
+<span class="ev-badge ev-val">[Validate]</span> For each minute, report `skew = max(shard RPM) / (total RPM / N)`, including zero-traffic shards in the configured `N`. At `90 RPM` with `N = 8`, the mean is `11.25 RPM`; a hottest shard at `24 RPM` yields `24 / 11.25 = 2.13` skew despite the apparently safe average. Investigate hot-thread concentration before increasing `N`, because changing `N` remaps active threads. Mark zero-total-traffic windows as unmeasured, not passing.
+
+<span class="ev-badge ev-agree">[Agree]</span> Before execution, record the measurement-window length, minimum calls per shard, maximum acceptable skew, TTFT budget, and cold-recovery deadline in the readiness record. Require zero key changes for unchanged mapping, zero unexpected `429`s, and recovery of Step 5's cache gates for each exercised shard by that deadline. Keep warm-up results separate rather than hiding them in a whole-run average. Missing telemetry or insufficient samples means **inconclusive**, not PASS.
+
+<span class="ev-badge ev-arch">[Arch]</span> Attach the phase-separated report to `C7`, `C13`, and `C15` in the [readiness standard](/playbooks/prompt-caching/govern/14-readiness-standard). Retain only synthetic thread labels in the affinity test artifact; follow [Chapter 13's metadata-only telemetry guardrails](/playbooks/prompt-caching/govern/13-otel-kql-gate) for shared observability.
