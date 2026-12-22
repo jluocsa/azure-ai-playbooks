@@ -63,7 +63,7 @@ This is not a replacement for the Python kit or its GitHub Action. It covers onl
 
 ## 2. Two-Regime Application Insights KQL Release Gate {#kql-release-gate}
 
-Evaluates 24-hour `AppDependencies` OpenTelemetry spans across both **pre-GPT-6** (cached reads draw `0` PTU; output `4x`/`6x`/`8x` by generation) and **GPT-6 / 6.1 / 6.2** (`0.10x` / `0.05x` cached read, `1.25x`/`2.5x` write, `5.0x` output, long-context weights above `272K`). The gate fails on unrecognized models, missing token counts, unkeyed cacheable calls, or no telemetry, instead of sizing from incomplete data ([status list](/playbooks/prompt-caching/govern/13-otel-kql-gate)). It reports:
+Evaluates 24-hour `AppDependencies` OpenTelemetry spans across both **pre-GPT-6** (cached reads draw `0` PTU; output `4x`/`6x`/`8x` by generation) and **GPT-6 / 6.1 / 6.2** (`0.10x` / `0.05x` cached read, `1.25x`/`2.5x` write, `5.0x` output, long-context weights above `272K`). The gate fails on unrecognized models, unidentified deployments, missing token counts, unkeyed cacheable calls, or no telemetry, instead of sizing from incomplete data ([status list](/playbooks/prompt-caching/govern/13-otel-kql-gate)). It reports:
 
 - **`DeployPeakNormTPM` & `DeployP95NormTPM`:** Coincident 1-minute normalized TPM across *all* calls on each `(resource, deployment)`—including `<1,024`-token routers and unkeyed calls—to right-size PTU capacity.
 - **`HitRatePct`, `CachedSharePct`, `ReadWriteRatio`, `TTFT_p95_ms`, `ShardPeakNormTPM` & `GateStatus`:** Per-node, per-shard cache efficiency against the recommended release SLOs (`>=80%` hit rate, `>=60%` cached share, `>=10:1` R/W ratio).

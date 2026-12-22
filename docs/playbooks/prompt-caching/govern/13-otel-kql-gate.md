@@ -82,8 +82,9 @@ Preview on [Copy-Ready Engineering Kits](/papers/engineering-kits#kql-release-ga
 | `GateStatus` | Meaning |
 | :--- | :--- |
 | `PASS` / `FAIL` | Shard meets or misses the hit-rate, cached-share, and read/write targets. |
+| `FAIL_UNKNOWN_DEPLOYMENT` | The resource or deployment name is missing, so separate deployments could be merged. |
 | `FAIL_UNKNOWN_MODEL` | A model on the deployment has no known weights, so the peak would be understated. |
-| `FAIL_MISSING_TOKENS` | Some calls report no input or output tokens, so normalized throughput would be understated. |
+| `FAIL_MISSING_TOKENS` | Successful calls report no input or output tokens, so normalized throughput would be understated. |
 | `FAIL_UNKEYED_CALLS` | Calls of `1,024+` tokens were sent without `gen_ai.prompt_cache.key`. |
 | `NO_CACHEABLE_CALLS` | The deployment only had calls too short to cache. |
 | `FAIL_NO_TELEMETRY` | No token telemetry matched. Treat it as a failed gate. |

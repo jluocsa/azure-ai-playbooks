@@ -197,7 +197,10 @@ def code_only(expression: str) -> str:
         body = match.group("body")
         if body.startswith("`"):
             return interpolations(body, "${")
-        return interpolations(body, "{") if "$" in match.group("prefix") else ""
+        if "$" in match.group("prefix"):
+            return interpolations(body, "{")
+        # Identifier-like strings are lookup keys, e.g. ctx["request_timestamp"]
+        return body[1:-1] if body[1:-1].isidentifier() else ""
 
     return STRING_LITERAL_RE.sub(interpolated, expression)
 

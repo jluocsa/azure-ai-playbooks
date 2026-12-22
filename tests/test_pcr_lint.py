@@ -105,6 +105,10 @@ class PcrLintCliTest(unittest.TestCase):
         )
         self.assertEqual(self.lint_source("literal.ts", 'const a = { instructions: "Never print Date.now()." };\n'), [])
         self.assertEqual(
+            self.lint_source("key.ts", 'const a = { instructions: ctx["request_timestamp"] };\n'),
+            [("PCR002", 1)],
+        )
+        self.assertEqual(
             self.lint_source("nested.ts", "const a = { instructions: `${format({ zone: 'UTC' }, Date.now())}` };\n"),
             [("PCR002", 1)],
         )
