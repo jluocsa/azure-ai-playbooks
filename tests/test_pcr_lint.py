@@ -117,6 +117,15 @@ class PcrLintCliTest(unittest.TestCase):
             [("PCR002", 1)],
         )
         self.assertEqual(
+            self.lint_source(
+                "Agent.cs",
+                'var a = new Options { Instructions = $"{string.Format("{0}", DateTime.UtcNow)}" };\n'
+                'var b = client.AsAIAgent(instructions: $"""\n    Today is {DateTime.UtcNow}.\n    """);\n'
+                'var c = client.AsAIAgent(instructions: "Static"); // log DateTime.UtcNow\n',
+            ),
+            [("PCR002", 1), ("PCR002", 2)],
+        )
+        self.assertEqual(
             self.lint_source("Interp.cs", 'var a = client.AsAIAgent(instructions: $"Now {DateTime.UtcNow}");\n'),
             [("PCR002", 1)],
         )

@@ -29,10 +29,8 @@ VOLATILE_TOKENS_RE = re.compile(
     r"|Date\.now|time\.time|uuid4|uuidv4|request_timestamp|req_ctx|request_ctx)\b"
     r"|\bnew Date\(\)|\bGuid\.NewGuid\(|\brandomUUID\("
 )
-INSTRUCTIONS_KEY_RE = re.compile(r"\binstructions[\"']?\s*[:=]\s*")
-STRING_LITERAL_RE = re.compile(
-    r"(?P<prefix>[$@]{0,2})(?P<body>\"(?:\\.|[^\"\\\n])*\"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)"
-)
+INSTRUCTIONS_KEY_RE = re.compile(r"\b[Ii]nstructions[\"']?\s*[:=]\s*")  # also C#'s `Instructions =`
+CONTINUATION_RE = re.compile(r"\s*\+")
 LLM_CALL_SUFFIXES = tuple(
     f"{resource}.{method}" for resource in ("responses", "completions") for method in ("create", "stream", "parse")
 )
@@ -153,65 +151,58 @@ def scan_python_ast(path: Path, source: str) -> list[Finding]:
     return findings
 
 
-def value_expression(source: str, start: int) -> str:
-    """The expression at `start`, ending at a top-level `,` `;` `}` or line end (strings and brackets stay whole)."""
-    depth, quote, i = 0, "", start
+def scan_literal(source: str, start: int, opener: str) -> tuple[str, int]:
+    """The code inside the literal that opens at `start`, and the index after it. `opener` begins an interpolation."""
+    quote = '"""' if source.startswith('"""', start) else source[start]
+    holes, text, i = [], "", start + len(quote)
+    while i < len(source) and not source.startswith(quote, i):
+        if source[i] == "\\" and quote != '"""':
+            text += source[i : i + 2]
+            i += 2
+        elif opener == "{" and source.startswith("{{", i):  # escaped brace in C# $"..."
+            i += 2
+        elif opener and source.startswith(opener, i):
+            hole, i = scan_code(source, i + len(opener))
+            holes.append(hole)
+            i += 1  # closing brace
+        else:
+            text += source[i]
+            i += 1
+    if not opener and text.isidentifier():  # a lookup key, e.g. ctx["request_timestamp"]
+        holes.append(text)
+    return f" {' '.join(holes)} ", i + len(quote)
+
+
+def scan_code(source: str, i: int, top_level: bool = False) -> tuple[str, int]:
+    """Code from `i` with comments and string literal text removed, following nested strings and interpolations.
+
+    Stops at an unmatched closing bracket and, at the top level, at `,` `;` or a line end not continued by `+`.
+    """
+    code, depth = "", 0
     while i < len(source):
         char = source[i]
-        if quote:
-            if char == "\\":
-                i += 1
-            elif char == quote:
-                quote = ""
-        elif char in "\"'`":
-            quote = char
-        elif char in "([{":
-            depth += 1
-        elif char in ")]}":
-            if depth == 0:
-                break
-            depth -= 1
-        elif depth == 0 and (char in ",;" or (char == "\n" and not source[start:i].rstrip().endswith("+"))):
+        if char in "\"'`":
+            opener = "${" if char == "`" else "{" * source[max(0, i - 2) : i].count("$")
+            literal, i = scan_literal(source, i, opener)
+            code += literal
+        elif source.startswith("//", i):
+            end = source.find("\n", i)
+            i = len(source) if end < 0 else end
+        elif source.startswith("/*", i):
+            end = source.find("*/", i + 2)
+            i = len(source) if end < 0 else end + 2
+        elif depth == 0 and char in ")]}":
             break
-        i += 1
-    return source[start:i]
-
-
-def interpolations(body: str, opener: str) -> str:
-    """The code inside every `opener ... }` of a string literal; nested braces and quoted braces stay inside."""
-    code, i = [], body.find(opener)
-    while i != -1:
-        depth, quote, j = 1, "", i + len(opener)
-        while j < len(body) and depth:
-            char = body[j]
-            if quote:
-                if char == "\\":
-                    j += 1
-                elif char == quote:
-                    quote = ""
-            elif char in "\"'`":
-                quote = char
-            else:
-                depth += {"{": 1, "}": -1}.get(char, 0)
-            j += 1
-        code.append(body[i + len(opener) : j - 1])
-        i = body.find(opener, j)
-    return " ".join(code)
-
-
-def code_only(expression: str) -> str:
-    """Drop string literal text but keep interpolated code: `${...}` and C# $"{...}"."""
-
-    def interpolated(match: re.Match[str]) -> str:
-        body = match.group("body")
-        if body.startswith("`"):
-            return interpolations(body, "${")
-        if "$" in match.group("prefix"):
-            return interpolations(body, "{")
-        # Identifier-like strings are lookup keys, e.g. ctx["request_timestamp"]
-        return body[1:-1] if body[1:-1].isidentifier() else ""
-
-    return STRING_LITERAL_RE.sub(interpolated, expression)
+        elif depth == 0 and top_level and (
+            char in ",;"
+            or (char == "\n" and not code.rstrip().endswith("+") and not CONTINUATION_RE.match(source, i))
+        ):
+            break
+        else:
+            depth += (char in "([{") - (char in ")]}")
+            code += char
+            i += 1
+    return code, i
 
 
 def scan_text_patterns(path: Path, source: str) -> list[Finding]:
@@ -258,7 +249,7 @@ def scan_text_patterns(path: Path, source: str) -> list[Finding]:
     # PCR002: Volatile values in an `instructions` prompt outside Python (Python is checked via the AST)
     if path.suffix.lower() != ".py":
         for match in INSTRUCTIONS_KEY_RE.finditer(source):
-            if VOLATILE_TOKENS_RE.search(code_only(value_expression(source, match.end()))):
+            if VOLATILE_TOKENS_RE.search(scan_code(source, match.end(), top_level=True)[0]):
                 line_no = source.count("\n", 0, match.start()) + 1
                 findings.append(Finding("PCR002", rel, line_no, INSTRUCTIONS_MESSAGE))
 
