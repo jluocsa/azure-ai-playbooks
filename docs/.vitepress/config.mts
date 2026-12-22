@@ -3,7 +3,6 @@ import { defineConfig } from 'vitepress'
 const base = process.env.VITEPRESS_BASE || '/azure-ai-playbooks/'
 const siteOrigin = 'https://jluocsa.github.io'
 const siteUrl = `${siteOrigin}${base}`
-const buildTimestamp = Date.now()
 
 export default defineConfig({
   title: 'Azure AI Playbooks',
@@ -12,12 +11,9 @@ export default defineConfig({
   lang: 'en-US',
   base,
   cleanUrls: true,
+  // Footer dates come from each page's last git commit, so they only move when content changes
   lastUpdated: true,
   srcExclude: ['public/**'],
-
-  transformPageData(pageData) {
-    pageData.lastUpdated = buildTimestamp
-  },
 
   sitemap: {
     hostname: siteUrl,
@@ -89,12 +85,12 @@ export default defineConfig({
               link: '/playbooks/prompt-caching/profiles/regulated-multi-engagement',
             },
             {
-              text: '02 · Multi-Backend APIM Gateway & Spillover (Charter)',
-              link: '/playbooks/series-charters/#playbook-02-multi-backend-foundry-apim-gateway-spillover',
+              text: '02 · Multi-Backend APIM Gateway & Spillover (Hub)',
+              link: 'https://jluocsa.github.io/enterprise-azure-ai-hub/playbooks/apim-gateway/01-executive-thesis',
             },
             {
-              text: '03 · Multi-Region Foundry BCP & Resiliency (Charter)',
-              link: '/playbooks/series-charters/#playbook-03-multi-region-foundry-bcp-failover-drills',
+              text: '03 · Multi-Region Foundry BCP & Resiliency (Hub)',
+              link: 'https://jluocsa.github.io/enterprise-azure-ai-hub/playbooks/multi-region-bcp/01-executive-thesis',
             },
           ],
         },

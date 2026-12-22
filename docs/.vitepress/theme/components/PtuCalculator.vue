@@ -107,6 +107,32 @@ const MODELS: ModelSpec[] = [
     writeWeight: 1.25,
     ptuBreakpoints: true,
   },
+  {
+    id: 'gpt-6.2-sol',
+    label: 'gpt-6.2-sol (2026-11-17)',
+    regime: 'gpt6',
+    inputTpmPerPtu: 2950,
+    minGlobalDz: 15,
+    minRegional: 25,
+    incGlobalDz: 5,
+    outputWeight: 5.0,
+    readWeight: 0.05,
+    writeWeight: 1.25,
+    ptuBreakpoints: true,
+  },
+  {
+    id: 'gpt-6.2-astra',
+    label: 'gpt-6.2-astra (2026-11-17)',
+    regime: 'gpt6',
+    inputTpmPerPtu: 750,
+    minGlobalDz: 15,
+    minRegional: 25,
+    incGlobalDz: 5,
+    outputWeight: 5.0,
+    readWeight: 0.05,
+    writeWeight: 1.25,
+    ptuBreakpoints: true,
+  },
 ]
 
 const selectedId = ref('gpt-5.6-terra')
@@ -185,17 +211,41 @@ function applyPreset(p: Preset) {
 
 const spec = computed(() => MODELS.find(m => m.id === selectedId.value) || MODELS[0])
 
+const inputErrors = computed(() => {
+  const errors: Record<string, string> = {}
+  const check = (key: string, label: string, value: unknown, min: number, max = Infinity) => {
+    if (typeof value !== 'number' || !Number.isFinite(value) || value < min || value > max) {
+      errors[key] = `${label}: enter a number ${max === Infinity ? `of at least ${min}` : `from ${min} to ${max}`}.`
+    }
+  }
+  check('peakRpm', 'Peak RPM', peakRpm.value, 1)
+  check('avgInput', 'Avg Input Tokens / Call', avgInput.value, 100, 272000)
+  check('avgOutput', 'Avg Output Tokens / Call', avgOutput.value, 10)
+  check('cacheHitPct', 'Cached Input Share (%)', cacheHitPct.value, 0, 98)
+  if (spec.value.regime === 'gpt6') check('rwRatio', 'Read/Write Ratio', rwRatio.value, 1, 100)
+  if (Object.keys(errors).length) return errors
+
+  if (avgInput.value < 1024 && cacheHitPct.value > 0) {
+    errors.cacheHitPct = 'Cached Input Share: use 0% below 1,024 input tokens, the minimum prompt length that can be cached.'
+    errors.avgInput = 'Avg Input Tokens: size short and cacheable prompts as separate workloads.'
+  } else if (peakRpm.value * (avgInput.value * 2.5 + avgOutput.value * 6) > Number.MAX_SAFE_INTEGER) {
+    errors.peakRpm = 'Token volume is too large to size precisely; reduce Peak RPM or tokens per call.'
+  }
+  return errors
+})
+
 function roundToDeployable(raw: number, minPtu: number, inc: number): number {
   if (raw <= minPtu) return minPtu
   return Math.ceil(raw / inc) * inc
 }
 
 const calc = computed(() => {
+  if (Object.keys(inputErrors.value).length) return null
   const m = spec.value
-  const inputTpm = Math.max(0, peakRpm.value) * Math.max(0, avgInput.value)
-  const outputTpm = Math.max(0, peakRpm.value) * Math.max(0, avgOutput.value)
-  const rawHitRate = Math.min(100, Math.max(0, cacheHitPct.value)) / 100
-  const k = Math.max(0.1, rwRatio.value || 1)
+  const inputTpm = peakRpm.value * avgInput.value
+  const outputTpm = peakRpm.value * avgOutput.value
+  const rawHitRate = cacheHitPct.value / 100
+  const k = rwRatio.value
   const maxSteadyHitRate = m.regime === 'gpt6' ? k / (k + 1) : 1
   const effectiveHitRate = Math.min(rawHitRate, maxSteadyHitRate)
   const isCapped = m.regime === 'gpt6' && rawHitRate > maxSteadyHitRate + 1e-6
@@ -224,7 +274,7 @@ const calc = computed(() => {
   const spike = depCached > 0 ? depUncached / depCached : 1
   const savedPtu = Math.max(0, depUncached - depCached)
   const cachedBarPct = depUncached > 0 ? Math.max(8, Math.round((depCached / depUncached) * 100)) : 100
-  const shards = Math.max(1, Math.ceil(Math.max(1, peakRpm.value) / 12))
+  const shards = Math.max(1, Math.ceil(peakRpm.value / 12))
 
   return {
     effectiveHitPct: Math.round(effectiveHitRate * 1000) / 10,
@@ -243,6 +293,7 @@ const calc = computed(() => {
 })
 
 async function copyEstimate() {
+  if (!calc.value) return
   const m = spec.value
   const text = [
     `### PTU & Cache-Shard Estimate (${m.label})`,
@@ -276,6 +327,7 @@ function buildShareUrl(): string {
 }
 
 async function copyShareLink() {
+  if (!calc.value) return
   const url = buildShareUrl()
   if (!url) return
   try {
@@ -328,10 +380,10 @@ onMounted(() => {
       </div>
       <div class="ptu-header-right">
         <span class="ev-badge ev-m">[M] Learn Formulas</span>
-        <button type="button" class="ptu-share-btn no-print" @click="copyShareLink">
+        <button type="button" class="ptu-share-btn no-print" :disabled="!calc" @click="copyShareLink">
           {{ copiedLink ? '✓ Copied Link' : 'Share Scenario URL' }}
         </button>
-        <button type="button" class="ptu-copy-btn no-print" @click="copyEstimate">
+        <button type="button" class="ptu-copy-btn no-print" :disabled="!calc" @click="copyEstimate">
           {{ copiedSizing ? '✓ Copied Summary' : 'Copy Estimate' }}
         </button>
       </div>
@@ -359,27 +411,34 @@ onMounted(() => {
       </label>
       <label>
         <span>Peak RPM (per prefix family)</span>
-        <input v-model.number="peakRpm" type="number" min="1" step="10" />
+        <input v-model.number="peakRpm" type="number" min="1" step="10" :aria-invalid="Boolean(inputErrors.peakRpm)" :aria-describedby="inputErrors.peakRpm ? 'ptu-input-errors' : undefined" />
       </label>
       <label>
         <span>Avg Input Tokens / Call (&le;272K)</span>
-        <input v-model.number="avgInput" type="number" min="100" step="500" />
+        <input v-model.number="avgInput" type="number" min="100" max="272000" step="500" :aria-invalid="Boolean(inputErrors.avgInput)" :aria-describedby="inputErrors.avgInput ? 'ptu-input-errors' : undefined" />
       </label>
       <label>
         <span>Avg Output Tokens / Call</span>
-        <input v-model.number="avgOutput" type="number" min="10" step="50" />
+        <input v-model.number="avgOutput" type="number" min="10" step="50" :aria-invalid="Boolean(inputErrors.avgOutput)" :aria-describedby="inputErrors.avgOutput ? 'ptu-input-errors' : undefined" />
       </label>
       <label>
         <span>Cached Input Share (%)</span>
-        <input v-model.number="cacheHitPct" type="number" min="0" max="98" step="5" />
+        <input v-model.number="cacheHitPct" type="number" min="0" max="98" step="5" :aria-invalid="Boolean(inputErrors.cacheHitPct)" :aria-describedby="inputErrors.cacheHitPct ? 'ptu-input-errors' : undefined" />
       </label>
       <label v-if="spec.regime === 'gpt6'">
         <span>Steady-State Read/Write Ratio (k:1)</span>
-        <input v-model.number="rwRatio" type="number" min="1" max="100" step="1" />
+        <input v-model.number="rwRatio" type="number" min="1" max="100" step="1" :aria-invalid="Boolean(inputErrors.rwRatio)" :aria-describedby="inputErrors.rwRatio ? 'ptu-input-errors' : undefined" />
       </label>
     </div>
 
-    <div class="ptu-results">
+    <div v-if="!calc" id="ptu-input-errors" class="ptu-input-errors" role="alert">
+      <strong>Estimate unavailable. Correct these inputs:</strong>
+      <ul>
+        <li v-for="(message, key) in inputErrors" :key="key">{{ message }}</li>
+      </ul>
+    </div>
+
+    <div v-if="calc" class="ptu-results">
       <div class="ptu-card highlight">
         <span class="k">With {{ calc.effectiveHitPct }}% Cached Input<template v-if="calc.isCapped"> (max @ {{ rwRatio }}:1 R/W)</template></span>
         <div class="v">{{ calc.depCached }} PTUs</div>
@@ -397,7 +456,7 @@ onMounted(() => {
       </div>
     </div>
 
-    <div class="ptu-bars">
+    <div v-if="calc" class="ptu-bars">
       <div class="ptu-bar-row">
         <div class="ptu-bar-meta">
           <span><strong>Tuned Prefix Architecture</strong> ({{ calc.effectiveHitPct }}% cached share)</span>
@@ -421,7 +480,7 @@ onMounted(() => {
     <p class="ptu-note">
       <strong>SKU Breakpoint Rule:</strong>
       <span v-if="spec.ptuBreakpoints">
-        <code>{{ spec.id }}</code> supports <strong>explicit breakpoints on PTU-M</strong>; cached reads weigh <code>{{ spec.readWeight }}x</code> and writes <code>{{ spec.writeWeight }}x</code>.
+        <code>{{ spec.id }}</code> supports <strong>explicit breakpoints on PTU-M</strong>; cached reads weigh <code>{{ spec.readWeight }}x</code> and writes <code>{{ spec.writeWeight }}x</code> (30-minute TTL; 12-hour writes weigh <code>2.5x</code> and are not modeled here).
       </span>
       <span v-else>
         <code>{{ spec.id }}</code> on <strong>PTU-M does NOT support explicit breakpoints</strong> (omit <code>prompt_cache_breakpoint</code> on PTU leg; rely on deterministic Pos 1–6 ordering + sharded <code>prompt_cache_key</code>). Cached tokens deduct <strong>100%</strong> from PTU draw.
@@ -493,10 +552,22 @@ onMounted(() => {
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
 }
-.ptu-share-btn:hover,
-.ptu-copy-btn:hover {
+.ptu-share-btn:hover:not(:disabled),
+.ptu-copy-btn:hover:not(:disabled) {
   background: var(--vp-c-brand-1);
   color: #fff;
+}
+.ptu-share-btn:disabled,
+.ptu-copy-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.ptu-input-errors {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-left: 3px solid #d97706;
+  background: var(--vp-c-bg);
+  font-size: 0.8rem;
 }
 .ptu-star-bar {
   display: flex;

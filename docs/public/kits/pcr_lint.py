@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """PCR001-PCR006 Static Prompt-Caching Readiness Linter (Python AST + Regex).
 
-Zero-dependency CLI scanner for GPT-5.6, GPT-6, and GPT-6.1 migrations.
+Zero-dependency CLI scanner for GPT-5.6, GPT-6, and newer migrations.
 Last verified: 2026-11-18 21:21 PST
 Usage:
     python pcr_lint.py ./src
@@ -24,7 +24,13 @@ SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "__pycache__", "dist", "bu
 TARGET_EXTS = {".py", ".ts", ".js", ".cs"}
 
 VOLATILE_TOKENS_RE = re.compile(
-    r"\b(datetime\.now|datetime\.utcnow|DateTime\.UtcNow|Date\.now|time\.time|uuid4|request_timestamp|req_ctx|request_ctx)\b"
+    r"\b(?:datetime\.now|datetime\.utcnow|datetime\.today|date\.today|DateTime\.Now|DateTime\.UtcNow|DateTimeOffset\.(?:Now|UtcNow)"
+    r"|Date\.now|time\.time|uuid4|uuidv4|request_timestamp|req_ctx|request_ctx)\b"
+    r"|\bnew Date\(\)|\bGuid\.NewGuid\(|\brandomUUID\("
+)
+INSTRUCTIONS_KEY_RE = re.compile(r"\binstructions[\"']?\s*[:=]\s*")
+LLM_CALL_SUFFIXES = tuple(
+    f"{resource}.{method}" for resource in ("responses", "completions") for method in ("create", "stream", "parse")
 )
 DYNAMIC_KEY_RE = re.compile(
     r"(user_id|request_id|uuid4|trace_id|engagement_id|engagement_code|matter_id|client_id|cost_center)",
@@ -42,15 +48,37 @@ class Finding:
     message: str
 
 
+INSTRUCTIONS_MESSAGE = "Live timestamp/UUID in instructions; keep the system prompt static and send volatile values last."
+
+
+def instruction_values(node: ast.AST) -> list[ast.expr]:
+    """Expressions assigned to `instructions` as a call argument, variable/attribute, or dict key."""
+    if isinstance(node, ast.Call):
+        return [kw.value for kw in node.keywords if kw.arg == "instructions"]
+    if isinstance(node, (ast.Assign, ast.AnnAssign)) and node.value is not None:
+        targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+        if any(getattr(t, "id", getattr(t, "attr", None)) == "instructions" for t in targets):
+            return [node.value]
+    if isinstance(node, ast.Dict):
+        return [v for k, v in zip(node.keys, node.values) if isinstance(k, ast.Constant) and k.value == "instructions"]
+    return []
+
+
 def scan_python_ast(path: Path, source: str) -> list[Finding]:
     findings: list[Finding] = []
+    rel = path.as_posix()
     try:
         tree = ast.parse(source, filename=str(path))
-    except SyntaxError:
-        return findings
+    except (SyntaxError, ValueError) as error:
+        line = getattr(error, "lineno", None) or 1
+        return [Finding("PCR000", rel, line, "Python file could not be parsed, so AST rules did not run on it.")]
 
-    rel = path.as_posix()
     for node in ast.walk(tree):
+        # PCR002: Volatile values in an `instructions` system prompt
+        for value in instruction_values(node):
+            if hasattr(ast, "unparse") and VOLATILE_TOKENS_RE.search(ast.unparse(value)):
+                findings.append(Finding("PCR002", rel, value.lineno, INSTRUCTIONS_MESSAGE))
+
         if not isinstance(node, ast.Call):
             continue
 
@@ -58,15 +86,15 @@ def scan_python_ast(path: Path, source: str) -> list[Finding]:
         call_src = ast.unparse(node) if hasattr(ast, "unparse") else ""
         kw_names = {kw.arg: kw.value for kw in node.keywords if kw.arg}
 
-        # PCR001: Missing or per-user/request prompt_cache_key on responses/chat.completions create
-        if func_src.endswith(("responses.create", "completions.create")):
+        # PCR001: Missing or per-user/request prompt_cache_key (responses.stream(response_id=...) only resumes output)
+        if func_src.endswith(LLM_CALL_SUFFIXES) and "response_id" not in kw_names:
             if "prompt_cache_key" not in kw_names:
                 findings.append(
                     Finding(
                         "PCR001",
                         rel,
                         node.lineno,
-                        "LLM create() call omits prompt_cache_key (required for deterministic GPT-5.6+ routing).",
+                        "LLM call omits prompt_cache_key (readiness gate C6: set a stable, sharded key).",
                     )
                 )
             else:
@@ -111,6 +139,30 @@ def scan_python_ast(path: Path, source: str) -> list[Finding]:
     return findings
 
 
+def value_expression(source: str, start: int) -> str:
+    """The expression at `start`, ending at a top-level `,` `;` `}` or line end (strings and brackets stay whole)."""
+    depth, quote, i = 0, "", start
+    while i < len(source):
+        char = source[i]
+        if quote:
+            if char == "\\":
+                i += 1
+            elif char == quote:
+                quote = ""
+        elif char in "\"'`":
+            quote = char
+        elif char in "([{":
+            depth += 1
+        elif char in ")]}":
+            if depth == 0:
+                break
+            depth -= 1
+        elif depth == 0 and (char in ",;" or (char == "\n" and not source[start:i].rstrip().endswith("+"))):
+            break
+        i += 1
+    return source[start:i]
+
+
 def scan_text_patterns(path: Path, source: str) -> list[Finding]:
     findings: list[Finding] = []
     rel = path.as_posix()
@@ -152,6 +204,13 @@ def scan_text_patterns(path: Path, source: str) -> list[Finding]:
                 )
             )
 
+    # PCR002: Volatile values in an `instructions` prompt outside Python (Python is checked via the AST)
+    if path.suffix.lower() != ".py":
+        for match in INSTRUCTIONS_KEY_RE.finditer(source):
+            if VOLATILE_TOKENS_RE.search(value_expression(source, match.end())):
+                line_no = source.count("\n", 0, match.start()) + 1
+                findings.append(Finding("PCR002", rel, line_no, INSTRUCTIONS_MESSAGE))
+
     # PCR006: Logs prompt_tokens or usage.input_tokens without reading cached_tokens anywhere in the wrapper module
     has_usage_tokens = "prompt_tokens" in source or bool(re.search(r"\busage\.input_tokens\b", source))
     if has_usage_tokens and "cached_tokens" not in source:
@@ -180,7 +239,7 @@ def scan_path(target: Path) -> list[Finding]:
     ]
     all_findings: list[Finding] = []
     for f in sorted(files):
-        text = f.read_text(encoding="utf-8", errors="ignore")
+        text = f.read_text(encoding="utf-8-sig", errors="ignore")
         if f.suffix.lower() == ".py":
             all_findings.extend(scan_python_ast(f, text))
         all_findings.extend(scan_text_patterns(f, text))

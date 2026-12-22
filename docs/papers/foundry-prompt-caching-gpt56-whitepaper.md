@@ -36,7 +36,7 @@ description: Consolidated single-page architecture white paper covering stateles
 ## 01 · Executive Summary & Core Questions {#sec-01}
 
 ::: info Scope Boundary: How This White Paper Complements Microsoft Learn & Azure Architecture Center
-This paper **does not duplicate or replace** [Microsoft Learn's Prompt Caching specification](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching) or the [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/). Product facts are cited directly back to Microsoft Learn (<span class="ev-badge ev-m">[M]</span>), and matured patterns graduate upstream into AAC via Stage 4B. What this white paper adds is the **Customer-Zero cross-service cutover layer**: `Pos 1–6` stateless agent prefix engineering, the APIM + GPT-5.6 PTU-M SKU-rewriting seam, regulated ethical-wall &amp; `71%` filing-cliff TCO math, and executable CI (`pcr_lint.py`), 2-pass DeepEval, and App Insights KQL release gates (`C1–C15`).
+This paper **does not duplicate or replace** [Microsoft Learn's Prompt Caching specification](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching) or the [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/). Product facts are cited directly back to Microsoft Learn (<span class="ev-badge ev-m">[M]</span>), and matured patterns graduate upstream into AAC via Stage 4B. What this white paper adds is the **Customer-Zero cross-service cutover layer**: `Pos 1–6` stateless agent prefix engineering, the APIM + GPT-5.6 PTU-M SKU-rewriting seam, regulated ethical-wall &amp; `71%` filing-cliff TCO model (vs. peak-sized PTUs), and executable CI (`pcr_lint.py`), 2-pass DeepEval, and App Insights KQL release gates (`C1–C15`).
 :::
 
 Enterprise AI applications—such as **rubric-scoring / control-evaluation agents** and multi-node document-review workflows—assemble multi-thousand-token prompts combining system policies, skill catalogs, tool schemas, workspace context cards, and retrieved grounding evidence. Migrating these workloads from `gpt-4.x` or `o3-mini` to **GPT-5.6, GPT-6, and GPT-6.1** without explicit prefix engineering causes cache misses, a **2.56× spike in deployed PTU draw** (`170 → 435 PTUs` at the 5-PTU increment; `2.60×` raw TPM), higher time-to-first-token (TTFT) latency, and unamortized cache-write charges.
@@ -134,9 +134,11 @@ Azure OpenAI evaluates the rendered prefix in strict wire order: **(1)** structu
 | `gpt-6-luna` (2026-09-22) | **59,400** | `15` \| `15` | `5` \| `5` | Normalized weights: input `1.0`, cached read `0.1`, write `1.25`, output `5.0`. |
 | `gpt-6-sol` (2026-09-22) | **3,000** | `15` \| `15` | `5` \| `5` | Normalized weights: input `1.0`, cached read `0.1`, write `1.25`, output `5.0`. |
 | `gpt-6.1-sol` (2026-09-29) | **3,000** | `15` \| `25` | `5` \| `25` | Normalized weights: input `1.0`, **cached read `0.05`**, write `1.25`, output `5.0`. |
+| `gpt-6.2-sol` (2026-11-17) | **2,950** | `15` \| `25` | `5` \| `25` | Normalized weights: input `1.0`, **cached read `0.05`**, write `1.25`, output `5.0`. |
+| `gpt-6.2-astra` (2026-11-17) | **750** | `15` \| `25` | `5` \| `25` | Normalized weights: input `1.0`, **cached read `0.05`**, write `1.25`, output `5.0`. |
 
 - **Regime 1 — Pre-GPT-6 (incl. GPT-5.6):** `Normalized TPM = Input TPM × (1 − Cache Rate) + (6 × Output TPM)`. At `100 RPM`, `10,000` input tokens, and `500` output tokens on `gpt-5.6-terra` (`3,000` Input TPM/PTU): **80% cache hit** = `500,000` Norm TPM → **170 PTUs** vs. **0% cache hit** = `1,300,000` Norm TPM → **435 PTUs** (**2.56× spike**).
-- **Regime 2 — GPT-6 & GPT-6.1 (`<=272K`):** `Normalized TPM = (Uncached × 1.0) + (Cached Read × w_read) + (Cache Write × 1.25) + (Output × 5.0)`, where each input token is counted in exactly one category (`>272K` long-context weights double input/cache weights and use `7.5x` output).
+- **Regime 2 — GPT-6, 6.1 & 6.2 (`<=272K`):** `Normalized TPM = (Uncached × 1.0) + (Cached Read × w_read) + (Cache Write × 1.25) + (Output × 5.0)`, where each input token is counted in exactly one category (`>272K` long-context weights double input/cache weights and use `7.5x` output).
 
 <div class="no-print">
   <PtuCalculator />
@@ -316,10 +318,10 @@ Copy-ready PR template available at [`C1–C15` Migration Readiness PR Checklist
 | **C7** | `ALL` | Deterministic key sharding (`0..N-1`, `N = ceil(RPM / 12)`) active for nodes exceeding `~15 RPM`. | Layer 5 load test |
 | **C8** | `STD / 6+` | Explicit `prompt_cache_breakpoint` placed after Pos 3 (`>=1,024t`) and optionally Pos 4 (`<=4` writes). | `PCR005` wire check |
 | **C9** | `PTU 5.6` | GPT-5.6 PTU-M leg strips unsupported breakpoint/options fields while preserving `prompt_cache_key`. | APIM / SKU adapter |
-| **C10** | `ALL` | `prompt_cache_options.ttl` (`30m` vs `12h`), `reasoning.context` (`current_turn` vs `all_turns`), and `R/W >=10:1` verified. | Layer 2 eval report |
+| **C10** | `ALL` | `prompt_cache_options.ttl` (`30m` vs `12h`), `reasoning.context` (`current_turn` vs `all_turns`), and removal of `prompt_cache_retention` verified. | Layer 2 eval report |
 | **C11** | `ALL` | `cached_tokens`, `cache_write_tokens`, `prompt_cache_key`, and TTFT emitted via metadata-only OTel spans. | `PCR006` / Layer 7 |
-| **C12** | `ALL` | 2-pass DeepEval golden set (50–200 cases) passes hit rate `>=80%`, share `>=60%`, TTFT, and quality parity. | 2-pass eval report |
-| **C13** | `ALL` | Peak concurrency load test passes below `60–70%` PTU queuing saturation with zero unexpected HTTP `429`s. | Load report |
+| **C12** | `ALL` | 2-pass DeepEval golden set (50–200 cases) passes hit rate `>=80%`, share `>=60%`, `R/W >=10:1`, TTFT, and quality parity. | 2-pass eval report |
+| **C13** | `ALL` | Peak concurrency load test passes below `60–70%` PTU queuing saturation with zero cache degradation and zero unexpected HTTP `429`s. | Load report |
 | **C14** | `ALL` | PTU capacity model updated from measured `DeployPeakNormTPM` and model-specific normalized weights. | FinOps PTU sheet |
 | **C15** | `ALL` | Readiness record verified and signed off across architecture, platform, and capacity workstreams. | Release sign-off |
 

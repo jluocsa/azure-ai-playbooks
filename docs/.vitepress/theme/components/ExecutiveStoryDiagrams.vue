@@ -371,7 +371,7 @@ const id = (suffix: string) => `esd-${uid}-${suffix}`
     <svg viewBox="0 0 1360 416" role="img" :aria-labelledby="`${id('t3')} ${id('d3')}`">
       <title :id="id('t3')">Playbook 01 Architecture Summary Flow</title>
       <desc :id="id('d3')">
-        Shows 1 Upgrade Trigger to GPT-5.6 and GPT-6, 2 Hidden Trap where volatile prefix tokens cause a 2.56x capacity spike, 3 Architecture Fix placing stable instructions first with overflow routing, 4 CI and Live Gates blocking regressions, and 5 Proven Result avoiding the 2.56x spike and saving 71 percent seasonal TCO.
+        Shows 1 Upgrade Trigger to GPT-5.6 and GPT-6, 2 Hidden Trap where volatile prefix tokens cause a 2.56x capacity spike, 3 Architecture Fix placing stable instructions first with overflow routing, 4 CI and Live Gates blocking regressions, and 5 Modeled Result avoiding the 2.56x spike and, in a seasonal example, costing 71 percent less than peak-sized PTUs.
       </desc>
       <defs>
         <linearGradient :id="id('bg')" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -447,7 +447,7 @@ const id = (suffix: string) => `esd-${uid}-${suffix}`
           <tspan fill="var(--sd-title-1)">Stopping the </tspan>
           <tspan fill="var(--sd-title-accent)">Model-Upgrade Capacity Spike</tspan>
         </text>
-        <text x="34" y="97" font-size="12.6" fill="var(--sd-subtitle)">End-to-end cutover path from GPT-4 / o3-mini retirement to 80%+ KV cache reuse and 71% peak-season savings</text>
+        <text x="34" y="97" font-size="12.6" fill="var(--sd-subtitle)">End-to-end cutover path from GPT-4 / o3-mini retirement to 80%+ KV cache reuse, with modeled seasonal savings</text>
 
         <rect x="854" y="22" width="472" height="72" rx="11" fill="var(--sd-legend-bg)" style="fill-opacity: var(--sd-legend-op)" stroke="var(--sd-legend-border)" stroke-width="1.2" />
         <text x="872" y="39" font-size="9.6" font-weight="700" letter-spacing="0.9" fill="var(--sd-legend-kicker)">CUTOVER FLOW LEGEND</text>
@@ -533,10 +533,10 @@ const id = (suffix: string) => `esd-${uid}-${suffix}`
           <rect x="1084" y="134" width="224" height="4.5" rx="2" fill="var(--sd-emerald)" />
           <rect x="1100" y="150" width="64" height="19" rx="9.5" fill="var(--sd-emerald-soft)" stroke="var(--sd-emerald)" stroke-opacity="0.6" stroke-width="1" />
           <text x="1132" y="163" text-anchor="middle" font-size="9.6" font-weight="700" letter-spacing="0.7" fill="var(--sd-emerald-text)">STEP 05</text>
-          <text x="1100" y="191" font-size="15" font-weight="700" fill="var(--sd-text-1)">Proven Result</text>
+          <text x="1100" y="191" font-size="15" font-weight="700" fill="var(--sd-text-1)">Modeled Result</text>
           <text x="1100" y="216" font-size="11.6" fill="var(--sd-text-2)">• 2.56× PTU spike avoided</text>
-          <text x="1100" y="236" font-size="11.6" fill="var(--sd-text-2)">• 71% peak-season TCO</text>
-          <text x="1110" y="256" font-size="11.6" fill="var(--sd-text-2)">saved via spillover</text>
+          <text x="1100" y="236" font-size="11.6" fill="var(--sd-text-2)">• 71% below peak-sized</text>
+          <text x="1110" y="256" font-size="11.6" fill="var(--sd-text-2)">PTUs, seasonal case</text>
           <rect x="1100" y="292" width="114" height="22" rx="6" fill="var(--sd-emerald-soft)" stroke="var(--sd-emerald)" stroke-opacity="0.6" stroke-width="0.9" />
           <text x="1157" y="307" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--sd-emerald-text)">Cutover Ready</text>
         </g>
@@ -558,7 +558,7 @@ const id = (suffix: string) => `esd-${uid}-${suffix}`
     <svg viewBox="0 0 1360 450" role="img" :aria-labelledby="`${id('t4')} ${id('d4')}`">
       <title :id="id('t4')">Connected Three-Playbook Enterprise AI Architecture Series</title>
       <desc :id="id('d4')">
-        Playbook 01 Model Efficiency and Capacity (Live v1.0), Playbook 02 API Gateway and Overflow Routing (Chartered), and Playbook 03 Multi-Region Continuity and Failover (Chartered) converge into One Production-Ready Enterprise AI Foundation.
+        Playbook 01 Model Efficiency and Capacity (Live v1.0), Playbook 02 API Gateway and Overflow Routing (Live v2.0 in the companion hub), and Playbook 03 Multi-Region Continuity and Failover (Live v2.0 in the companion hub) converge into One Production-Ready Enterprise AI Foundation.
       </desc>
       <defs>
         <linearGradient :id="id('bg')" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -628,9 +628,9 @@ const id = (suffix: string) => `esd-${uid}-${suffix}`
         <circle cx="878" cy="57" r="4.5" fill="var(--sd-teal)" />
         <text x="890" y="61" font-size="11.2" fill="var(--sd-text-2)">Playbook 01 (Live v1.0)</text>
         <circle cx="1084" cy="57" r="4.5" fill="var(--sd-blue)" />
-        <text x="1096" y="61" font-size="11.2" fill="var(--sd-text-2)">Playbook 02 (Chartered)</text>
+        <text x="1096" y="61" font-size="11.2" fill="var(--sd-text-2)">Playbook 02 (Live v2.0, Hub)</text>
         <circle cx="878" cy="79" r="4.5" fill="var(--sd-amber)" />
-        <text x="890" y="83" font-size="11.2" fill="var(--sd-text-2)">Playbook 03 (Chartered)</text>
+        <text x="890" y="83" font-size="11.2" fill="var(--sd-text-2)">Playbook 03 (Live v2.0, Hub)</text>
         <circle cx="1084" cy="79" r="4.5" fill="var(--sd-emerald)" />
         <text x="1096" y="83" font-size="11.2" fill="var(--sd-text-2)">Unified Production Stack</text>
 
@@ -654,7 +654,7 @@ const id = (suffix: string) => `esd-${uid}-${suffix}`
           <text x="72" y="242" font-size="14.5" font-weight="700" fill="var(--sd-text-1)">Playbook 02 · API Gateway Traffic Control &amp; Overflow Routing</text>
           <text x="72" y="266" font-size="11.8" fill="var(--sd-text-2)">Route bursts across Azure AI pools &amp; spill over cleanly when reserved quota fills</text>
           <rect x="696" y="228" width="104" height="24" rx="12" fill="var(--sd-blue-soft)" stroke="var(--sd-blue)" stroke-opacity="0.65" stroke-width="1" />
-          <text x="748" y="244" text-anchor="middle" font-size="10.2" font-weight="700" letter-spacing="0.5" fill="var(--sd-blue-text)">CHARTERED</text>
+          <text x="748" y="244" text-anchor="middle" font-size="10.2" font-weight="700" letter-spacing="0.5" fill="var(--sd-blue-text)">LIVE v2.0</text>
         </g>
 
         <!-- Track 3 -->
@@ -664,7 +664,7 @@ const id = (suffix: string) => `esd-${uid}-${suffix}`
           <text x="72" y="324" font-size="14.5" font-weight="700" fill="var(--sd-text-1)">Playbook 03 · Multi-Region Continuity, Residency &amp; Failover Drills</text>
           <text x="72" y="348" font-size="11.8" fill="var(--sd-text-2)">Keep regulated AI apps running across regions within agreed recovery targets</text>
           <rect x="696" y="310" width="104" height="24" rx="12" fill="var(--sd-amber-soft)" stroke="var(--sd-amber)" stroke-opacity="0.65" stroke-width="1" />
-          <text x="748" y="326" text-anchor="middle" font-size="10.2" font-weight="700" letter-spacing="0.5" fill="var(--sd-amber-text)">CHARTERED</text>
+          <text x="748" y="326" text-anchor="middle" font-size="10.2" font-weight="700" letter-spacing="0.5" fill="var(--sd-amber-text)">LIVE v2.0</text>
         </g>
 
         <!-- Clean 3-to-1 Convergence Bus -->

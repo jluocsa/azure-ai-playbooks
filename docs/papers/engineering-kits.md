@@ -25,14 +25,14 @@ The Python and KQL artifacts below are rendered directly from the live kit files
 
 Zero-dependency Python 3 AST + regex scanner checking Python, TypeScript, JavaScript, and C# codebases for:
 
-- **`PCR001`:** Missing `prompt_cache_key` or high-cardinality `user_id` / `request_id` / `uuid4` / `engagement_id` / `matter_id` / `client_id` / `cost_center` key interpolation on `responses.create` / `completions.create`.
-- **`PCR002`:** Live timestamps, UUIDs, or per-request context (`req_ctx`) injected near leading `system` / `developer` prompts.
+- **`PCR001`:** Missing `prompt_cache_key` (readiness gate `C6`) or high-cardinality `user_id` / `request_id` / `uuid4` / `engagement_id` / `matter_id` / `client_id` / `cost_center` key interpolation on `responses` / `completions` `create`, `stream`, or `parse` calls.
+- **`PCR002`:** Live timestamps, UUIDs, or per-request context (`req_ctx`) injected near leading `system` / `developer` prompts or into `instructions`.
 - **`PCR003`:** `json.dumps(...)` on tool, schema, context, card, rubric, or taxonomy objects without `sort_keys=True`.
 - **`PCR004`:** Dynamic `rag_chunks` / `search_results` placed ahead of static policy or domain methodology.
 - **`PCR005`:** Deprecated `prompt_cache_retention` on GPT-5.6+ or `prompt_cache_breakpoint` targeting GPT-5.6 PTU-M.
 - **`PCR006`:** Wrapper modules reading `prompt_tokens` or `usage.input_tokens` without extracting `cached_tokens`.
 
-The Python kit runs AST checks for `PCR001`, `PCR003`, and deprecated `prompt_cache_retention` (`PCR005`) only on `.py` files. Its other checks use text patterns across `.py`, `.ts`, `.js`, and `.cs`. `PCR000` reports a nonexistent scan target instead of returning a clean result.
+The Python kit runs AST checks for `PCR001`, `PCR003`, deprecated `prompt_cache_retention` (`PCR005`), and `instructions` prompts (`PCR002`) only on `.py` files. Its other checks use text patterns across `.py`, `.ts`, `.js`, and `.cs`. `PCR000` reports a nonexistent scan target or an unparseable Python file instead of returning a clean result.
 
 ### Run in Local Dev or Pull-Request CI
 
@@ -63,7 +63,7 @@ This is not a replacement for the Python kit or its GitHub Action. It covers onl
 
 ## 2. Two-Regime Application Insights KQL Release Gate {#kql-release-gate}
 
-Evaluates 24-hour `AppDependencies` OpenTelemetry spans across both **pre-GPT-6** (`5.6` / `5.4`: `0%` cached PTU draw, `6x` output) and **GPT-6 / GPT-6.1** (`0.10x` / `0.05x` cached read, `1.25x` write, `5.0x` output), reporting:
+Evaluates 24-hour `AppDependencies` OpenTelemetry spans across both **pre-GPT-6** (cached reads draw `0` PTU; output `4x`/`6x`/`8x` by generation) and **GPT-6 / 6.1 / 6.2** (`0.10x` / `0.05x` cached read, `1.25x`/`2.5x` write, `5.0x` output, long-context weights above `272K`). Unrecognized model names report `FAIL_UNKNOWN_MODEL` instead of being sized with the wrong weights. It reports:
 
 - **`DeployPeakNormTPM` & `DeployP95NormTPM`:** Coincident 1-minute normalized TPM across *all* calls hitting `(model_name, sku)`—including `<1,024`-token routers and unkeyed calls—to right-size PTU capacity.
 - **`HitRatePct`, `CachedSharePct`, `ReadWriteRatio`, `TTFT_p95_ms`, `ShardPeakNormTPM` & `GateStatus`:** Per-node, per-shard cache efficiency against the recommended release SLOs (`>=80%` hit rate, `>=60%` cached share, `>=10:1` R/W ratio).

@@ -172,6 +172,7 @@ Migrate `regulated-advisory-workbench` to **`gpt-6-sol` (`2026-09-22`) Data Zone
 
 - **Positive:** Saves `71%` annual TCO vs. peak-sized cached PTUs (`87%` vs. un-tuned), satisfies zero-client-cache isolation on clean-room tiers inside one Data Zone pool, and preserves cross-engagement `T0` cache hits alongside granular cost-center chargeback.
 - **Negative / Operational Cost:** Requires `Pos 1–6` middleware refactoring with `sort_keys=True` tool serialization, APIM `429 Retry-After` pool + header-stripping policy maintenance, and a metadata-only workpaper lineage store (`C-WP4`).
+- **Cost trade-off:** At the same example prices, Standard PAYG alone would be about `$156,816` for this volume ([profile, row 4](/playbooks/prompt-caching/profiles/regulated-multi-engagement#3-seasonal-filing-cliff-deal-sprint-ptu-economics)); PTU is chosen for latency and guaranteed capacity, not lowest cost.
 
 | Control ID | Verification Mechanism / Kit | Customer Repo Evidence Target |
 | :--- | :--- | :--- |

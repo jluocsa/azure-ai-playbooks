@@ -40,8 +40,8 @@ const kpis = [
   },
   {
     metric: '71%',
-    unit: 'Seasonal TCO Saved',
-    detail: '110-PTU baseline reservation paired with APIM 429 Standard PAYG spillover across 4× statutory filing cliffs.',
+    unit: 'Below Peak-Sized PTUs',
+    detail: 'Modeled: 110-PTU baseline with APIM 429 spillover to Standard across 4× filing cliffs. PAYG alone can cost less at low use.',
   },
   {
     metric: 'PCR 01–06',
@@ -116,10 +116,10 @@ const catalog = [
     badgeTone: 'charter',
     title: 'Playbooks 02 (APIM Gateway) & 03 (Multi-Region BCP)',
     summary:
-      'Chartered multi-author tracks covering Multi-Backend Foundry APIM circuit breakers, SSE streaming safety, Data Zone vs. Regional PTU residency, and failover game-day drills.',
-    tags: ['APIM Pools', 'BCP / DR', 'Open for Track Leads'],
+      'Now published in the companion Enterprise Azure AI Hub: Multi-Backend Foundry APIM circuit breakers, SSE streaming safety, Data Zone vs. Regional PTU residency, and failover game-day drills.',
+    tags: ['APIM Pools', 'BCP / DR', 'Live v2.0 on Hub'],
     href: '/playbooks/series-charters/',
-    cta: 'Review Series Charters',
+    cta: 'Open Playbooks 02 & 03',
     icon: 'network',
   },
 ]
