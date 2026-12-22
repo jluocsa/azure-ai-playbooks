@@ -31,6 +31,7 @@ VOLATILE_TOKENS_RE = re.compile(
 )
 INSTRUCTIONS_KEY_RE = re.compile(r"\b[Ii]nstructions[\"']?\s*[:=]\s*")  # also C#'s `Instructions =`
 CONTINUATION_RE = re.compile(r"\s*\+")
+PLAIN_STRING_RE = re.compile(r"\"(?:\\.|[^\"\\\n])*\"|'(?:\\.|[^'\\\n])*'")
 LLM_CALL_SUFFIXES = tuple(
     f"{resource}.{method}" for resource in ("responses", "completions") for method in ("create", "stream", "parse")
 )
@@ -151,12 +152,16 @@ def scan_python_ast(path: Path, source: str) -> list[Finding]:
     return findings
 
 
-def scan_literal(source: str, start: int, opener: str) -> tuple[str, int]:
+def scan_literal(source: str, start: int, opener: str, verbatim: bool = False) -> tuple[str, int]:
     """The code inside the literal that opens at `start`, and the index after it. `opener` begins an interpolation."""
     quote = '"""' if source.startswith('"""', start) else source[start]
     holes, text, i = [], "", start + len(quote)
-    while i < len(source) and not source.startswith(quote, i):
-        if source[i] == "\\" and quote != '"""':
+    while i < len(source):
+        if verbatim and source.startswith('""', i):  # escaped quote in C# @"..."
+            i += 2
+        elif source.startswith(quote, i):
+            break
+        elif source[i] == "\\" and not verbatim and quote != '"""':
             text += source[i : i + 2]
             i += 2
         elif opener == "{" and source.startswith("{{", i):  # escaped brace in C# $"..."
@@ -182,9 +187,16 @@ def scan_code(source: str, i: int, top_level: bool = False) -> tuple[str, int]:
     while i < len(source):
         char = source[i]
         if char in "\"'`":
-            opener = "${" if char == "`" else "{" * source[max(0, i - 2) : i].count("$")
-            literal, i = scan_literal(source, i, opener)
-            code += literal
+            head = source[max(0, i - 4) : i]
+            prefix = head[len(head.rstrip("$@")) :]  # C#'s $, $@, @$ or $$
+            # A quote with no partner on its line isn't a string (e.g. it sits in a regex), so keep it as code
+            if char == "`" or "@" in prefix or PLAIN_STRING_RE.match(source, i):
+                opener = "${" if char == "`" else "{" * prefix.count("$")
+                literal, i = scan_literal(source, i, opener, verbatim="@" in prefix)
+                code += literal
+            else:
+                code += char
+                i += 1
         elif source.startswith("//", i):
             end = source.find("\n", i)
             i = len(source) if end < 0 else end

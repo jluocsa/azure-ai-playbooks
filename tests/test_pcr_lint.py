@@ -126,6 +126,22 @@ class PcrLintCliTest(unittest.TestCase):
             [("PCR002", 1), ("PCR002", 2)],
         )
         self.assertEqual(
+            self.lint_source(
+                "edges.ts",
+                'const a = { instructions: ctx$["request_timestamp"] };\n'
+                "const b = { instructions: s.replace(/'/g, \"\") + Date.now() };\n",
+            ),
+            [("PCR002", 1), ("PCR002", 2)],
+        )
+        self.assertEqual(
+            self.lint_source(
+                "Verbatim.cs",
+                'var a = new Options { Instructions = @"C:\\" + DateTime.UtcNow };\n'
+                'var b = new Options { Instructions = $@"Say ""hi"" {DateTime.UtcNow}" };\n',
+            ),
+            [("PCR002", 1), ("PCR002", 2)],
+        )
+        self.assertEqual(
             self.lint_source("Interp.cs", 'var a = client.AsAIAgent(instructions: $"Now {DateTime.UtcNow}");\n'),
             [("PCR002", 1)],
         )
