@@ -1,0 +1,539 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 1066" width="1360" height="1066" role="img" aria-labelledby="title desc">
+  <title id="title">Enterprise Azure AI Playbooks — Autonomous Agent Running Flow</title>
+  <desc id="desc">Two-pipeline architecture diagram showing the closed-loop Autonomous Self-Improvement Daemon (auto-improve-daemon.mjs running Phase A, Phase B hub-improver in a strict docs/** sandbox, and Phase A hub-arb-reviewer audit, atomic squash-merge, and GitHub Pages publish) alongside the privilege-separated PR Verification, Bounded Auto-Fix (hub-pr-fixer, max 2 attempts), and ARB Merge GitHub Actions pipeline (pr-agent-review-merge.yml).</desc>
+
+  <defs>
+    <linearGradient id="bg-canvas" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#051326"/>
+      <stop offset="52%" stop-color="#081e3d"/>
+      <stop offset="100%" stop-color="#0d3469"/>
+    </linearGradient>
+
+    <radialGradient id="glow-blue" cx="88%" cy="10%" r="48%">
+      <stop offset="0%" stop-color="#0078d4" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0078d4" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glow-teal" cx="12%" cy="88%" r="42%">
+      <stop offset="0%" stop-color="#0f766e" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#0f766e" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="top-ribbon" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0078d4"/>
+      <stop offset="48%" stop-color="#00b7c3"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+
+    <linearGradient id="card-default" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0e2645"/>
+      <stop offset="100%" stop-color="#091b33"/>
+    </linearGradient>
+
+    <linearGradient id="card-teal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0c343d"/>
+      <stop offset="100%" stop-color="#072128"/>
+    </linearGradient>
+
+    <linearGradient id="card-violet" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#221c4a"/>
+      <stop offset="100%" stop-color="#151231"/>
+    </linearGradient>
+
+    <linearGradient id="card-amber" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#35250f"/>
+      <stop offset="100%" stop-color="#22180a"/>
+    </linearGradient>
+
+    <linearGradient id="card-emerald" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0d352c"/>
+      <stop offset="100%" stop-color="#08231d"/>
+    </linearGradient>
+
+    <linearGradient id="card-rose" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#381623"/>
+      <stop offset="100%" stop-color="#240e17"/>
+    </linearGradient>
+
+    <linearGradient id="card-slate" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#142238"/>
+      <stop offset="100%" stop-color="#0d1728"/>
+    </linearGradient>
+
+    <pattern id="tech-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#4cc2ff" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+
+    <clipPath id="outer-clip">
+      <rect x="0" y="0" width="1360" height="1066" rx="18"/>
+    </clipPath>
+
+    <filter id="card-shadow" x="-6%" y="-10%" width="112%" height="126%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#020814" flood-opacity="0.45"/>
+    </filter>
+
+    <marker id="arr-cyan" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1.5 L9 5 L1 8.5 L3 5 Z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1.5 L9 5 L1 8.5 L3 5 Z" fill="#2dd4bf"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1.5 L9 5 L1 8.5 L3 5 Z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1.5 L9 5 L1 8.5 L3 5 Z" fill="#34d399"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1.5 L9 5 L1 8.5 L3 5 Z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1.5 L9 5 L1 8.5 L3 5 Z" fill="#f87171"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1.5 L9 5 L1 8.5 L3 5 Z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <style>
+    .sans { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Inter, "Helvetica Neue", Arial, sans-serif; }
+    .mono { font-family: "Cascadia Code", Consolas, ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .card-title { font-size: 13px; font-weight: 700; fill: #f8fafc; }
+    .card-body { font-size: 11.2px; fill: #cbd5e1; }
+    .card-sub { font-size: 10.6px; fill: #94a3b8; }
+    .zone-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.7px; }
+    .edge-label { font-size: 10px; font-weight: 700; }
+    .inv-title { font-size: 11px; font-weight: 700; letter-spacing: 0.5px; fill: #f1f5f9; }
+    .inv-body { font-size: 10.5px; fill: #94a3b8; }
+  </style>
+
+  <!-- Canvas & Studio Frame -->
+  <g clip-path="url(#outer-clip)">
+    <rect x="0" y="0" width="1360" height="1066" fill="url(#bg-canvas)"/>
+    <rect x="0" y="0" width="1360" height="1066" fill="url(#glow-blue)"/>
+    <rect x="0" y="0" width="1360" height="1066" fill="url(#glow-teal)"/>
+    <rect x="0" y="0" width="1360" height="1066" fill="url(#tech-grid)"/>
+    <rect x="0" y="0" width="1360" height="4" fill="url(#top-ribbon)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="1358.5" height="1064.5" rx="17.5" fill="none" stroke="#1e3e66" stroke-width="1.5"/>
+
+  <!-- ================= HEADER ================= -->
+  <g class="sans">
+    <rect x="30" y="22" width="388" height="24" rx="12" fill="#0b2545" stroke="#2563eb" stroke-opacity="0.6" stroke-width="1"/>
+    <circle cx="45" cy="34" r="3.5" fill="#4cc2ff"/>
+    <text x="56" y="38" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#7dd3fc">MICROSOFT FOUNDRY PLAYBOOKS · AGENT ARCHITECTURE</text>
+
+    <text x="30" y="75" font-size="27" font-weight="700" letter-spacing="-0.4">
+      <tspan fill="#ffffff">Autonomous Agent</tspan>
+      <tspan fill="#4cc2ff"> Running Flow</tspan>
+    </text>
+    <text x="30" y="98" font-size="12.8" fill="#94a3b8">Dual-pipeline closed-loop governance across hub-improver, hub-arb-reviewer &amp; hub-pr-fixer with immutable SHA binding</text>
+
+    <!-- Legend Card -->
+    <rect x="826" y="22" width="504" height="78" rx="11" fill="#071a33" fill-opacity="0.88" stroke="#1e3d66" stroke-width="1.2"/>
+    <text x="844" y="40" font-size="9.8" font-weight="700" letter-spacing="0.9" fill="#64748b">COMPONENT LEGEND</text>
+
+    <circle cx="850" cy="60" r="4.5" fill="#38bdf8"/>
+    <text x="862" y="64" font-size="11.2" fill="#cbd5e1">Orchestrator / Triggers</text>
+    <circle cx="1018" cy="60" r="4.5" fill="#2dd4bf"/>
+    <text x="1030" y="64" font-size="11.2" fill="#cbd5e1">hub-improver (docs/**)</text>
+    <circle cx="1186" cy="60" r="4.5" fill="#a78bfa"/>
+    <text x="1198" y="64" font-size="11.2" fill="#cbd5e1">hub-arb-reviewer</text>
+
+    <circle cx="850" cy="84" r="4.5" fill="#fbbf24"/>
+    <text x="862" y="88" font-size="11.2" fill="#cbd5e1">hub-pr-fixer (Max 2x)</text>
+    <circle cx="1018" cy="84" r="4.5" fill="#34d399"/>
+    <text x="1030" y="88" font-size="11.2" fill="#cbd5e1">Merge &amp; Live Pages</text>
+    <circle cx="1186" cy="84" r="4.5" fill="#f87171"/>
+    <text x="1198" y="88" font-size="11.2" fill="#cbd5e1">Hard Stop / Reject</text>
+  </g>
+
+  <!-- ================= PIPELINE 1: AUTONOMOUS SELF-IMPROVEMENT LOOP ================= -->
+  <g class="sans">
+    <rect x="30" y="116" width="1300" height="492" rx="14" fill="#06172e" fill-opacity="0.82" stroke="#1e3d66" stroke-width="1.3"/>
+    <path d="M 30 130 Q 30 116 44 116 H 1316 Q 1330 116 1330 130 V 150 H 30 Z" fill="#0b2342"/>
+    <line x1="30" y1="150" x2="1330" y2="150" stroke="#1e3d66" stroke-width="1"/>
+
+    <rect x="44" y="123" width="84" height="20" rx="5" fill="#0078d4"/>
+    <text x="86" y="136.5" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="0.6" fill="#ffffff">PIPELINE 1</text>
+    <text x="140" y="137.5" font-size="13.5" font-weight="700" fill="#f8fafc">Closed-Loop Autonomous Self-Improvement Daemon</text>
+    <text x="1314" y="137" text-anchor="end" class="mono" font-size="11" fill="#7dd3fc">scripts/auto-improve-daemon.mjs · Phase A → Phase B → Phase A</text>
+
+    <!-- Row 1A: Entrypoints & Guards -->
+    <!-- T1 -->
+    <g filter="url(#card-shadow)">
+      <rect x="48" y="164" width="298" height="86" rx="9" fill="url(#card-default)" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.2"/>
+      <rect x="48" y="164" width="298" height="3.5" rx="2" fill="#38bdf8"/>
+      <text x="62" y="186" class="card-title">Triggers &amp; Schedulers</text>
+      <text x="62" y="204" class="card-body">• OS Watchdog (15m): auto-improve-service.mjs</text>
+      <text x="62" y="220" class="card-body">• CLI: agent:once | --improve-only | --review-only</text>
+      <text x="62" y="236" class="card-body">• GH Actions Cron (0 * * * *): hourly workflow</text>
+    </g>
+
+    <path d="M 346 207 H 374" stroke="#38bdf8" stroke-width="1.8" fill="none" marker-end="url(#arr-cyan)"/>
+
+    <!-- G1 -->
+    <g filter="url(#card-shadow)">
+      <rect x="378" y="164" width="282" height="86" rx="9" fill="url(#card-default)" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.2"/>
+      <rect x="378" y="164" width="282" height="3.5" rx="2" fill="#38bdf8"/>
+      <text x="392" y="186" class="card-title">Lock, Pause &amp; 24h Cap Guards</text>
+      <text x="392" y="204" class="card-body">• Atomic lock: .git/auto-improve.lock</text>
+      <text x="392" y="220" class="card-body">• Pause: .paused / PAUSE_AUTO_IMPROVE</text>
+      <text x="392" y="236" class="card-body">• 24h cap: max 2 auto-merges (fail-closed)</text>
+    </g>
+
+    <path d="M 660 207 H 696" stroke="#38bdf8" stroke-width="1.8" fill="none" marker-end="url(#arr-cyan)"/>
+    <text x="678" y="199" text-anchor="middle" class="edge-label" fill="#7dd3fc">Clear</text>
+
+    <!-- PA0 -->
+    <g filter="url(#card-shadow)">
+      <rect x="700" y="164" width="280" height="86" rx="9" fill="url(#card-default)" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.2"/>
+      <rect x="700" y="164" width="280" height="3.5" rx="2" fill="#38bdf8"/>
+      <text x="714" y="186" class="card-title">Phase A · Pre-Cycle PR Sweep</text>
+      <text x="714" y="204" class="card-body">• Lists open improve/auto-* PRs (same-repo)</text>
+      <text x="714" y="220" class="card-body">• Audits &amp; merges any pending PR first</text>
+      <text x="714" y="236" class="card-body">• If PR stays open → defer Phase B &amp; sleep</text>
+    </g>
+
+    <path d="M 980 207 H 1018" stroke="#2dd4bf" stroke-width="1.8" fill="none" marker-end="url(#arr-teal)"/>
+    <text x="999" y="199" text-anchor="middle" class="edge-label" fill="#5eead4">0 open</text>
+
+    <!-- MEM -->
+    <g filter="url(#card-shadow)">
+      <rect x="1022" y="164" width="290" height="86" rx="9" fill="url(#card-default)" stroke="#2dd4bf" stroke-opacity="0.65" stroke-width="1.2"/>
+      <rect x="1022" y="164" width="290" height="3.5" rx="2" fill="#2dd4bf"/>
+      <text x="1036" y="186" class="card-title">Self-Recursive Memory Ledger</text>
+      <text x="1036" y="204" class="card-body">• .git/auto-improve-ledger.json + recent PRs</text>
+      <text x="1036" y="220" class="card-body">• Ranks 7 Playbook tracks (under-served #1)</text>
+      <text x="1036" y="236" class="card-body">• Loads queuedBacklog &amp; rejectedLessons</text>
+    </g>
+
+    <!-- Bus 1A -> 1B -->
+    <path d="M 1167 250 V 260 Q 1167 266 1161 266 H 104 Q 98 266 98 272 V 302" stroke="#2dd4bf" stroke-width="1.8" fill="none" marker-end="url(#arr-teal)"/>
+    <rect x="546" y="256" width="268" height="20" rx="10" fill="#07272e" stroke="#2dd4bf" stroke-opacity="0.7" stroke-width="1"/>
+    <text x="680" y="269.5" text-anchor="middle" class="edge-label" fill="#5eead4">Self-Recursive Priority Brief + Backlog</text>
+
+    <!-- Row 1B: Phase B Dashed Sandbox Zone -->
+    <rect x="44" y="282" width="1272" height="122" rx="10" fill="#062229" fill-opacity="0.55" stroke="#14b8a6" stroke-opacity="0.5" stroke-width="1.2" stroke-dasharray="6 4"/>
+    <text x="116" y="298" class="zone-label" fill="#2dd4bf">PHASE B · STRICT DOCS/** SANDBOXED IMPROVEMENT  (runImprovementCycle)</text>
+    <rect x="1076" y="286" width="226" height="17" rx="8.5" fill="#2d121c" stroke="#f87171" stroke-opacity="0.6" stroke-width="0.9"/>
+    <text x="1189" y="297.8" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fca5a5">Sandbox breach or verify fail → discard</text>
+
+    <!-- PB1 -->
+    <g filter="url(#card-shadow)">
+      <rect x="58" y="306" width="268" height="86" rx="9" fill="url(#card-default)" stroke="#2dd4bf" stroke-opacity="0.55" stroke-width="1.2"/>
+      <rect x="58" y="306" width="268" height="3.5" rx="2" fill="#2dd4bf"/>
+      <text x="72" y="328" class="card-title">1. Isolated Worktree &amp; Baseline</text>
+      <text x="72" y="346" class="card-body">• Branch: improve/auto-&lt;stamp&gt;</text>
+      <text x="72" y="362" class="card-body">• Run baseline trusted verify suite</text>
+      <text x="72" y="378" class="card-body">• Unlink node_modules pre-LLM edit</text>
+    </g>
+
+    <path d="M 326 349 H 354" stroke="#2dd4bf" stroke-width="1.8" fill="none" marker-end="url(#arr-teal)"/>
+
+    <!-- PB2: hub-improver -->
+    <g filter="url(#card-shadow)">
+      <rect x="358" y="306" width="314" height="86" rx="9" fill="url(#card-teal)" stroke="#2dd4bf" stroke-width="1.7"/>
+      <rect x="358" y="306" width="314" height="4" rx="2" fill="#2dd4bf"/>
+      <text x="372" y="328" class="card-title">2. hub-improver (Headless Copilot CLI)</text>
+      <text x="372" y="346" class="card-body">• Read/edit tools ONLY — NO shell tool</text>
+      <text x="372" y="362" class="card-body">• Zero .sanitize-local.txt exposure</text>
+      <text x="372" y="378" class="card-body">• Writes docs/** + .auto-improve-proposal.json</text>
+    </g>
+
+    <path d="M 672 349 H 700" stroke="#2dd4bf" stroke-width="1.8" fill="none" marker-end="url(#arr-teal)"/>
+
+    <!-- PB3 -->
+    <g filter="url(#card-shadow)">
+      <rect x="704" y="306" width="304" height="86" rx="9" fill="url(#card-default)" stroke="#2dd4bf" stroke-opacity="0.55" stroke-width="1.2"/>
+      <rect x="704" y="306" width="304" height="3.5" rx="2" fill="#2dd4bf"/>
+      <text x="718" y="328" class="card-title">3. Safety Guard &amp; Outer Verify</text>
+      <text x="718" y="346" class="card-body">• Allowlist: .md .kql .py .json .txt .svg .css</text>
+      <text x="718" y="362" class="card-body">• Blocks docs/.vitepress/** &amp; MD &lt;script&gt;</text>
+      <text x="718" y="378" class="card-body">• Sanitizer → scrub → tokenless build &amp; links</text>
+    </g>
+
+    <path d="M 1008 349 H 1044" stroke="#2dd4bf" stroke-width="1.8" fill="none" marker-end="url(#arr-teal)"/>
+    <text x="1026" y="341" text-anchor="middle" class="edge-label" fill="#5eead4">Pass</text>
+
+    <!-- PB4 -->
+    <g filter="url(#card-shadow)">
+      <rect x="1048" y="306" width="254" height="86" rx="9" fill="url(#card-default)" stroke="#2dd4bf" stroke-opacity="0.65" stroke-width="1.2"/>
+      <rect x="1048" y="306" width="254" height="3.5" rx="2" fill="#2dd4bf"/>
+      <text x="1062" y="328" class="card-title">4. Commit &amp; Open Draft PR</text>
+      <text x="1062" y="346" class="card-body">• Commit + Co-authored-by: Copilot</text>
+      <text x="1062" y="362" class="card-body">• Push origin/improve/auto-&lt;stamp&gt;</text>
+      <text x="1062" y="378" class="card-body">• Open Draft PR → main + save backlog</text>
+    </g>
+
+    <!-- Bus 1B -> 1C -->
+    <path d="M 1175 392 V 412 Q 1175 418 1169 418 H 104 Q 98 418 98 424 V 454" stroke="#a78bfa" stroke-width="1.8" fill="none" marker-end="url(#arr-violet)"/>
+    <rect x="556" y="408" width="248" height="20" rx="10" fill="#1b153c" stroke="#a78bfa" stroke-opacity="0.75" stroke-width="1"/>
+    <text x="680" y="421.5" text-anchor="middle" class="edge-label" fill="#ddd6fe">Candidate Draft PR #N (pinned headRefOid)</text>
+
+    <!-- Row 1C: Phase A Post-Proposal Audit & Merge -->
+    <rect x="44" y="434" width="1272" height="160" rx="10" fill="#131331" fill-opacity="0.48" stroke="#8b5cf6" stroke-opacity="0.5" stroke-width="1.2" stroke-dasharray="6 4"/>
+    <text x="116" y="450" class="zone-label" fill="#c4b5fd">PHASE A · INDEPENDENT ARB AUDIT, ATOMIC SQUASH-MERGE &amp; LIVE DEPLOY  (reviewAndPromoteOpenPrs)</text>
+
+    <!-- PA2_1 -->
+    <g filter="url(#card-shadow)">
+      <rect x="58" y="458" width="272" height="80" rx="9" fill="url(#card-default)" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="1.2"/>
+      <rect x="58" y="458" width="272" height="3.5" rx="2" fill="#a78bfa"/>
+      <text x="72" y="479" class="card-title">1. Detached SHA Verify (≤2 Rounds)</text>
+      <text x="72" y="497" class="card-body">• Detached worktree at pinned headRefOid</text>
+      <text x="72" y="513" class="card-body">• Merge origin/main + docs/** safety check</text>
+      <text x="72" y="529" class="card-sub">• Trusted sanitizer → unprivileged build &amp; links</text>
+    </g>
+
+    <!-- PA2_FIX Amber fallback loop -->
+    <path d="M 118 538 V 552" stroke="#fbbf24" stroke-width="1.6" fill="none" marker-end="url(#arr-amber)"/>
+    <text x="126" y="548.5" font-size="9.2" font-weight="700" fill="#fcd34d">Rd 0 fail</text>
+    <path d="M 272 554 V 540" stroke="#fbbf24" stroke-width="1.6" fill="none" marker-end="url(#arr-amber)"/>
+    <text x="279" y="549.5" font-size="9.2" font-weight="700" fill="#fcd34d">new SHA</text>
+
+    <g filter="url(#card-shadow)">
+      <rect x="58" y="555" width="272" height="30" rx="7" fill="url(#card-amber)" stroke="#fbbf24" stroke-width="1.3"/>
+      <text x="194" y="574" text-anchor="middle" font-size="11.1" font-weight="700" fill="#fde68a">Fallback: pr-auto-fix.mjs (hub-pr-fixer)</text>
+    </g>
+
+    <path d="M 330 498 H 362" stroke="#a78bfa" stroke-width="1.8" fill="none" marker-end="url(#arr-violet)"/>
+    <text x="346" y="490" text-anchor="middle" class="edge-label" fill="#ddd6fe">Pass</text>
+
+    <!-- PA2_2: pr-agent-review.mjs -->
+    <g filter="url(#card-shadow)">
+      <rect x="366" y="458" width="318" height="127" rx="9" fill="url(#card-violet)" stroke="#a78bfa" stroke-width="1.75"/>
+      <rect x="366" y="458" width="318" height="4" rx="2" fill="#a78bfa"/>
+      <text x="380" y="480" class="card-title">2. pr-agent-review.mjs (Trusted Rubric Dir)</text>
+      <text x="380" y="499" class="card-body">• Protected governance tamper guard</text>
+      <text x="380" y="516" class="card-body">• Complete file diff chunking (≤10 × 20 KB)</text>
+      <text x="380" y="533" class="card-body">• hub-arb-reviewer (read-only) / GH Models</text>
+      <text x="380" y="550" class="card-body">• 3-Gate arb_verdict JSON (Gate 1 / 2 / 3 PASS)</text>
+      <text x="380" y="567" class="card-sub">• Fail-closed: every chunk must return APPROVE</text>
+    </g>
+
+    <!-- Clean Bifurcation Hub from PA2_2 -->
+    <path d="M 684 521 H 706" stroke="#a78bfa" stroke-width="1.8" fill="none"/>
+    <circle cx="706" cy="521" r="3.2" fill="#a78bfa"/>
+    <path d="M 706 521 V 497 Q 706 489 714 489 H 762" stroke="#34d399" stroke-width="1.9" fill="none" marker-end="url(#arr-emerald)"/>
+    <text x="735" y="481" text-anchor="middle" class="edge-label" fill="#6ee7b7">APPROVE</text>
+    <path d="M 706 521 V 551 Q 706 559 714 559 H 762" stroke="#f87171" stroke-width="1.8" fill="none" marker-end="url(#arr-rose)"/>
+    <text x="735" y="573" text-anchor="middle" class="edge-label" fill="#fca5a5">REJECT</text>
+
+    <!-- PA2_OK1 -->
+    <g filter="url(#card-shadow)">
+      <rect x="766" y="458" width="256" height="62" rx="9" fill="url(#card-emerald)" stroke="#34d399" stroke-width="1.5"/>
+      <rect x="766" y="458" width="256" height="3.5" rx="2" fill="#34d399"/>
+      <text x="780" y="479" class="card-title">3. Commit-Bound Atomic Merge</text>
+      <text x="780" y="496" class="card-body">• Re-verify live head &amp; origin/main SHAs</text>
+      <text x="780" y="511" class="card-body">• Ready → APPROVE → --match-head-commit</text>
+    </g>
+
+    <path d="M 1022 489 H 1046" stroke="#34d399" stroke-width="1.9" fill="none" marker-end="url(#arr-emerald)"/>
+
+    <!-- PA2_OK2 -->
+    <g filter="url(#card-shadow)">
+      <rect x="1050" y="458" width="252" height="62" rx="9" fill="url(#card-emerald)" stroke="#34d399" stroke-width="1.5"/>
+      <rect x="1050" y="458" width="252" height="3.5" rx="2" fill="#34d399"/>
+      <text x="1064" y="479" class="card-title">4. Publish Live Pages &amp; Ledger</text>
+      <text x="1064" y="496" class="card-body">• deploy-gh-pages.mjs → origin/gh-pages</text>
+      <text x="1064" y="511" class="card-body">• Sync clean local main + update ledger</text>
+    </g>
+
+    <!-- PA2_REJ -->
+    <g filter="url(#card-shadow)">
+      <rect x="766" y="532" width="536" height="53" rx="9" fill="url(#card-rose)" stroke="#f87171" stroke-width="1.4"/>
+      <rect x="766" y="532" width="536" height="3.5" rx="2" fill="#f87171"/>
+      <text x="780" y="553" class="card-title">Hard Close on REJECT, Conflict, Tamper, or Sanitization Leak</text>
+      <text x="780" y="571" class="card-body">• Redacted comment • Close PR &amp; delete branch • Log rejectedLesson → Sleep 60m (--watch)</text>
+    </g>
+  </g>
+
+  <!-- ================= PIPELINE 2: HARDENED PR VERIFICATION & BOUNDED AUTO-FIX ================= -->
+  <g class="sans">
+    <rect x="30" y="624" width="1300" height="358" rx="14" fill="#06172e" fill-opacity="0.82" stroke="#1e3d66" stroke-width="1.3"/>
+    <path d="M 30 638 Q 30 624 44 624 H 1316 Q 1330 624 1330 638 V 658 H 30 Z" fill="#0b2342"/>
+    <line x1="30" y1="658" x2="1330" y2="658" stroke="#1e3d66" stroke-width="1"/>
+
+    <rect x="44" y="631" width="84" height="20" rx="5" fill="#0f766e"/>
+    <text x="86" y="644.5" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="0.6" fill="#ffffff">PIPELINE 2</text>
+    <text x="140" y="645.5" font-size="13.5" font-weight="700" fill="#f8fafc">Privilege-Separated PR Verification, Bounded Auto-Fix &amp; ARB Merge</text>
+    <text x="1314" y="645" text-anchor="end" class="mono" font-size="11" fill="#5eead4">.github/workflows/pr-agent-review-merge.yml</text>
+
+    <!-- Left Column: Local Entrypoints & Job 1/2 -->
+    <g filter="url(#card-shadow)">
+      <rect x="48" y="672" width="224" height="122" rx="9" fill="url(#card-default)" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.2"/>
+      <rect x="48" y="672" width="224" height="3.5" rx="2" fill="#38bdf8"/>
+      <text x="62" y="694" class="card-title">Local &amp; PR Entrypoints</text>
+      <text x="62" y="714" class="card-body">• git push main → pre-push hook</text>
+      <text x="72" y="730" class="card-sub">auto-pr-hook redirects → ship/*</text>
+      <text x="62" y="750" class="card-body">• npm run ship → ship-pr.mjs</text>
+      <text x="62" y="768" class="card-body">• Feature branch push / PR → main</text>
+    </g>
+
+    <path d="M 160 794 V 818" stroke="#38bdf8" stroke-width="1.8" fill="none" marker-end="url(#arr-cyan)"/>
+
+    <g filter="url(#card-shadow)">
+      <rect x="48" y="822" width="224" height="142" rx="9" fill="url(#card-default)" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.2"/>
+      <rect x="48" y="822" width="224" height="3.5" rx="2" fill="#38bdf8"/>
+      <text x="62" y="844" class="card-title">Job 1 &amp; 2 · Pre-Checkout</text>
+      <text x="62" y="864" class="card-body">• 1. auto-open-pr (branch push)</text>
+      <text x="62" y="882" class="card-body">• 2. check-eligibility (trusted base)</text>
+      <text x="62" y="900" class="card-body">• Pins immutable head_sha</text>
+      <text x="62" y="918" class="card-body">• Separates External Fork vs</text>
+      <text x="72" y="934" class="card-body">Owner / Bot Same-Repo PR</text>
+    </g>
+
+    <!-- Privilege Split Connectors -->
+    <path d="M 272 864 H 294 Q 302 864 302 856 V 710 Q 302 702 310 702 H 330" stroke="#94a3b8" stroke-width="1.8" fill="none" marker-end="url(#arr-slate)"/>
+    <rect x="278" y="768" width="48" height="18" rx="9" fill="#142238" stroke="#64748b" stroke-width="1"/>
+    <text x="302" y="780" text-anchor="middle" class="edge-label" fill="#cbd5e1">Fork</text>
+
+    <path d="M 272 908 H 330" stroke="#38bdf8" stroke-width="1.9" fill="none" marker-end="url(#arr-cyan)"/>
+    <text x="301" y="900" text-anchor="middle" class="edge-label" fill="#7dd3fc">Trusted</text>
+
+    <!-- Job 3: External Fork Read-Only -->
+    <g filter="url(#card-shadow)">
+      <rect x="334" y="672" width="978" height="58" rx="9" fill="url(#card-slate)" stroke="#64748b" stroke-width="1.3"/>
+      <rect x="334" y="672" width="5" height="58" rx="2" fill="#94a3b8"/>
+      <text x="352" y="695" class="card-title">Job 3 · External Fork Path  (verify-fork-readonly — Unprivileged Read-Only)</text>
+      <text x="352" y="715" class="card-body">Zero secrets mounted  •  Runs npm run verify only  •  Strictly blocked from ARB approval, bounded auto-fix &amp; auto-merge (requires human review)</text>
+    </g>
+
+    <!-- Job 4: Trusted Same-Repo Verify & Bounded Auto-Fix Zone -->
+    <rect x="334" y="742" width="746" height="222" rx="10" fill="#081c36" fill-opacity="0.58" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.2" stroke-dasharray="6 4"/>
+    <text x="348" y="759" class="zone-label" fill="#7dd3fc">JOB 4 · VERIFY-AND-REVIEW  (Trusted $RUNNER_TEMP/trusted-base • Up to 3 Rounds: 0, 1, 2)</text>
+
+    <!-- J4A: Trusted Sanitizer -->
+    <g filter="url(#card-shadow)">
+      <rect x="348" y="768" width="212" height="80" rx="9" fill="url(#card-default)" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.2"/>
+      <rect x="348" y="768" width="212" height="3.5" rx="2" fill="#38bdf8"/>
+      <text x="362" y="790" class="card-title">A. Trusted Sanitizer</text>
+      <text x="362" y="808" class="card-body">• Merge origin/&lt;base_ref&gt;</text>
+      <text x="362" y="824" class="card-body">• trusted-base check-sanitized</text>
+      <text x="362" y="839" class="card-sub">• Hard stop on any leak</text>
+    </g>
+
+    <path d="M 560 808 H 586" stroke="#34d399" stroke-width="1.8" fill="none" marker-end="url(#arr-emerald)"/>
+    <text x="573" y="800" text-anchor="middle" class="edge-label" fill="#6ee7b7">Clean</text>
+
+    <!-- J4B: Deterministic Verify -->
+    <g filter="url(#card-shadow)">
+      <rect x="590" y="768" width="220" height="80" rx="9" fill="url(#card-default)" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.2"/>
+      <rect x="590" y="768" width="220" height="3.5" rx="2" fill="#38bdf8"/>
+      <text x="604" y="790" class="card-title">B. Deterministic Verify</text>
+      <text x="604" y="808" class="card-body">• npm run verify (build + links)</text>
+      <text x="604" y="824" class="card-body">• npm run check:daemon</text>
+      <text x="604" y="839" class="card-sub">• Unit self-tests all agent scripts</text>
+    </g>
+
+    <path d="M 810 808 H 836" stroke="#34d399" stroke-width="1.8" fill="none" marker-end="url(#arr-emerald)"/>
+    <text x="823" y="800" text-anchor="middle" class="edge-label" fill="#6ee7b7">Pass</text>
+
+    <!-- J4C: ARB Review -->
+    <g filter="url(#card-shadow)">
+      <rect x="840" y="768" width="226" height="80" rx="9" fill="url(#card-violet)" stroke="#a78bfa" stroke-width="1.7"/>
+      <rect x="840" y="768" width="226" height="4" rx="2" fill="#a78bfa"/>
+      <text x="854" y="790" class="card-title">C. Independent ARB Audit</text>
+      <text x="854" y="808" class="card-body">• pr-agent-review.mjs</text>
+      <text x="854" y="824" class="card-body">• hub-arb-reviewer / GH Models</text>
+      <text x="854" y="839" class="card-sub">• APPROVE → atomic squash-merge</text>
+    </g>
+
+    <!-- Job 4 Lower Row Connectors -->
+    <!-- J4A -> Hard Stop -->
+    <path d="M 392 848 V 880" stroke="#f87171" stroke-width="1.8" fill="none" marker-end="url(#arr-rose)"/>
+    <text x="384" y="868" text-anchor="end" class="edge-label" fill="#fca5a5">Leak</text>
+
+    <!-- J4B -> Auto-Fix -->
+    <path d="M 700 848 V 880" stroke="#fbbf24" stroke-width="1.8" fill="none" marker-end="url(#arr-amber)"/>
+    <text x="708" y="868" class="edge-label" fill="#fde68a">Fail</text>
+
+    <!-- J4C -> Auto-Fix -->
+    <path d="M 920 848 V 858 Q 920 864 914 864 H 824 Q 818 864 818 870 V 880" stroke="#fbbf24" stroke-width="1.8" fill="none" marker-end="url(#arr-amber)"/>
+    <text x="874" y="860" text-anchor="middle" class="edge-label" fill="#fde68a">REJECT</text>
+
+    <!-- Retry Loop: Auto-Fix -> J4A (Next Round) -->
+    <path d="M 590 912 H 580 Q 574 912 574 906 V 872 Q 574 866 568 866 H 544 Q 538 866 538 860 V 850" stroke="#fbbf24" stroke-width="1.75" stroke-dasharray="4 3" fill="none" marker-end="url(#arr-amber)"/>
+    <rect x="410" y="857" width="120" height="17" rx="8.5" fill="#2c1f0e" stroke="#fbbf24" stroke-opacity="0.7" stroke-width="0.9"/>
+    <text x="470" y="868.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#fde68a">Next round (new SHA)</text>
+
+    <!-- J4_HARD -->
+    <g filter="url(#card-shadow)">
+      <rect x="348" y="884" width="212" height="68" rx="9" fill="url(#card-rose)" stroke="#f87171" stroke-width="1.4"/>
+      <rect x="348" y="884" width="212" height="3.5" rx="2" fill="#f87171"/>
+      <text x="362" y="905" class="card-title">Sanitization Hard Stop</text>
+      <text x="362" y="923" class="card-body">• Never auto-fixed (git history)</text>
+      <text x="362" y="939" class="card-body">• Add needs-human &amp; fail job</text>
+    </g>
+
+    <!-- J4_FIX: hub-pr-fixer -->
+    <g filter="url(#card-shadow)">
+      <rect x="590" y="884" width="292" height="68" rx="9" fill="url(#card-amber)" stroke="#fbbf24" stroke-width="1.7"/>
+      <rect x="590" y="884" width="292" height="4" rx="2" fill="#fbbf24"/>
+      <text x="604" y="905" class="card-title">Bounded Auto-Fix (pr-auto-fix.mjs)</text>
+      <text x="604" y="923" class="card-body">• hub-pr-fixer: docs/** only • Max 2 attempts</text>
+      <text x="604" y="939" class="card-body">• Merged-tree verify → fast-forward push</text>
+    </g>
+
+    <path d="M 882 918 H 910" stroke="#f87171" stroke-width="1.8" fill="none" marker-end="url(#arr-rose)"/>
+    <text x="896" y="910" text-anchor="middle" font-size="9.2" font-weight="700" fill="#fca5a5">≥2x</text>
+
+    <!-- J4_ESC -->
+    <g filter="url(#card-shadow)">
+      <rect x="914" y="884" width="152" height="68" rx="9" fill="url(#card-rose)" stroke="#f87171" stroke-width="1.4"/>
+      <rect x="914" y="884" width="152" height="3.5" rx="2" fill="#f87171"/>
+      <text x="926" y="905" class="card-title">Human Escalation</text>
+      <text x="926" y="923" class="card-body">• Cap / non-docs</text>
+      <text x="926" y="939" class="card-body">• needs-human</text>
+    </g>
+
+    <!-- Job 4 -> Job 5 Arrow -->
+    <path d="M 1066 808 H 1114" stroke="#34d399" stroke-width="2" fill="none" marker-end="url(#arr-emerald)"/>
+    <text x="1090" y="799" text-anchor="middle" class="edge-label" fill="#6ee7b7">Merged</text>
+
+    <!-- Job 5: Deploy Pages -->
+    <g filter="url(#card-shadow)">
+      <rect x="1118" y="742" width="194" height="222" rx="10" fill="url(#card-emerald)" stroke="#34d399" stroke-width="1.75"/>
+      <rect x="1118" y="742" width="194" height="4.5" rx="2" fill="#34d399"/>
+      <text x="1132" y="768" class="card-title">Job 5 · Deploy Pages</text>
+      <rect x="1132" y="777" width="96" height="19" rx="9.5" fill="#064e3b" stroke="#34d399" stroke-opacity="0.7" stroke-width="1"/>
+      <text x="1180" y="790" text-anchor="middle" class="mono" font-size="9.8" font-weight="700" fill="#6ee7b7">deploy-pages</text>
+
+      <text x="1132" y="818" class="card-body">• Runs only if merged</text>
+      <text x="1132" y="838" class="card-body">• Checks PAUSE_DEPLOY</text>
+      <text x="1132" y="858" class="card-body">• deploy-gh-pages.mjs</text>
+      <text x="1132" y="878" class="card-body">• Builds VitePress dist</text>
+      <text x="1132" y="898" class="card-body">• Pushes origin/gh-pages</text>
+
+      <rect x="1132" y="920" width="166" height="28" rx="7" fill="#052e24" stroke="#34d399" stroke-opacity="0.6" stroke-width="1"/>
+      <text x="1215" y="938" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#a7f3d0">jluocsa.github.io</text>
+    </g>
+  </g>
+
+  <!-- ================= FOOTER: NON-NEGOTIABLE SECURITY INVARIANTS ================= -->
+  <g class="sans">
+    <!-- Inv 1 -->
+    <rect x="30" y="996" width="313" height="54" rx="10" fill="#071a33" stroke="#1e3d66" stroke-width="1.2"/>
+    <circle cx="48" cy="1015" r="4" fill="#2dd4bf"/>
+    <text x="60" y="1019" class="inv-title">STRICT DOCS/** SANDBOX</text>
+    <text x="44" y="1038" class="inv-body">Improver &amp; Fixer have NO shell tool; scripts &amp; CI locked</text>
+
+    <!-- Inv 2 -->
+    <rect x="359" y="996" width="313" height="54" rx="10" fill="#071a33" stroke="#1e3d66" stroke-width="1.2"/>
+    <circle cx="377" cy="1015" r="4" fill="#38bdf8"/>
+    <text x="389" y="1019" class="inv-title">IMMUTABLE SHA BINDING</text>
+    <text x="373" y="1038" class="inv-body">Head &amp; base SHAs verified at review, approve &amp; merge</text>
+
+    <!-- Inv 3 -->
+    <rect x="688" y="996" width="313" height="54" rx="10" fill="#071a33" stroke="#1e3d66" stroke-width="1.2"/>
+    <circle cx="706" cy="1015" r="4" fill="#f87171"/>
+    <text x="718" y="1019" class="inv-title">ZERO-LEAK SANITIZATION</text>
+    <text x="702" y="1038" class="inv-body">Trusted pre-build sanitizer; denylist scrubbed, no auto-fix</text>
+
+    <!-- Inv 4 -->
+    <rect x="1017" y="996" width="313" height="54" rx="10" fill="#071a33" stroke="#1e3d66" stroke-width="1.2"/>
+    <circle cx="1035" cy="1015" r="4" fill="#fbbf24"/>
+    <text x="1047" y="1019" class="inv-title">FAIL-CLOSED CIRCUIT BREAKERS</text>
+    <text x="1031" y="1038" class="inv-body">24h cap (2/day), max 2 Auto-Fix tries, &amp; PAUSE switches</text>
+  </g>
+</svg>
