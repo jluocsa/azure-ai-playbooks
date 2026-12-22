@@ -113,6 +113,10 @@ class PcrLintCliTest(unittest.TestCase):
             [("PCR002", 1)],
         )
         self.assertEqual(
+            self.lint_source("quoted.ts", 'const a = { instructions: `Now ${format("}", Date.now())}` };\n'),
+            [("PCR002", 1)],
+        )
+        self.assertEqual(
             self.lint_source("Interp.cs", 'var a = client.AsAIAgent(instructions: $"Now {DateTime.UtcNow}");\n'),
             [("PCR002", 1)],
         )

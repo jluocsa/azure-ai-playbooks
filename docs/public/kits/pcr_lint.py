@@ -178,12 +178,21 @@ def value_expression(source: str, start: int) -> str:
 
 
 def interpolations(body: str, opener: str) -> str:
-    """The code inside every `opener ... }` of a string literal, honoring nested braces."""
+    """The code inside every `opener ... }` of a string literal; nested braces and quoted braces stay inside."""
     code, i = [], body.find(opener)
     while i != -1:
-        depth, j = 1, i + len(opener)
+        depth, quote, j = 1, "", i + len(opener)
         while j < len(body) and depth:
-            depth += {"{": 1, "}": -1}.get(body[j], 0)
+            char = body[j]
+            if quote:
+                if char == "\\":
+                    j += 1
+                elif char == quote:
+                    quote = ""
+            elif char in "\"'`":
+                quote = char
+            else:
+                depth += {"{": 1, "}": -1}.get(char, 0)
             j += 1
         code.append(body[i + len(opener) : j - 1])
         i = body.find(opener, j)
