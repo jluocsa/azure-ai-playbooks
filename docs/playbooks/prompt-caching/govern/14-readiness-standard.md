@@ -31,7 +31,7 @@ Adopt criteria **`C1`–`C15`** as a standing release gate across the 7-layer pi
 | **C10** | `ALL` | `prompt_cache_options.ttl` (`30m` vs `12h`), `reasoning.context` (`current_turn` vs `all_turns`), and removal of `prompt_cache_retention` verified. | Validation report (`PCR005`) | Layer 2 (Eval) |
 | **C11** | `ALL` | `cached_tokens`, `cache_write_tokens`, `prompt_cache_key`, and TTFT are emitted via OTel to App Insights (metadata-only). | KQL span check (`PCR006`) | Layer 7 (OTel) |
 | **C12** | `ALL` | Layer 2 DeepEval golden set (50–200 cases) run before and after migration; hit rate (`>=80%`), cached share (`>=60%`), `R/W >=10:1`, TTFT, and quality pass. | 2-pass DeepEval report | Layer 2 (Eval) |
-| **C13** | `ALL` | Layer 5 peak load test completed below `60–70%` PTU queuing saturation, with zero cache degradation and zero unexpected HTTP `429`s at target concurrency. | Concurrency report | Layer 5 (Load) |
+| **C13** | `ALL` | Layer 5 peak load test completed with zero cache degradation and zero unexpected HTTP `429`s at target concurrency; PTU steady state stays below `60–70%` saturation, with any Standard spillover validated separately. | Concurrency report | Layer 5 (Load) |
 | **C14** | `ALL` | PTU / TPM capacity sizing updated using measured `DeployPeakNormTPM` hit rate and Chapter 04 model-specific PTU formulas. | Right-sized PTU model | Capacity Sizing |
 | **C15** | `ALL` | All validation and sizing artifacts recorded in the Model Migration Readiness Record for production release sign-off. | Readiness record | Release Gate |
 

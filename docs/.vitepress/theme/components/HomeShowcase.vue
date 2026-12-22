@@ -40,7 +40,7 @@ const kpis = [
   },
   {
     metric: '71%',
-    unit: 'Below Peak-Sized PTUs',
+    unit: 'Lower Cost Than Peak PTUs',
     detail: 'Modeled: 110-PTU baseline with APIM 429 spillover to Standard across 4× filing cliffs. PAYG alone can cost less at low use.',
   },
   {
