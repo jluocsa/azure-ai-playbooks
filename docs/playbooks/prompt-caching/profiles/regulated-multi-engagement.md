@@ -222,7 +222,7 @@ Using the official Microsoft Learn `gpt-6-sol` parameters (`3,000` Normalized TP
 | **4. Standard PAYG only** (`80%` cache, no PTU) | `0` | `$0` | `$156,816` (`14.256M` calls) | **`$156,816`** | Lowest cost at this utilization, but no reserved capacity or provisioned latency target. |
 
 ::: warning Read the `71%` correctly
-It compares against **peak-sized PTUs**, not against pay-as-you-go. Row 4 assumes the stated peak rates (`60 RPM`, `240 RPM` in the cliff) run `10` hours a day, `22` days a month. At Learn's example prices, PTU only matches PAYG cost when busy around the clock; reservation discounts lower that bar. Choose PTU for latency and guaranteed capacity, not for this arithmetic alone. Rows 1–3 also size PTUs to `100%` of peak: keeping the `60–70%` utilization headroom this playbook recommends needs about `1.5×` the PTUs (e.g., `170` instead of `110`).
+It compares against **peak-sized PTUs**, not against pay-as-you-go. Row 4 assumes the stated peak rates (`60 RPM`, `240 RPM` in the cliff) run `10` hours a day, `22` days a month. At Learn's example prices, PTU only matches PAYG cost when busy around the clock; reservation discounts lower that bar. Choose PTU for latency and guaranteed capacity, not for this arithmetic alone. Rows 1–3 also size PTUs to `100%` of peak. With the `65%` headroom that `C13` expects, size `170` base PTUs (not `110`) against `680` peak PTUs: about `$582,672` vs. `$2,121,600` with the same spillover, so the saving versus peak-sized PTUs stays about `73%`.
 :::
 
 ::: tip Hybrid Seasonal Sizing Rule

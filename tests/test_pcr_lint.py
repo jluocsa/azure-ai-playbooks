@@ -98,11 +98,16 @@ class PcrLintCliTest(unittest.TestCase):
             self.lint_source(
                 "literal.py",
                 'instructions = "Explain datetime.now() and uuid4 to the user."\n'
-                "instructions = f\"Session {ctx['request_timestamp']}\"\n",
+                "instructions = f\"Session {ctx['request_timestamp']}\"\n"
+                "instructions = f\"Session {ctx.get('request_timestamp')}\"\n",
             ),
-            [("PCR002", 2)],
+            [("PCR002", 2), ("PCR002", 3)],
         )
         self.assertEqual(self.lint_source("literal.ts", 'const a = { instructions: "Never print Date.now()." };\n'), [])
+        self.assertEqual(
+            self.lint_source("nested.ts", "const a = { instructions: `${format({ zone: 'UTC' }, Date.now())}` };\n"),
+            [("PCR002", 1)],
+        )
         self.assertEqual(
             self.lint_source("Interp.cs", 'var a = client.AsAIAgent(instructions: $"Now {DateTime.UtcNow}");\n'),
             [("PCR002", 1)],

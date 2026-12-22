@@ -56,7 +56,8 @@ Production agent telemetry flows through OpenTelemetry into workspace-based Azur
 | Span Attribute (`Properties`) | Example / Requirement | Governance Purpose |
 | :--- | :--- | :--- |
 | `gen_ai.response.model` (fallback `gen_ai.request.model`) & `azure.deployment.sku` | `gpt-5.6-terra`, `PTU-M` / `Standard`. On Azure, the request model is often a deployment name, so emit the response model. | Selects the PTU normalized-token weights; unrecognized models report `FAIL_UNKNOWN_MODEL`. |
-| `azure.deployment.name` *(custom, optional)* | Deployment name; defaults to `gen_ai.request.model` | Sizes each PTU deployment's peak separately. |
+| `azure.deployment.name` *(custom, optional)* | Deployment name; defaults to `gen_ai.request.model`. Set it when a gateway hides the deployment. | Sizes each PTU deployment's peak separately. |
+| `server.address` | Azure OpenAI resource host (falls back to the dependency `Target`) | Keeps same-named deployments on different resources apart. |
 | `gen_ai.prompt_cache.key` *(custom)* | `doc-review:summarizer:v12:shard-0` | Measures per-shard hit rate and detects `>15 RPM` shard saturation. |
 | `gen_ai.usage.input_tokens` & `output_tokens` | Integer counters; input includes cached and cache-write tokens | Baseline prompt and generation volume. |
 | `gen_ai.usage.cache_read.input_tokens` & `cache_creation.input_tokens` | OpenTelemetry GenAI names (`0` when absent); older `cached_tokens` / `cache_write_tokens` are still read | Computes hit rate, cached share, and read/write amortization ratio. |
@@ -76,13 +77,13 @@ Preview on [Copy-Ready Engineering Kits](/papers/engineering-kits#kql-release-ga
 
 <<< @/public/kits/ptu-cache-release-gate.kql{kusto}
 
-> **Why `DeployPeakNormTPM`, `ShardPeakNormTPM`, and `ShardAvgNormTPM` are separated:** `DeployPeakNormTPM` aggregates *all* calls on a `(deployment, model_name, sku)` in the same 1-minute bucket—including `<1,024`-token routers and unkeyed calls—to size PTU headroom against HTTP `429` throttling, while the shard columns evaluate per-shard cache efficiency (`HitRatePct`, `CachedSharePct`, `ReadWriteRatio`) and 24-hour sustained amortization (`ShardAvgNormTPM`).
+> **Why `DeployPeakNormTPM`, `ShardPeakNormTPM`, and `ShardAvgNormTPM` are separated:** `DeployPeakNormTPM` aggregates *all* calls on a `(resource, deployment)` in the same 1-minute bucket—including `<1,024`-token routers and unkeyed calls—to size PTU headroom against HTTP `429` throttling, while the shard columns evaluate per-shard cache efficiency (`HitRatePct`, `CachedSharePct`, `ReadWriteRatio`) and 24-hour sustained amortization (`ShardAvgNormTPM`). `Models` and `Skus` list what each deployment served.
 
 | `GateStatus` | Meaning |
 | :--- | :--- |
 | `PASS` / `FAIL` | Shard meets or misses the hit-rate, cached-share, and read/write targets. |
 | `FAIL_UNKNOWN_MODEL` | A model on the deployment has no known weights, so the peak would be understated. |
-| `FAIL_MISSING_OUTPUT_TOKENS` | Some calls report no output tokens, so normalized throughput would be understated. |
+| `FAIL_MISSING_TOKENS` | Some calls report no input or output tokens, so normalized throughput would be understated. |
 | `FAIL_UNKEYED_CALLS` | Calls of `1,024+` tokens were sent without `gen_ai.prompt_cache.key`. |
 | `NO_CACHEABLE_CALLS` | The deployment only had calls too short to cache. |
 | `FAIL_NO_TELEMETRY` | No token telemetry matched. Treat it as a failed gate. |

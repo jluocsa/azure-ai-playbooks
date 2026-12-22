@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import copy
 import json
 import re
 import sys
@@ -68,12 +69,13 @@ def instruction_values(node: ast.AST) -> list[ast.expr]:
 
 
 def has_volatile_code(value: ast.AST) -> bool:
-    """True when the expression evaluates something volatile; text inside string literals doesn't count."""
-    return any(
-        VOLATILE_TOKENS_RE.search(ast.unparse(node))
-        for node in ast.walk(value)
-        if isinstance(node, (ast.Name, ast.Attribute, ast.Subscript))
-    )
+    """True when the expression evaluates something volatile; prose inside string literals doesn't count."""
+    code = copy.deepcopy(value)
+    for node in ast.walk(code):
+        # Identifier-like strings are kept: they are lookup keys, e.g. ctx.get("request_timestamp")
+        if isinstance(node, ast.Constant) and isinstance(node.value, str) and not node.value.isidentifier():
+            node.value = ""
+    return bool(VOLATILE_TOKENS_RE.search(ast.unparse(code)))
 
 
 def scan_python_ast(path: Path, source: str) -> list[Finding]:
@@ -175,16 +177,27 @@ def value_expression(source: str, start: int) -> str:
     return source[start:i]
 
 
+def interpolations(body: str, opener: str) -> str:
+    """The code inside every `opener ... }` of a string literal, honoring nested braces."""
+    code, i = [], body.find(opener)
+    while i != -1:
+        depth, j = 1, i + len(opener)
+        while j < len(body) and depth:
+            depth += {"{": 1, "}": -1}.get(body[j], 0)
+            j += 1
+        code.append(body[i + len(opener) : j - 1])
+        i = body.find(opener, j)
+    return " ".join(code)
+
+
 def code_only(expression: str) -> str:
     """Drop string literal text but keep interpolated code: `${...}` and C# $"{...}"."""
 
     def interpolated(match: re.Match[str]) -> str:
         body = match.group("body")
         if body.startswith("`"):
-            return " ".join(re.findall(r"\$\{([^}]*)\}", body))
-        if "$" in match.group("prefix"):
-            return " ".join(re.findall(r"\{([^}]*)\}", body))
-        return ""
+            return interpolations(body, "${")
+        return interpolations(body, "{") if "$" in match.group("prefix") else ""
 
     return STRING_LITERAL_RE.sub(interpolated, expression)
 
