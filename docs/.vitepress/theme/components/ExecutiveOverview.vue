@@ -19,7 +19,7 @@ async function copyCustomerPitch() {
     `Enterprise Azure AI — Solution Industrialization Hub (Verified 2026-11-18 21:21 PST)`,
     `• How it complements Learn & Azure Architecture Center: Microsoft Learn is the authoritative single-service specification and Azure Architecture Center provides broad, evergreen reference architectures; this hub adds the enterprise architecture industrialization & last-mile solutioning layer (interactive sizing tools, regulated profiles, CI/KQL release gates & 3-week scopes) while graduating matured patterns upstream via Stage 4B.`,
     `• What Playbook 01 solves: Prevents 2.56× PTU capacity spikes, cache-miss latency, and 429 throttling when migrating stateless agents to GPT-5.6, GPT-6, and GPT-6.1.`,
-    `• Proven outcomes: 2.56× capacity spike avoided · 71% peak-season TCO saved · turnkey 3-week customer readiness scope.`,
+    `• Modeled results: 2.56× PTU spike avoided · 71% below peak-sized PTUs in a seasonal example · 3-week customer readiness scope.`,
     `• Includes: Live 30-min intake scorecard, two-regime PTU & shard calculator, regulated ethical-wall profile, printable white paper, and MIT Python/KQL release gates.`,
     `• Hub link: https://jluocsa.github.io/azure-ai-playbooks/`,
   ].join('\n')
@@ -74,12 +74,12 @@ const headlineStats = [
   {
     value: '2.56×',
     label: 'Capacity Spike Prevented',
-    detail: 'Proven in Playbook 01: preserving Azure prompt reuse avoids a 2.56× jump in reserved AI capacity during model upgrades.',
+    detail: 'Worked example in Playbook 01: preserving Azure prompt reuse avoids a 2.56× jump in reserved AI capacity during model upgrades.',
   },
   {
     value: '71%',
-    label: 'Peak-Season Cost Saved',
-    detail: 'Right-sized baseline capacity paired with automatic pay-as-you-go overflow handles seasonal traffic surges economically.',
+    label: 'Below Peak-Sized PTUs',
+    detail: 'Modeled seasonal example: a right-sized baseline with pay-as-you-go overflow costs 71% less than reserving PTUs for the peak.',
   },
   {
     value: '3 Weeks',
@@ -92,7 +92,7 @@ const factoryStages = [
   {
     num: '1',
     title: 'Customer-Zero Proof',
-    desc: 'Every pattern starts in a real production workload with measured latency, throughput, and cost—never theoretical summaries.',
+    desc: 'Every pattern starts in a real production workload; published figures are modeled worked examples to re-run with your own measurements.',
   },
   {
     num: '2',
@@ -129,7 +129,7 @@ const deliveryKitSteps = [
     step: '02 · SIZE (WEEK 1)',
     badge: 'Live Calculator',
     title: 'Two-Regime PTU & Shard Calculator',
-    body: 'Model GPT-5.6 vs. GPT-6/6.1 normalized PTUs, calculate N = ceil(RPM/12) cache shards, and test 71% seasonal filing-cliff spillover.',
+    body: 'Model GPT-5.6 vs. GPT-6 normalized PTUs for your own traffic and calculate N = ceil(RPM/12) cache shards.',
     href: '/playbooks/prompt-caching/qualify/04-ptu-sizing-math',
     cta: 'Launch PTU Calculator',
   },
@@ -236,7 +236,8 @@ const playbookOneBox = [
           Enterprise AI projects rarely stall on a basic demo—they stall at production scale when
           <strong>cost, latency, traffic spikes, and security boundaries collide</strong>. This hub is a governed
           factory that takes proven solutions from one flagship customer engagement and packages them into
-          <strong>reusable playbooks, 3-week delivery scopes, and automated guardrails</strong>.
+          <strong>reusable playbooks, 3-week delivery scopes, and automated guardrails</strong>. Start with
+          <strong>prompt caching and PTU sizing</strong> for GPT-5.6 and GPT-6 on Azure OpenAI.
         </p>
 
         <div class="eo-hero-actions no-print">

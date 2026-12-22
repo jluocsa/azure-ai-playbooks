@@ -20,7 +20,7 @@ description: Reference architecture for multi-engagement advisory, assurance, ta
   stepLabel="WORKLOAD PROFILE · REGULATED PLATFORMS"
   readTime="5 min read"
   problem="Audit, tax, legal, and financial platforms require zero cross-client cache bleed, decoupled cost-center billing, and economical 4× seasonal filing-cliff capacity."
-  takeaway="Combine Posture A/B ethical walls, out-of-band chargeback headers, 110-PTU base + PAYG filing-cliff spillover (71% TCO saved), and C-WP1–C-WP4 workpaper parity."
+  takeaway="Combine Posture A/B ethical walls, out-of-band chargeback headers, 110-PTU base + PAYG filing-cliff spillover (71% below peak-sized PTUs), and C-WP1–C-WP4 workpaper parity."
   csaUse="Apply Section 1 for data-isolation posture selection, Sections 2–3 for chargeback and seasonal capacity modeling, and Section 4 for workpaper auditability."
 />
 
@@ -160,23 +160,35 @@ If middleware injects `engagement_code: "ENG-88412"` into `Pos 1` or sets `promp
 
 ```kusto
 // Allocates Two-Regime Normalized Tokens across practice cost centers & PTU-M vs. Standard spillover legs
+// Same token attributes and model weights as ptu-cache-release-gate.kql (Chapter 13)
 AppDependencies
-| where TimeGenerated > ago(30d) and Type == "AzureOpenAI"
+| where TimeGenerated > ago(30d)
 | extend cd = parse_json(Properties)
+| extend input_tok = tolong(cd["gen_ai.usage.input_tokens"]), op = tostring(cd["gen_ai.operation.name"])
+| where isnotnull(input_tok)
+    and op !in ("create_agent", "invoke_agent", "invoke_workflow", "execute_tool", "embeddings")
 | extend practice = tostring(cd["finops.practice"]), cost_center = tostring(cd["finops.cost_center"]),
-         sku = tostring(cd["azure.deployment.sku"]), model_name = tostring(cd["gen_ai.request.model"]),
-         input_tok = tolong(cd["gen_ai.usage.input_tokens"]), output_tok = tolong(cd["gen_ai.usage.output_tokens"]),
-         cached_tok = tolong(coalesce(cd["gen_ai.usage.cached_tokens"], 0)),
-         write_tok = tolong(coalesce(cd["gen_ai.usage.cache_write_tokens"], 0))
-| extend uncached_tok = max_of(input_tok - cached_tok - write_tok, 0)
+         sku = tostring(cd["azure.deployment.sku"]),
+         model_name = tolower(coalesce(tostring(cd["gen_ai.response.model"]), tostring(cd["gen_ai.request.model"]))),
+         write_w = iff(tostring(cd["gen_ai.prompt_cache.ttl"]) == "12h", 2.5, 1.25),
+         n = coalesce(tolong(ItemCount), 1),
+         output_tok = coalesce(tolong(cd["gen_ai.usage.output_tokens"]), 0),
+         cached_tok = coalesce(tolong(cd["gen_ai.usage.cache_read.input_tokens"]), tolong(cd["gen_ai.usage.cached_tokens"]), 0),
+         write_tok = coalesce(tolong(cd["gen_ai.usage.cache_creation.input_tokens"]), tolong(cd["gen_ai.usage.cache_write_tokens"]), 0)
+| extend ver = extract(@"gpt-([0-9]+(\.[0-9]+)?)", 1, model_name)
+| extend read_w = case(ver == "6", 0.10, ver in ("6.1", "6.2"), 0.05, real(null)),
+         out_ratio = case(ver in ("5.4", "5.5", "5.6"), 6.0, ver in ("5", "5.1", "5.2", "5.3"), 8.0,
+                          ver in ("4", "4.1") or model_name matches regex @"^o[134](-|$)", 4.0, real(null))
 | extend norm_tok = case(
-         model_name has "6.1", uncached_tok + 0.05 * cached_tok + 1.25 * write_tok + 5.0 * output_tok,
-         model_name has "gpt-6", uncached_tok + 0.10 * cached_tok + 1.25 * write_tok + 5.0 * output_tok,
-         (input_tok - cached_tok) + 6.0 * output_tok)
-| summarize Calls = count(), TotalNormM = round(sum(norm_tok) / 1e6, 3),
-            PtuNormM = round(sumif(norm_tok, sku == "PTU-M") / 1e6, 3),
-            SpilloverStdNormM = round(sumif(norm_tok, sku != "PTU-M") / 1e6, 3),
-            CachedSharePct = round(100.0 * sum(cached_tok) / max_of(sum(input_tok), 1), 1)
+         isnotnull(read_w) and input_tok > 272000,
+             2.0 * max_of(input_tok - cached_tok - write_tok, 0) + 2.0 * read_w * cached_tok + 2.0 * write_w * write_tok + 7.5 * output_tok,
+         isnotnull(read_w),
+             max_of(input_tok - cached_tok - write_tok, 0) + read_w * cached_tok + write_w * write_tok + 5.0 * output_tok,
+         max_of(input_tok - cached_tok, 0) + out_ratio * output_tok)
+| summarize Calls = sum(n), UnknownModelCalls = sumif(n, isnull(norm_tok)), TotalNormM = round(sum(norm_tok * n) / 1e6, 3),
+            PtuNormM = round(sumif(norm_tok * n, sku == "PTU-M") / 1e6, 3),
+            SpilloverStdNormM = round(sumif(norm_tok * n, sku != "PTU-M") / 1e6, 3),
+            CachedSharePct = round(100.0 * sum(cached_tok * n) / max_of(sum(input_tok * n), 1), 1)
          by practice, cost_center
 | order by TotalNormM desc
 ```
@@ -202,7 +214,12 @@ Using the official Microsoft Learn `gpt-6-sol` parameters (`3,000` Normalized TP
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **1. Un-Tuned Peak PTU** (`0%` cache, sized for `240 RPM` cliff) | `1,000 PTUs` | `$3,120,000` | `$0` | **`$3,120,000`** | Severe over-spend from both `0%` cache hits (`2.27×`) and 10-month idle capacity. |
 | **2. Cache-Tuned Peak PTU** (`80%` cache, sized for `240 RPM` cliff) | `440 PTUs` | `$1,372,800` | `$0` | **`$1,372,800`** | Prefix caching cuts PTUs by `56%`, but `330 PTUs` still sit underutilized for 10 months. |
-| **3. Hybrid Baseline PTU-M + APIM Filing-Cliff Spillover** <span class="ev-badge ev-arch">[Arch]</span> | **`110 PTUs`** | `$343,200` | `$52,272` (`4.752M` burst calls) | **`$395,472`** | **Saves `71%` vs. Strategy 2 (`87%` vs. Strategy 1)** with zero practitioner `429` errors. |
+| **3. Hybrid Baseline PTU-M + APIM Filing-Cliff Spillover** <span class="ev-badge ev-arch">[Arch]</span> | **`110 PTUs`** | `$343,200` | `$52,272` (`4.752M` burst calls) | **`$395,472`** | **Saves `71%` vs. Strategy 2 (`87%` vs. Strategy 1)**, both sized at peak; PTU `429`s spill to Standard within your quota. |
+| **4. Standard PAYG only** (`80%` cache, no PTU) | `0` | `$0` | `$156,816` (`14.256M` calls) | **`$156,816`** | Lowest cost at this utilization, but no reserved capacity or provisioned latency target. |
+
+::: warning Read the `71%` correctly
+It compares against **peak-sized PTUs**, not against pay-as-you-go. Row 4 assumes the stated peak rates (`60 RPM`, `240 RPM` in the cliff) run `10` hours a day, `22` days a month. At Learn's example prices, PTU only matches PAYG cost when busy around the clock; reservation discounts lower that bar. Choose PTU for latency and guaranteed capacity, not for this arithmetic alone. Rows 1–3 also size PTUs to `100%` of peak: keeping the `60–70%` utilization headroom this playbook recommends needs about `1.5×` the PTUs (e.g., `170` instead of `110`).
+:::
 
 ::: tip Hybrid Seasonal Sizing Rule
 Reserve annual **Global / Data Zone PTU-M** for your **P90 off-peak monthly concurrency**, enforce sharded `prompt_cache_key` + `Pos 1–6` ordering across both legs, and absorb predictable 4–8 week filing/audit-close cliffs via **APIM `429 Retry-After` Standard PAYG spillover** ([Chapter 10](/playbooks/prompt-caching/design/10-apim-spillover)) or short-term monthly PTU bursts where regional quota permits.

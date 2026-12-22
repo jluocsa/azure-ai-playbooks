@@ -4,6 +4,27 @@ All notable playbook releases, model-wave verifications, calculator updates, and
 
 > **Follow updates without commit noise:** Click **Watch → Custom → Releases** at the top of this repository to be notified only when a new version ships.
 
+## [Unreleased]
+
+### Fixed
+
+- **KQL release gate and chargeback query** did not compile (`coalesce` on `dynamic`) and filtered on a `Type` value that never matches. They now read OpenTelemetry GenAI token names (older names still work), size GPT-6.2 and long-context calls, weight sampled rows by `ItemCount`, and report unrecognized models instead of guessing.
+- **PTU calculator** no longer shows estimates for blank or out-of-range input, or cache savings below 1,024 input tokens.
+- **`pcr_lint.py`** reports unparseable or BOM-prefixed Python files instead of passing them, checks `instructions` prompts, and covers `.stream()` / `.parse()` calls.
+- **Cost claims** are labeled as modeled; the regulated profile adds the Standard PAYG-only comparison and the headroom caveat.
+- **`C1–C15`** wording for `C10`, `C12`, and `C13` now matches across the standard, checklist, and white paper.
+- Footer "Last updated" dates reflect each page's last commit instead of the build time.
+
+### Added
+
+- `gpt-6.2-sol` and `gpt-6.2-astra` sizing in the calculator, Chapter 04, and white paper.
+- `npm run verify` now compile-checks every published KQL query and tests the calculator.
+
+### Changed
+
+- Playbooks 02 and 03 link to their published `v2.0` versions in the companion Enterprise Azure AI Hub.
+- Home diagrams scroll sideways on phones so labels stay readable.
+
 ## [1.0.0] - 2026-12-04
 
 ### Added

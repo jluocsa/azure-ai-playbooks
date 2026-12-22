@@ -47,7 +47,7 @@ This playbook was produced through the hub’s [Five-Stage Industrialization Fac
 <div class="arch-diagram">
   <svg viewBox="0 0 760 154" role="img" aria-labelledby="pb1-glance-title pb1-glance-desc" font-family="Segoe UI, Inter, -apple-system, sans-serif">
     <title id="pb1-glance-title">Playbook 01 End-to-End Story Flow</title>
-    <desc id="pb1-glance-desc">Shows 1 Upgrade Trigger to GPT-5.6 and GPT-6, 2 Hidden Cache-Miss Trap causing a 2.56x PTU spike, 3 Stable-First Prefix and APIM Spillover Fix, 4 Automated CI and KQL Gates, and 5 Verified Cutover Outcome.</desc>
+    <desc id="pb1-glance-desc">Shows 1 Upgrade Trigger to GPT-5.6 and GPT-6, 2 Hidden Cache-Miss Trap causing a 2.56x PTU spike, 3 Stable-First Prefix and APIM Spillover Fix, 4 Automated CI and KQL Gates, and 5 Modeled Outcome.</desc>
     <defs><marker id="pb1-arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#0f766e"/></marker></defs>
     <rect x="8" y="18" width="132" height="96" rx="6" fill="#edf3fb" stroke="#5b87b2" stroke-width="1.4"/>
     <text x="16" y="37" font-size="9.2" font-weight="700" fill="#183e62">1. Upgrade Trigger</text>
@@ -78,10 +78,10 @@ This playbook was produced through the hub’s [Five-Stage Industrialization Fac
     <text x="484" y="100" font-size="7.8" font-weight="700" fill="#1d4ed8">[C1–C15 Standard]</text>
     <path d="M608 66 H626" stroke="#0f766e" stroke-width="1.7" marker-end="url(#pb1-arr)"/>
     <rect x="630" y="18" width="122" height="96" rx="6" fill="#eaf4f5" stroke="#0f766e" stroke-width="1.5"/>
-    <text x="638" y="37" font-size="9.2" font-weight="700" fill="#115e59">5. Proven Result</text>
+    <text x="638" y="37" font-size="9.2" font-weight="700" fill="#115e59">5. Modeled Result</text>
     <text x="638" y="53" font-size="8.2" fill="#334e68">2.56× spike avoided</text>
-    <text x="638" y="66" font-size="8.2" fill="#334e68">&amp; 71% seasonal</text>
-    <text x="638" y="79" font-size="8.2" fill="#334e68">TCO saved</text>
+    <text x="638" y="66" font-size="8.2" fill="#334e68">&amp; 71% below peak</text>
+    <text x="638" y="79" font-size="8.2" fill="#334e68">PTUs (seasonal)</text>
     <text x="638" y="100" font-size="7.8" font-weight="700" fill="#0f766e">[Cutover Ready]</text>
     <text x="10" y="140" font-size="8.4" fill="#526c80">Customer-Zero validated path from model-upgrade risk to governed production cutover.</text>
   </svg>

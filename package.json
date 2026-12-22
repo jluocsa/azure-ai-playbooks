@@ -9,6 +9,8 @@
     "docs:preview": "vitepress preview docs",
     "check:sanitized": "node scripts/check-sanitized.mjs",
     "check:pcr-lint": "node scripts/run-python.mjs tests/test_pcr_lint.py",
+    "check:kql": "node --test tests/kql.test.mjs",
+    "check:calculator": "node --test tests/ptu-calculator.test.mjs",
     "check:links": "node scripts/run-python.mjs scripts/check-links.py --self-test && node scripts/run-python.mjs scripts/check-links.py",
     "video:build": "node scripts/build-intro-video.mjs",
     "deploy:pages": "node scripts/deploy-gh-pages.mjs",
@@ -17,7 +19,7 @@
     "ship": "node scripts/ship-pr.mjs",
     "check:pr-agent": "node scripts/pr-agent-review.mjs --self-test && node scripts/pr-auto-fix.mjs --self-test && node scripts/ship-pr.mjs --self-test && node scripts/auto-pr-hook.mjs --self-test",
     "check:daemon": "node scripts/run-python.mjs --self-test && node scripts/auto-improve-daemon.mjs --self-test && node scripts/auto-improve-service.mjs --self-test && npm run check:pr-agent",
-    "verify": "npm run check:sanitized && npm run check:pcr-lint && npm run docs:build && npm run check:links",
+    "verify": "npm run check:sanitized && npm run check:pcr-lint && npm run check:kql && npm run check:calculator && npm run docs:build && npm run check:links",
     "agent:once": "node scripts/auto-improve-daemon.mjs --once",
     "agent:watch": "node scripts/auto-improve-daemon.mjs --watch",
     "agent:review": "node scripts/auto-improve-daemon.mjs --review-only",
@@ -31,6 +33,7 @@
     "agent:logs": "node scripts/auto-improve-service.mjs --logs"
   },
   "devDependencies": {
+    "@kusto/language-service-next": "^12.4.1",
     "vitepress": "^1.6.4"
   }
 }

@@ -46,7 +46,7 @@ Enterprise agent workloads on Azure OpenAI in Microsoft Foundry call both the **
 
 ## 1. `prompt_cache_key` Taxonomy & `>15 RPM` Sharding `[M]`
 
-Azure OpenAI uses `prompt_cache_key` together with the prompt prefix to influence routing. Per [Microsoft Learn's prompt caching guidance](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching), if traffic for one prefix + key combination exceeds **~15 requests per minute (RPM)**, overflow requests can miss the cache <span class="ev-badge ev-m">[M]</span>.
+Azure OpenAI uses `prompt_cache_key` together with the prompt prefix to influence routing. For models before GPT-5.6, [Microsoft Learn's prompt caching guidance](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching) says that if traffic for one prefix + key combination exceeds **~15 requests per minute (RPM)**, overflow requests can miss the cache <span class="ev-badge ev-m">[M]</span>. This playbook keeps the same sharding on GPT-5.6+ as a defensive rule <span class="ev-badge ev-arch">[Arch]</span> <span class="ev-badge ev-val">[Validate]</span>.
 
 Use a deterministic four-part key format <span class="ev-badge ev-arch">[Arch]</span>:
 

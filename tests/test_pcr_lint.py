@@ -46,6 +46,64 @@ class PcrLintCliTest(unittest.TestCase):
             [("PCR001", 2, source.as_posix())],
         )
 
+    def lint_source(self, name: str, content: str, encoding: str = "utf-8") -> list[tuple[str, int]]:
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / name
+            source.write_text(content, encoding=encoding)
+            result = self.run_lint(source)
+
+        findings = json.loads(result.stdout)
+        self.assertEqual(result.returncode, 1 if findings else 0, result.stderr)
+        return sorted((finding["rule"], finding["line"]) for finding in findings)
+
+    def test_unparseable_and_bom_python_files_cannot_pass_silently(self) -> None:
+        self.assertEqual(self.lint_source("broken.py", "client.responses.create(\n"), [("PCR000", 1)])
+        self.assertEqual(
+            self.lint_source("bom.py", 'client.responses.create(model="m")\n', encoding="utf-8-sig"),
+            [("PCR001", 1)],
+        )
+
+    def test_volatile_instructions_are_flagged_in_python_and_typescript(self) -> None:
+        self.assertEqual(
+            self.lint_source(
+                "agent.py",
+                'client.responses.create(prompt_cache_key="k", instructions=f"Today is {date.today()}")\n'
+                'instructions = f"Request {uuid.uuid4()}"\n'
+                'doc = "instructions: built from datetime.now()"\n',
+            ),
+            [("PCR002", 1), ("PCR002", 2)],
+        )
+        self.assertEqual(
+            self.lint_source(
+                "agent.ts",
+                "const request = {\n  instructions: `Policy.\n  Now: ${new Date().toISOString()}`,\n};\n",
+            ),
+            [("PCR002", 2)],
+        )
+        self.assertEqual(
+            self.lint_source(
+                "static.ts",
+                'const a = {\n  instructions: "Static policy.",\n  sentAt: Date.now(),\n};\n'
+                "const b = { instructions: PROMPT, sentAt: Date.now() };\n",
+            ),
+            [],
+        )
+        self.assertEqual(
+            self.lint_source("Agent.cs", 'var agent = client.AsAIAgent(\n    instructions: "Time: " +\n        DateTime.UtcNow);\n'),
+            [("PCR002", 2)],
+        )
+
+    def test_stream_and_parse_calls_need_a_cache_key_but_stream_resume_does_not(self) -> None:
+        self.assertEqual(
+            self.lint_source(
+                "calls.py",
+                "client.responses.parse(model='m')\n"
+                "client.chat.completions.stream(model='m')\n"
+                "client.responses.stream(response_id='resp_1')\n",
+            ),
+            [("PCR001", 1), ("PCR001", 2)],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

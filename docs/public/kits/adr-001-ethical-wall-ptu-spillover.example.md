@@ -75,6 +75,7 @@ We will migrate `regulated-advisory-workbench` to **`gpt-6-sol` (`2026-09-22`) D
 
 - **Positive:** Saves `71%` annual TCO vs. peak-sized cached PTUs (`87%` vs. un-tuned), satisfies Second-Line Risk zero-client-cache requirements on clean-room tiers without maintaining a separate subscription, and preserves cross-engagement `T0` hit rates while maintaining granular cost-center chargeback.
 - **Negative / Operational Cost:** Engineering must refactor prompt assembly to strict `Pos 1–6` ordering with canonical `sort_keys=True` tool serialization, operate APIM `429 Retry-After` backend pools + header stripping, and maintain a metadata-only workpaper lineage envelope (`C-WP4`).
+- **Cost trade-off:** At the same example prices, Standard PAYG alone would be about `$156,816` for this volume; PTU is chosen for latency and guaranteed capacity, not lowest cost.
 
 ### Hub Control & Automated Kit Traceability
 

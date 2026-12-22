@@ -53,8 +53,8 @@ Use this subpage during Architecture Review Boards (or click **Print / Save as P
 
 - [ ] **C7:** Deterministic `prompt_cache_key` sharding (`N = ceil(RPM / 12)`) validated above `~15 RPM` per prefix.
 - [ ] **C11 (`PCR006`):** `cached_tokens`, `cache_write_tokens`, `prompt_cache_key`, and TTFT emitted via metadata-only OpenTelemetry spans (`input_tokens_details` / `prompt_tokens_details`) to Application Insights.
-- [ ] **C13:** Peak load test completed below `60–70%` PTU queuing saturation with zero unexpected HTTP `429`s.
-- [ ] **C14:** PTU capacity model updated from measured deployment-wide `DeployPeakNormTPM` (pre-GPT-6 vs. GPT-6/6.1 normalized weights) and rounded to the 5-PTU increment.
+- [ ] **C13:** Peak load test completed below `60–70%` PTU queuing saturation with zero cache degradation and zero unexpected HTTP `429`s.
+- [ ] **C14:** PTU capacity model updated from measured deployment-wide `DeployPeakNormTPM` (pre-GPT-6 vs. GPT-6+ normalized weights) and rounded up to the deployment's scale increment.
 - [ ] **C15:** Readiness artifacts—including accepted customer-repo Architecture Decision Records (`docs/decisions/ADR-*.md` via the [ADR Pilot Template](/papers/architecture-decision-records)) with zero unresolved blocking `[Validate]` items—verified and signed off across architecture, platform, and capacity workstreams.
 
 ---
@@ -89,8 +89,8 @@ Hover the top-right corner of the block below to copy directly into your reposit
 ### Layer 5 & 7 — Concurrency Load Test, OTel & PTU Right-Sizing
 - [ ] **C7:** Deterministic `prompt_cache_key` sharding (`N = ceil(RPM / 12)`) validated above `~15 RPM` per prefix.
 - [ ] **C11 (`PCR006`):** `cached_tokens`, `cache_write_tokens`, `prompt_cache_key`, and TTFT emitted via metadata-only OpenTelemetry spans to App Insights.
-- [ ] **C13:** Peak load test completed below `60–70%` PTU queuing saturation with zero unexpected HTTP `429`s.
-- [ ] **C14:** PTU capacity model updated from measured `DeployPeakNormTPM` (pre-GPT-6 vs. GPT-6/6.1 normalized weights) and rounded to the 5-PTU increment.
+- [ ] **C13:** Peak load test completed below `60–70%` PTU queuing saturation with zero cache degradation and zero unexpected HTTP `429`s.
+- [ ] **C14:** PTU capacity model updated from measured `DeployPeakNormTPM` (pre-GPT-6 vs. GPT-6+ normalized weights) and rounded up to the deployment's scale increment.
 - [ ] **C15:** Readiness artifacts (including accepted customer-repo ADRs in `docs/decisions/` with all blocking `[Validate]` items closed) verified and signed off across architecture, platform, and capacity workstreams.
 ```
 

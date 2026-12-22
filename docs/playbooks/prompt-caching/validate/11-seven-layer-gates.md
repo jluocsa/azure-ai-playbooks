@@ -81,7 +81,7 @@ Rather than creating a separate governance silo, prompt-caching and PTU readines
 
 ### Step 6 Probe: Shard Skew & Router Rollouts
 
-<span class="ev-badge ev-m">[M]</span> [Microsoft Learn's prompt caching guidance](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching) describes routing influenced by the prompt prefix and `prompt_cache_key`; traffic above approximately `15 RPM` for the same prefix/key can overflow to other machines and reduce cache effectiveness. This is not a guaranteed per-key throughput limit or cache-residency SLA.
+<span class="ev-badge ev-m">[M]</span> For models before GPT-5.6, [Microsoft Learn's prompt caching guidance](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching) describes routing influenced by the prompt prefix and `prompt_cache_key`; traffic above approximately `15 RPM` for the same prefix/key can overflow to other machines and reduce cache effectiveness. This is not a guaranteed per-key throughput limit or cache-residency SLA. Keeping the same shard test on GPT-5.6+ is a playbook rule <span class="ev-badge ev-arch">[Arch]</span> <span class="ev-badge ev-val">[Validate]</span>.
 
 <span class="ev-badge ev-arch">[Arch]</span> Extend Step 6 with the following non-production probe, using [Chapter 09's replica-stable mapping](/playbooks/prompt-caching/design/09-wire-controls#replica-stable-shard-selection). Freeze the model deployment, prompt version, hash contract, shard count, request mix, and offered RPM. Replay synthetic multi-turn threads with representative differences in thread activity, not just uniformly distributed one-shot requests.
 
