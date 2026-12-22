@@ -8,3 +8,5 @@ Thumbs.db
 .sanitize-local.txt
 .auto-improve-proposal.json
 crates/pcr-lint/target/
+__pycache__/
+*.pyc
