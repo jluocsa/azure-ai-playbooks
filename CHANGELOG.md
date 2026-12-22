@@ -8,6 +8,11 @@ All notable playbook releases, model-wave verifications, calculator updates, and
 
 ### Fixed
 
+- **KQL release gate** now sizes each deployment separately and fails on missing output tokens, unkeyed cacheable calls, unknown models, or no telemetry, instead of passing on incomplete data. The chargeback query reports unknown SKUs instead of counting them as Standard spillover.
+- **`pcr_lint.py`** no longer flags volatile names that only appear inside `instructions` string literals.
+- **`C13`** applies the PTU saturation ceiling to PTU steady state and validates Standard spillover separately.
+- The `71%` figure is described as lower annual cost (reserved PTUs fall from 440 to 110), and the calculator states its `272K`-per-call assumption.
+
 - **KQL release gate and chargeback query** did not compile (`coalesce` on `dynamic`) and filtered on a `Type` value that never matches. They now read OpenTelemetry GenAI token names (older names still work), size GPT-6.2 and long-context calls, weight sampled rows by `ItemCount`, and report unrecognized models instead of guessing.
 - **PTU calculator** no longer shows estimates for blank or out-of-range input, or cache savings below 1,024 input tokens.
 - **`pcr_lint.py`** reports unparseable or BOM-prefixed Python files instead of passing them, checks `instructions` prompts, and covers `.stream()` / `.parse()` calls.

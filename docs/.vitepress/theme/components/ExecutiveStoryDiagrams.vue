@@ -535,8 +535,8 @@ const id = (suffix: string) => `esd-${uid}-${suffix}`
           <text x="1132" y="163" text-anchor="middle" font-size="9.6" font-weight="700" letter-spacing="0.7" fill="var(--sd-emerald-text)">STEP 05</text>
           <text x="1100" y="191" font-size="15" font-weight="700" fill="var(--sd-text-1)">Modeled Result</text>
           <text x="1100" y="216" font-size="11.6" fill="var(--sd-text-2)">• 2.56× PTU spike avoided</text>
-          <text x="1100" y="236" font-size="11.6" fill="var(--sd-text-2)">• 71% below peak-sized</text>
-          <text x="1110" y="256" font-size="11.6" fill="var(--sd-text-2)">PTUs, seasonal case</text>
+          <text x="1100" y="236" font-size="11.6" fill="var(--sd-text-2)">• 71% lower annual cost</text>
+          <text x="1110" y="256" font-size="11.6" fill="var(--sd-text-2)">than peak-sized PTUs</text>
           <rect x="1100" y="292" width="114" height="22" rx="6" fill="var(--sd-emerald-soft)" stroke="var(--sd-emerald)" stroke-opacity="0.6" stroke-width="0.9" />
           <text x="1157" y="307" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--sd-emerald-text)">Cutover Ready</text>
         </g>

@@ -93,6 +93,21 @@ class PcrLintCliTest(unittest.TestCase):
             [("PCR002", 2)],
         )
 
+    def test_literal_text_in_instructions_is_not_volatile_but_interpolated_code_is(self) -> None:
+        self.assertEqual(
+            self.lint_source(
+                "literal.py",
+                'instructions = "Explain datetime.now() and uuid4 to the user."\n'
+                "instructions = f\"Session {ctx['request_timestamp']}\"\n",
+            ),
+            [("PCR002", 2)],
+        )
+        self.assertEqual(self.lint_source("literal.ts", 'const a = { instructions: "Never print Date.now()." };\n'), [])
+        self.assertEqual(
+            self.lint_source("Interp.cs", 'var a = client.AsAIAgent(instructions: $"Now {DateTime.UtcNow}");\n'),
+            [("PCR002", 1)],
+        )
+
     def test_stream_and_parse_calls_need_a_cache_key_but_stream_resume_does_not(self) -> None:
         self.assertEqual(
             self.lint_source(

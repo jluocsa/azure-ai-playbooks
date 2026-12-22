@@ -301,6 +301,7 @@ async function copyEstimate() {
     `- **Tuned PTU Allocation (${calc.value.effectiveHitPct}% Cache Hit):** **${calc.value.depCached} PTUs** (${calc.value.normCached.toLocaleString()} Norm TPM)`,
     `- **Un-Tuned 0%-Hit Exposure:** ${calc.value.depUncached} PTUs (${calc.value.spike}× spike · saves ${calc.value.savedPtu} PTUs)`,
     `- **Recommended Key Shards (>15 RPM Rule):** \`${calc.value.shards}\` shard(s) (\`shard-0..${calc.value.shards - 1}\`)`,
+    `- **Assumption:** every call is at or below 272K input tokens; size longer requests separately.`,
   ].join('\n')
   try {
     await navigator.clipboard.writeText(text)
@@ -485,6 +486,9 @@ onMounted(() => {
       <span v-else>
         <code>{{ spec.id }}</code> on <strong>PTU-M does NOT support explicit breakpoints</strong> (omit <code>prompt_cache_breakpoint</code> on PTU leg; rely on deterministic Pos 1–6 ordering + sharded <code>prompt_cache_key</code>). Cached tokens deduct <strong>100%</strong> from PTU draw.
       </span>
+    </p>
+    <p class="ptu-note">
+      Assumes every call is at or below <strong>272K input tokens</strong>. Size longer requests as a separate workload: GPT-6+ long-context weights are higher, so averaging them in under-sizes PTUs.
     </p>
 
     <div class="ptu-star-bar no-print">

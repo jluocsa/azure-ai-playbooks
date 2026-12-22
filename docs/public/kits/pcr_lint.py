@@ -29,6 +29,9 @@ VOLATILE_TOKENS_RE = re.compile(
     r"|\bnew Date\(\)|\bGuid\.NewGuid\(|\brandomUUID\("
 )
 INSTRUCTIONS_KEY_RE = re.compile(r"\binstructions[\"']?\s*[:=]\s*")
+STRING_LITERAL_RE = re.compile(
+    r"(?P<prefix>[$@]{0,2})(?P<body>\"(?:\\.|[^\"\\\n])*\"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)"
+)
 LLM_CALL_SUFFIXES = tuple(
     f"{resource}.{method}" for resource in ("responses", "completions") for method in ("create", "stream", "parse")
 )
@@ -64,6 +67,15 @@ def instruction_values(node: ast.AST) -> list[ast.expr]:
     return []
 
 
+def has_volatile_code(value: ast.AST) -> bool:
+    """True when the expression evaluates something volatile; text inside string literals doesn't count."""
+    return any(
+        VOLATILE_TOKENS_RE.search(ast.unparse(node))
+        for node in ast.walk(value)
+        if isinstance(node, (ast.Name, ast.Attribute, ast.Subscript))
+    )
+
+
 def scan_python_ast(path: Path, source: str) -> list[Finding]:
     findings: list[Finding] = []
     rel = path.as_posix()
@@ -76,7 +88,7 @@ def scan_python_ast(path: Path, source: str) -> list[Finding]:
     for node in ast.walk(tree):
         # PCR002: Volatile values in an `instructions` system prompt
         for value in instruction_values(node):
-            if hasattr(ast, "unparse") and VOLATILE_TOKENS_RE.search(ast.unparse(value)):
+            if hasattr(ast, "unparse") and has_volatile_code(value):
                 findings.append(Finding("PCR002", rel, value.lineno, INSTRUCTIONS_MESSAGE))
 
         if not isinstance(node, ast.Call):
@@ -163,6 +175,20 @@ def value_expression(source: str, start: int) -> str:
     return source[start:i]
 
 
+def code_only(expression: str) -> str:
+    """Drop string literal text but keep interpolated code: `${...}` and C# $"{...}"."""
+
+    def interpolated(match: re.Match[str]) -> str:
+        body = match.group("body")
+        if body.startswith("`"):
+            return " ".join(re.findall(r"\$\{([^}]*)\}", body))
+        if "$" in match.group("prefix"):
+            return " ".join(re.findall(r"\{([^}]*)\}", body))
+        return ""
+
+    return STRING_LITERAL_RE.sub(interpolated, expression)
+
+
 def scan_text_patterns(path: Path, source: str) -> list[Finding]:
     findings: list[Finding] = []
     rel = path.as_posix()
@@ -207,7 +233,7 @@ def scan_text_patterns(path: Path, source: str) -> list[Finding]:
     # PCR002: Volatile values in an `instructions` prompt outside Python (Python is checked via the AST)
     if path.suffix.lower() != ".py":
         for match in INSTRUCTIONS_KEY_RE.finditer(source):
-            if VOLATILE_TOKENS_RE.search(value_expression(source, match.end())):
+            if VOLATILE_TOKENS_RE.search(code_only(value_expression(source, match.end()))):
                 line_no = source.count("\n", 0, match.start()) + 1
                 findings.append(Finding("PCR002", rel, line_no, INSTRUCTIONS_MESSAGE))
 

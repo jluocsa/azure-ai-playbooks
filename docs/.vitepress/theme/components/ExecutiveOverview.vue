@@ -19,7 +19,7 @@ async function copyCustomerPitch() {
     `Enterprise Azure AI — Solution Industrialization Hub (Verified 2026-11-18 21:21 PST)`,
     `• How it complements Learn & Azure Architecture Center: Microsoft Learn is the authoritative single-service specification and Azure Architecture Center provides broad, evergreen reference architectures; this hub adds the enterprise architecture industrialization & last-mile solutioning layer (interactive sizing tools, regulated profiles, CI/KQL release gates & 3-week scopes) while graduating matured patterns upstream via Stage 4B.`,
     `• What Playbook 01 solves: Prevents 2.56× PTU capacity spikes, cache-miss latency, and 429 throttling when migrating stateless agents to GPT-5.6, GPT-6, and GPT-6.1.`,
-    `• Modeled results: 2.56× PTU spike avoided · 71% below peak-sized PTUs in a seasonal example · 3-week customer readiness scope.`,
+    `• Modeled results: 2.56× PTU spike avoided · 71% lower annual cost than peak-sized PTUs in a seasonal example · 3-week customer readiness scope.`,
     `• Includes: Live 30-min intake scorecard, two-regime PTU & shard calculator, regulated ethical-wall profile, printable white paper, and MIT Python/KQL release gates.`,
     `• Hub link: https://jluocsa.github.io/azure-ai-playbooks/`,
   ].join('\n')
@@ -78,7 +78,7 @@ const headlineStats = [
   },
   {
     value: '71%',
-    label: 'Below Peak-Sized PTUs',
+    label: 'Lower Cost Than Peak PTUs',
     detail: 'Modeled seasonal example: a right-sized baseline with pay-as-you-go overflow costs 71% less than reserving PTUs for the peak.',
   },
   {

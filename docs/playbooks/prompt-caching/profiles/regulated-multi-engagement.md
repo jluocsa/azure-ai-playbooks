@@ -20,7 +20,7 @@ description: Reference architecture for multi-engagement advisory, assurance, ta
   stepLabel="WORKLOAD PROFILE · REGULATED PLATFORMS"
   readTime="5 min read"
   problem="Audit, tax, legal, and financial platforms require zero cross-client cache bleed, decoupled cost-center billing, and economical 4× seasonal filing-cliff capacity."
-  takeaway="Combine Posture A/B ethical walls, out-of-band chargeback headers, 110-PTU base + PAYG filing-cliff spillover (71% below peak-sized PTUs), and C-WP1–C-WP4 workpaper parity."
+  takeaway="Combine Posture A/B ethical walls, out-of-band chargeback headers, 110-PTU base + PAYG filing-cliff spillover (modeled 71% lower annual cost than peak-sized PTUs), and C-WP1–C-WP4 workpaper parity."
   csaUse="Apply Section 1 for data-isolation posture selection, Sections 2–3 for chargeback and seasonal capacity modeling, and Section 4 for workpaper auditability."
 />
 
@@ -167,11 +167,13 @@ AppDependencies
 | extend input_tok = tolong(cd["gen_ai.usage.input_tokens"]), op = tostring(cd["gen_ai.operation.name"])
 | where isnotnull(input_tok)
     and op !in ("create_agent", "invoke_agent", "invoke_workflow", "execute_tool", "embeddings")
+    // Shared workspace? Add: and tostring(cd["gen_ai.provider.name"]) == "azure.ai.openai"
 | extend practice = tostring(cd["finops.practice"]), cost_center = tostring(cd["finops.cost_center"]),
          sku = tostring(cd["azure.deployment.sku"]),
          model_name = tolower(coalesce(tostring(cd["gen_ai.response.model"]), tostring(cd["gen_ai.request.model"]))),
          write_w = iff(tostring(cd["gen_ai.prompt_cache.ttl"]) == "12h", 2.5, 1.25),
          n = coalesce(tolong(ItemCount), 1),
+         no_output = isnull(tolong(cd["gen_ai.usage.output_tokens"])),
          output_tok = coalesce(tolong(cd["gen_ai.usage.output_tokens"]), 0),
          cached_tok = coalesce(tolong(cd["gen_ai.usage.cache_read.input_tokens"]), tolong(cd["gen_ai.usage.cached_tokens"]), 0),
          write_tok = coalesce(tolong(cd["gen_ai.usage.cache_creation.input_tokens"]), tolong(cd["gen_ai.usage.cache_write_tokens"]), 0)
@@ -185,9 +187,11 @@ AppDependencies
          isnotnull(read_w),
              max_of(input_tok - cached_tok - write_tok, 0) + read_w * cached_tok + write_w * write_tok + 5.0 * output_tok,
          max_of(input_tok - cached_tok, 0) + out_ratio * output_tok)
-| summarize Calls = sum(n), UnknownModelCalls = sumif(n, isnull(norm_tok)), TotalNormM = round(sum(norm_tok * n) / 1e6, 3),
+| summarize Calls = sum(n), UnknownModelCalls = sumif(n, isnull(norm_tok)), MissingOutputCalls = sumif(n, no_output),
+            TotalNormM = round(sum(norm_tok * n) / 1e6, 3),
             PtuNormM = round(sumif(norm_tok * n, sku == "PTU-M") / 1e6, 3),
-            SpilloverStdNormM = round(sumif(norm_tok * n, sku != "PTU-M") / 1e6, 3),
+            SpilloverStdNormM = round(sumif(norm_tok * n, sku == "Standard") / 1e6, 3),
+            UnknownSkuNormM = round(sumif(norm_tok * n, sku !in ("PTU-M", "Standard")) / 1e6, 3),
             CachedSharePct = round(100.0 * sum(cached_tok * n) / max_of(sum(input_tok * n), 1), 1)
          by practice, cost_center
 | order by TotalNormM desc

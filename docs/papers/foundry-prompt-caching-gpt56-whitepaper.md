@@ -321,7 +321,7 @@ Copy-ready PR template available at [`C1–C15` Migration Readiness PR Checklist
 | **C10** | `ALL` | `prompt_cache_options.ttl` (`30m` vs `12h`), `reasoning.context` (`current_turn` vs `all_turns`), and removal of `prompt_cache_retention` verified. | Layer 2 eval report |
 | **C11** | `ALL` | `cached_tokens`, `cache_write_tokens`, `prompt_cache_key`, and TTFT emitted via metadata-only OTel spans. | `PCR006` / Layer 7 |
 | **C12** | `ALL` | 2-pass DeepEval golden set (50–200 cases) passes hit rate `>=80%`, share `>=60%`, `R/W >=10:1`, TTFT, and quality parity. | 2-pass eval report |
-| **C13** | `ALL` | Peak concurrency load test passes below `60–70%` PTU queuing saturation with zero cache degradation and zero unexpected HTTP `429`s. | Load report |
+| **C13** | `ALL` | Peak load test passes with zero cache degradation and zero unexpected HTTP `429`s; PTU steady state below `60–70%` saturation, Standard spillover validated separately. | Load report |
 | **C14** | `ALL` | PTU capacity model updated from measured `DeployPeakNormTPM` and model-specific normalized weights. | FinOps PTU sheet |
 | **C15** | `ALL` | Readiness record verified and signed off across architecture, platform, and capacity workstreams. | Release sign-off |
 

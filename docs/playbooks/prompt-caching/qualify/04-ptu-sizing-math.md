@@ -100,5 +100,5 @@ These are arithmetic capacity estimates before utilization headroom, not load-te
 <PtuCalculator />
 
 ::: tip Seasonal Filing-Cliff & Deal-Sprint Workloads
-For advisory, assurance, tax, legal, and compliance platforms with `3×–6×` statutory filing or fiscal-close surges, avoid sizing 12-month PTU reservations for peak-month cliffs—see [Seasonal Filing-Cliff & Deal-Sprint PTU Economics](/playbooks/prompt-caching/profiles/regulated-multi-engagement#3-seasonal-filing-cliff-deal-sprint-ptu-economics) (`71%` below peak-sized PTUs in the worked model).
+For advisory, assurance, tax, legal, and compliance platforms with `3×–6×` statutory filing or fiscal-close surges, avoid sizing 12-month PTU reservations for peak-month cliffs—see [Seasonal Filing-Cliff & Deal-Sprint PTU Economics](/playbooks/prompt-caching/profiles/regulated-multi-engagement#3-seasonal-filing-cliff-deal-sprint-ptu-economics) (modeled `71%` lower annual cost than peak-sized PTUs).
 :::

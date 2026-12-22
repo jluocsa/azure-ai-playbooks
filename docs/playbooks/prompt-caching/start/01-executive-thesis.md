@@ -80,8 +80,8 @@ This playbook was produced through the hub’s [Five-Stage Industrialization Fac
     <rect x="630" y="18" width="122" height="96" rx="6" fill="#eaf4f5" stroke="#0f766e" stroke-width="1.5"/>
     <text x="638" y="37" font-size="9.2" font-weight="700" fill="#115e59">5. Modeled Result</text>
     <text x="638" y="53" font-size="8.2" fill="#334e68">2.56× spike avoided</text>
-    <text x="638" y="66" font-size="8.2" fill="#334e68">&amp; 71% below peak</text>
-    <text x="638" y="79" font-size="8.2" fill="#334e68">PTUs (seasonal)</text>
+    <text x="638" y="66" font-size="8.2" fill="#334e68">&amp; 71% lower cost</text>
+    <text x="638" y="79" font-size="8.2" fill="#334e68">than peak PTUs</text>
     <text x="638" y="100" font-size="7.8" font-weight="700" fill="#0f766e">[Cutover Ready]</text>
     <text x="10" y="140" font-size="8.4" fill="#526c80">Customer-Zero validated path from model-upgrade risk to governed production cutover.</text>
   </svg>
