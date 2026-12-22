@@ -66,7 +66,9 @@ Prevent un-cached code from promoting by enforcing two automated checks in pull-
 
 Preview and copy the full zero-dependency CLI scanner on the [Copy-Ready Engineering Kits](/papers/engineering-kits#pcr-linter) page (or download <a :href="withBase('/kits/pcr_lint.py')" download target="_blank" rel="noopener"><code>pcr_lint.py</code></a> directly: `python3 pcr_lint.py ./src`).
 
-| Rule ID | Defect Flagged | AST / Regex Detection Specification (Python, C#, TypeScript) | Readiness Item |
+The catalog describes failure modes, not equal coverage across languages. The Python kit runs syntax checks on Python; for direct TypeScript and JavaScript SDK calls, try the [Rust PCR001 preview](/papers/engineering-kits#rust-pcr001-preview).
+
+| Rule ID | Defect Flagged | Detection Target | Readiness Item |
 | :--- | :--- | :--- | :--- |
 | `PCR001` | Missing or high-cardinality `prompt_cache_key` | Calls to `responses.create` / `chat.completions.create` on `gpt-5.6*` or `gpt-6*` missing `prompt_cache_key`, or interpolating `user_id`, `request_id`, `uuid4()`, `engagement_id`, `matter_id`, `client_id`, or `cost_center` into the key. | `C6`, `C7` |
 | `PCR002` | Dynamic values in Position 1 system/developer prompt | Interpolation of `datetime.now`, `DateTime.UtcNow`, `Date.now`, `timestamp`, `uuid`, or per-request context (`req_ctx`) inside the leading `system` / `developer` block. | `C2` |

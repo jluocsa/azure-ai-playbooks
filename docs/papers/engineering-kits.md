@@ -17,7 +17,7 @@ import { withBase } from 'vitepress'
   csaUse="Download or 1-click copy either file below directly into target repositories and Log Analytics workspaces (MIT licensed)."
 />
 
-Both artifacts below are rendered directly from the live kit files in this repository so you can **inspect, search, 1-click copy**, or download the raw CLI/query file into customer repositories.
+The Python and KQL artifacts below are rendered directly from the live kit files so you can inspect, copy, or download them into customer repositories.
 
 ---
 
@@ -32,6 +32,8 @@ Zero-dependency Python 3 AST + regex scanner checking Python, TypeScript, JavaSc
 - **`PCR005`:** Deprecated `prompt_cache_retention` on GPT-5.6+ or `prompt_cache_breakpoint` targeting GPT-5.6 PTU-M.
 - **`PCR006`:** Wrapper modules reading `prompt_tokens` or `usage.input_tokens` without extracting `cached_tokens`.
 
+The Python kit runs AST checks for `PCR001`, `PCR003`, and deprecated `prompt_cache_retention` (`PCR005`) only on `.py` files. Its other checks use text patterns across `.py`, `.ts`, `.js`, and `.cs`. `PCR000` reports a nonexistent scan target instead of returning a clean result.
+
 ### Run in Local Dev or Pull-Request CI
 
 ```bash
@@ -42,6 +44,20 @@ python3 pcr_lint.py ./src --json
 Raw CLI download: <a :href="withBase('/kits/pcr_lint.py')" download target="_blank" rel="noopener"><strong><code>Download pcr_lint.py</code></strong></a>
 
 <<< @/public/kits/pcr_lint.py{python}
+
+### Rust PCR001 preview for JavaScript and TypeScript {#rust-pcr001-preview}
+
+Use the [opt-in Rust checker](https://github.com/jluocsa/azure-ai-playbooks/tree/main/crates/pcr-lint) to catch missing or visibly high-cardinality cache keys in direct `.responses.create(...)` and `.chat.completions.create(...)` requests. It uses Tree-sitter and runs locally without Azure credentials.
+
+From a checkout, with a stable Rust toolchain:
+
+```bash
+cargo run --locked --manifest-path crates/pcr-lint/Cargo.toml -- --json ./src/client.ts
+```
+
+Pass one or more `.js` or `.ts` files. The preview checks module-level calls on `const` clients created with a default `openai` import or a named `OpenAI` or `AzureOpenAI` import. It checks inline option objects, not wrappers, computed properties, or spreads. JSON findings use the Python kit's `rule`, `file`, `line`, and `message` fields. Exit codes: `0` for no findings in the supported patterns, `1` for `PCR001` findings, and `2` for an input or parse error.
+
+This is not a replacement for the Python kit or its GitHub Action. It covers only `PCR001` and does not require Cargo for the docs build. To run the preview's fixture tests, use `cargo test --locked --manifest-path crates/pcr-lint/Cargo.toml`.
 
 ---
 

@@ -7,3 +7,4 @@ Thumbs.db
 *.log
 .sanitize-local.txt
 .auto-improve-proposal.json
+crates/pcr-lint/target/
