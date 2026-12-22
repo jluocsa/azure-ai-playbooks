@@ -172,6 +172,9 @@ def scan_text_patterns(path: Path, source: str) -> list[Finding]:
 
 
 def scan_path(target: Path) -> list[Finding]:
+    if not target.exists():
+        return [Finding("PCR000", target.as_posix(), 1, "Scan target does not exist.")]
+
     files = [target] if target.is_file() else [
         p for p in target.rglob("*") if p.is_file() and p.suffix.lower() in TARGET_EXTS and not (set(p.parts) & SKIP_DIRS)
     ]

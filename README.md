@@ -114,6 +114,8 @@ Or drop the reusable **GitHub Action** (`action.yml`) straight into `.github/wor
 - `PCR005` — Unsupported explicit `prompt_cache_breakpoint` / `prompt_cache_options` sent to `GPT-5.6 PTU-M` (causes HTTP `400`)
 - `PCR006` — Missing `cached_tokens` / `cache_write_tokens` OpenTelemetry extraction
 
+The Python kit's syntax-aware checks run only in Python. Use the optional [Rust PCR001 preview](./docs/papers/engineering-kits.md#rust-pcr001-preview) to check direct TypeScript and JavaScript SDK calls for missing or high-cardinality cache keys. The GitHub Action still runs the Python kit.
+
 ### 2. Size PTU-M, Cache Shards & Seasonal Spillover in Your Browser (Zero Telemetry)
 
 - **[Two-Regime PTU &amp; Shard Calculator](https://jluocsa.github.io/azure-ai-playbooks/playbooks/prompt-caching/qualify/04-ptu-sizing-math):** Compare pre-GPT-6 (`0%` cached PTU draw, `6×` output) vs. GPT-6 / GPT-6.1 normalized weights (`0.1×`/`0.05×` cached read, `1.25×` write, `5.0×` output), calculate `N = ⌈Peak RPM ÷ 12⌉` cache shards, and copy a Markdown estimate.
