@@ -29,6 +29,7 @@ All notable playbook releases, model-wave verifications, calculator updates, and
 
 - Playbooks 02 and 03 link to their published `v2.0` versions in the companion Enterprise Azure AI Hub.
 - Home diagrams scroll sideways on phones so labels stay readable.
+- The home page badge names the licenses (MIT, CC BY 4.0) and links to them.
 
 ## [1.0.0] - 2026-12-04
 
